@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { sound } from './audio.js';
+import { isNative } from './native.js';
 import Boot from './scenes/Boot.js';
 import Menu from './scenes/Menu.js';
 import HeroSelect from './scenes/HeroSelect.js';
@@ -34,6 +35,14 @@ const game = new Phaser.Game({
 ['pointerdown', 'keydown', 'touchstart'].forEach((ev) =>
   window.addEventListener(ev, () => sound.unlock(), { passive: true }),
 );
+// В приложении (iOS / Android) WebView разрешает звук без касания — музыка меню играет сразу,
+// а не после первого тапа. Вернулись в приложение — снова включаем: iOS мог приостановить звук.
+if (isNative) {
+  sound.unlock();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) sound.unlock();
+  });
+}
 
 // Окно поменяло размер (iPad: растянули окно, Split View, Stage Manager).
 // Меню и выбор героя перестраиваются сразу; забег и экран итогов остаются в старом размере,
@@ -74,7 +83,7 @@ if (import.meta.env.VITE_DEBUG) {
     const r = c?.getBoundingClientRect();
     box.textContent = `win ${innerWidth}x${innerHeight} game ${game.scale.width}x${game.scale.height} resizes ${st.resize}
 canvas css ${r ? Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) : '-'}
-taps ${st.win} pointer ${game.input?.activePointer ? Math.round(game.input.activePointer.x) + ',' + Math.round(game.input.activePointer.y) + (game.input.activePointer.isDown ? ' DOWN' : '') : '-'} scenes ${game.scene.getScenes(true).map((s) => s.sys.settings.key).join(',')}
+taps ${st.win} pointer ${game.input?.activePointer ? Math.round(game.input.activePointer.x) + ',' + Math.round(game.input.activePointer.y) + (game.input.activePointer.isDown ? ' DOWN' : '') : '-'} scenes ${game.scene.getScenes(true).map((s) => s.sys.settings.key).join(',')} audio ${sound.ctx ? sound.ctx.state : 'none'} music ${sound.musicOn ? sound.track : 'off'}
 ${st.errs.slice(-4).join('\n')}`;
   }, 300);
 }

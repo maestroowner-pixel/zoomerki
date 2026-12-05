@@ -61,7 +61,8 @@ class Sound {
       const d = this.noiseBuf.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    // suspended — ещё не было жеста; interrupted — iOS приостановил звук (свернули, звонок)
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
     // музыку просили включить ещё до первого касания — включаем сейчас
     if (this.wantTrack && !this.musicOn) this.startMusic(this.wantTrack);
   }
