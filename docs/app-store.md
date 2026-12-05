@@ -100,10 +100,10 @@ Pause: ⏸ button in the top right. Language: 🌐 button in the main menu (Engl
 ## Скриншоты
 По 7 кадров: меню, Колхоз, Мегаполис, Вайбпедия, Челленджи, Бали, Марс.
 
-| Устройство | Размер | English (основная карточка) | Русский (локализация) |
-|---|---|---|---|
-| iPhone 6.9" | 1320×2868 | `docs/screenshots/iphone/en/` | `docs/screenshots/iphone/ru/` |
-| iPad 13" | 2064×2752 | `docs/screenshots/ipad/en/` | `docs/screenshots/ipad/ru/` |
+| Устройство | Размер | English (основная карточка) | Русский | 한국어 (черновик) |
+|---|---|---|---|---|
+| iPhone 6.9" | 1320×2868 | `docs/screenshots/iphone/en/` | `docs/screenshots/iphone/ru/` | `docs/screenshots/iphone/ko/` |
+| iPad 13" | 2064×2752 | `docs/screenshots/ipad/en/` | `docs/screenshots/ipad/ru/` | `docs/screenshots/ipad/ko/` |
 
 Остальные размеры App Store делает сам из этих двух.
 
