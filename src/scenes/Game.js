@@ -187,15 +187,14 @@ export default class Game extends Phaser.Scene {
     const { W, H } = this;
     const style = (color) => ({ fontFamily: FONT, fontSize: '24px', fontStyle: 'bold', color, stroke: '#000000', strokeThickness: 6 });
     const c = this.add.container(W / 2, H * 0.36).setDepth(25);
-    const row = (y, sprite, tint, text, color, bad) => {
+    const row = (y, sprite, tint, text, color) => {
       const x = -140;
       c.add(this.add.image(x, y, 'glow').setTint(tint).setAlpha(0.8).setScale(0.75));
       c.add(this.add.image(x, y, sprite).setScale(0.8));
-      c.add(this.add.image(x, y, bad ? 'nope' : 'okring').setTint(tint).setScale(0.8));
       c.add(this.add.text(x + 38, y, text, style(color)).setOrigin(0, 0.5));
     };
-    row(-34, 'can', 0x4dff94, t('hintVibe'), '#4dff94', false);
-    row(34, 'call', 0xff2244, t('hintCringe'), '#ff5a6e', true);
+    row(-34, 'can', 0x7dffb0, t('hintVibe'), '#4dff94');
+    row(34, 'call', 0xff3355, t('hintCringe'), '#ff5a6e');
     c.setAlpha(0).setScale(0.7);
     this.tweens.chain({
       targets: c,
@@ -268,17 +267,15 @@ export default class Game extends Phaser.Scene {
       if (it.def.kind === 'cringe') {
         it.obj.x = it.baseX;
         it.obj.angle += it.spin * slow * dt;
-        it.glow.setAlpha(0.7 + Math.sin(ph * 2) * 0.2);
-        it.ring.setPosition(it.obj.x, it.obj.y).setScale(1 + Math.sin(ph * 2.4) * 0.07);
+        it.glow.setAlpha(0.45 + Math.sin(ph * 2) * 0.2);
       } else {
         it.obj.x = it.baseX + Math.sin(ph) * 7;
         it.obj.angle = Math.sin(ph) * 10;
-        it.glow.setAlpha((it.rare ? 0.9 : 0.75) + Math.sin(ph * 1.5) * 0.12);
-        it.ring.setPosition(it.obj.x, it.obj.y).setScale(1 + Math.sin(ph * 1.5) * 0.05);
+        it.glow.setAlpha((it.rare ? 0.85 : 0.5) + Math.sin(ph * 1.5) * 0.12);
       }
       it.glow.setPosition(it.obj.x, it.obj.y);
-      if (it.def.kind !== 'cringe' && (it.tw -= dt) <= 0) {
-        it.tw = it.rare ? 0.11 : 0.3; // у всего вайба искорки, у редкого — гуще
+      if (it.rare && (it.tw -= dt) <= 0) {
+        it.tw = 0.11;
         this.twinkles.emitParticleAt(it.obj.x + Phaser.Math.Between(-20, 20), it.obj.y + Phaser.Math.Between(-20, 20));
       }
       const hitPlayer = Math.abs(it.obj.x - px) < 36 && Math.abs(it.obj.y - py) < 48;
@@ -289,12 +286,11 @@ export default class Game extends Phaser.Scene {
         this.collect(it);
         it.obj.destroy();
         it.glow.destroy();
-        it.ring?.destroy();
         if (this.over) return;
       } else if (it.obj.y > this.FLOOR + 4) {
         // упал на землю: подпрыгнул и растаял
         this.items.splice(i, 1);
-        this.tweens.add({ targets: [it.glow, it.ring].filter(Boolean), alpha: 0, duration: 200, onComplete: () => { it.glow.destroy(); it.ring?.destroy(); } });
+        this.tweens.add({ targets: it.glow, alpha: 0, duration: 200, onComplete: () => it.glow.destroy() });
         this.tweens.chain({
           targets: it.obj,
           tweens: [
@@ -477,21 +473,17 @@ export default class Game extends Phaser.Scene {
     const x = Phaser.Math.Between(30, this.W - 30);
     const good = def.kind !== 'cringe';
     const rare = good && def.weight <= 3;
-    // кринж — красный, вайб — зелёный (редкий — золотой): видно с первого взгляда, что есть что
-    const glowTint = !good ? 0xff2244 : rare ? 0xffe680 : 0x4dff94;
+    // кринж — слабо-красный, вайб — слабо-зелёный (редкий — золотой): подсказка, но не костыль — смотреть всё равно надо
+    const glowTint = !good ? 0xff3355 : rare ? 0xffe680 : 0x7dffb0;
     const glow = this.add.image(x, -30, 'glow').setDepth(1.9).setTint(glowTint).setScale(0);
     const obj = this.add.image(x, -30, def.sprite).setDepth(2).setScale(0);
     this.tweens.add({ targets: obj, scale: 1, duration: 240, ease: 'Back.easeOut' });
-    this.tweens.add({ targets: glow, scale: !good ? 1.0 : rare ? 1.15 : 0.9, duration: 240 });
-    // зелёный круг — лови, красный перечёркнутый — уворачивайся
-    const ring = this.add.image(x, -30, good ? 'okring' : 'nope').setDepth(1.95).setTint(glowTint).setAlpha(0.9).setScale(0);
-    this.tweens.add({ targets: ring, scale: 1, duration: 240, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: glow, scale: rare ? 1.15 : 0.85, duration: 240 });
     const base = Math.min(600, (190 + t * 6) * this.level.speed);
     this.items.push({
       def,
       obj,
       glow,
-      ring,
       rare,
       baseX: x,
       phase: Math.random() * Math.PI * 2,

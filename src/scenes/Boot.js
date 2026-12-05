@@ -111,20 +111,6 @@ export default class Boot extends Phaser.Scene {
     g.generateTexture('shadow', 48, 12);
     g.destroy();
 
-    // знак «запрещено» вокруг кринжа: круг с косой чертой (красится тинтом)
-    const no = this.add.graphics();
-    no.lineStyle(5, 0xffffff, 1);
-    no.strokeCircle(32, 32, 27);
-    no.lineBetween(13, 13, 51, 51);
-    no.generateTexture('nope', 64, 64);
-    no.destroy();
-    // кольцо вокруг вайба — тот же круг без черты
-    const ok = this.add.graphics();
-    ok.lineStyle(4, 0xffffff, 1);
-    ok.strokeCircle(32, 32, 27);
-    ok.generateTexture('okring', 64, 64);
-    ok.destroy();
-
     // мягкое свечение (радиальный градиент)
     const size = 96;
     const tex = this.textures.createCanvas('glow', size, size);
