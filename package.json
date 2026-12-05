@@ -12,7 +12,8 @@
     "ios:open": "npm run ios && cap open ios",
     "site": "node scripts/site-data.mjs && rm -rf _site && cp -R site _site && cp -R dist _site/play",
     "android": "npm run build && cap sync android",
-    "android:aab": "npm run android && cd android && ./gradlew bundleRelease"
+    "android:aab": "npm run android && cd android && ./gradlew bundleRelease",
+    "apk:tg": "zsh scripts/send-apk.sh"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
