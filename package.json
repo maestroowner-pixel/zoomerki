@@ -10,7 +10,7 @@
     "icons": "node scripts/make-icon.mjs && capacitor-assets generate --ios",
     "ios": "npm run build && cap sync ios",
     "ios:open": "npm run ios && cap open ios",
-    "site": "rm -rf _site && cp -R site _site && cp -R dist _site/play"
+    "site": "node scripts/site-data.mjs && rm -rf _site && cp -R site _site && cp -R dist _site/play"
   },
   "dependencies": {
     "@capacitor/core": "^8.6.3",

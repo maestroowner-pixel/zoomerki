@@ -1,5 +1,5 @@
 // Живой первый экран: сверху падают предметы из игры, по «земле» бегают Пинки и Минти,
-// ловят вайб (кринж от них отскакивает). Кнопка — музыка из меню игры.
+// ловят вайб (кринж от них отскакивает). Музыка — в music.js.
 (function () {
   const stage = document.querySelector('.hero');
   if (!stage) return;
@@ -127,42 +127,4 @@
   }
   requestAnimationFrame(tick);
 
-  // ---------- музыка ----------
-  const btn = document.querySelector('.music');
-  if (!btn) return;
-  let ctx = null;
-  let on = false;
-  async function start() {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      ctx = new AC();
-      const buf = await ctx.decodeAudioData(await (await fetch('music.mp3')).arrayBuffer());
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-      const g = ctx.createGain();
-      g.gain.value = 0.7;
-      src.connect(g).connect(ctx.destination);
-      src.start();
-    } else {
-      await ctx.resume();
-    }
-  }
-  btn.addEventListener('click', async () => {
-    on = !on;
-    btn.setAttribute('aria-pressed', String(on));
-    try {
-      if (on) await start();
-      else if (ctx) await ctx.suspend();
-    } catch (e) {
-      on = false;
-      btn.setAttribute('aria-pressed', 'false');
-    }
-  });
-  // ушли со страницы — музыка на паузу
-  document.addEventListener('visibilitychange', () => {
-    if (!ctx || !on) return;
-    if (document.hidden) ctx.suspend();
-    else ctx.resume();
-  });
 })();

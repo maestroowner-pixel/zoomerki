@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zoomerki — Vibepedia</title>
+  <meta name="description" content="Every item in Zoomerki: what's a vibe, what's cringe, what it does and where it lives." />
+  <link rel="canonical" href="https://zoomerki.kuka-soft.com/vibepedia.html" />
+  <link rel="icon" href="img/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="lang.js"></script>
+  <script src="music.js" defer></script>
+  <script src="vibepedia.js" defer></script>
+</head>
+<body>
+  <i hidden data-title-en="Zoomerki — Vibepedia" data-title-ru="Зуммерки — Вайбпедия" data-title-ko="Zoomerki — 바이브 도감"></i>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/icon-192.png" alt="" /><span data-l="en">Zoomerki</span><span data-l="ru">Зуммерки</span><span data-l="ko">Zoomerki</span></a>
+      <nav>
+        <a class="hide-sm" href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+        <a class="hide-sm" href="privacy.html"><span data-l="en">Privacy</span><span data-l="ru">Приватность</span><span data-l="ko">개인정보</span></a>
+        <div class="langs" role="group" aria-label="Language"><button data-set="en">EN</button><button data-set="ru">RU</button><button data-set="ko">KO</button></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <h1><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브 도감</span></h1>
+    <p class="lead">
+      <span data-l="en">Everything that falls from the sky in Zoomerki. Catch the vibes, dodge the cringe.</span>
+      <span data-l="ru">Всё, что падает с неба в «Зуммерках». Вайб лови, от кринжа уворачивайся.</span>
+      <span data-l="ko">Zoomerki에서 하늘에서 떨어지는 모든 것. 바이브는 잡고 크린지는 피하자.</span>
+      <span class="vp-count"></span>
+    </p>
+    <div class="vp-filter" role="group">
+      <button data-f="all" aria-pressed="true"><span data-l="en">All</span><span data-l="ru">Все</span><span data-l="ko">전체</span></button>
+      <button data-f="vibe" aria-pressed="false">✨ <span data-l="en">Vibes</span><span data-l="ru">Вайб</span><span data-l="ko">바이브</span></button>
+      <button data-f="cringe" aria-pressed="false">💀 <span data-l="en">Cringe</span><span data-l="ru">Кринж</span><span data-l="ko">크린지</span></button>
+    </div>
+    <div class="vp-grid"></div>
+    <p class="vp-more">
+      <a class="btn play" href="play/">▶ <span data-l="en">Catch them all — play</span><span data-l="ru">Поймай всех — играть</span><span data-l="ko">전부 잡으러 가기</span></a>
+    </p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Kuka Soft</span>
+      <a href="./"><span data-l="en">Home</span><span data-l="ru">Главная</span><span data-l="ko">홈</span></a>
+      <a href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+      <a href="privacy.html"><span data-l="en">Privacy Policy</span><span data-l="ru">Конфиденциальность</span><span data-l="ko">개인정보 처리방침</span></a>
+    </div>
+  </footer>
+</body>
+</html>
