@@ -3,7 +3,7 @@ import { isNative, buzz } from './native.js';
 import { FONT } from './util.js';
 
 import { levels } from './i18n.js';
-import { FAR_H, NEAR_H, GROUND_H } from './art/backgrounds.js';
+import { FAR_H, NEAR_H, GROUND_H, ensureBackground } from './art/backgrounds.js';
 
 export { GROUND_H };
 
@@ -15,6 +15,7 @@ export function addBackground(scene, levelId = levels[0].id, bottom = 0) {
   const { width: W, height: H } = scene.scale;
   const B = H - bottom;
   const make = (id) => {
+    ensureBackground(scene, id);
     const layers = [
       scene.add.image(W / 2, H / 2 - bottom, `bg-${id}-sky`).setDepth(-10),
       scene.add.tileSprite(W / 2, B - GROUND_H - FAR_H / 2 + 4, W, FAR_H, `bg-${id}-far`).setDepth(-9),

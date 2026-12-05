@@ -819,12 +819,22 @@ function canvasTexture(scene, key, w, h, draw) {
   tex.refresh();
 }
 
-export function buildBackgrounds(scene) {
+// Рисует фон уровня под текущий размер игры. Если окно поменялось (iPad), перерисовывает.
+export function ensureBackground(scene, id) {
+  const L = LEVELS[id];
+  if (!L) return;
   const { width: W, height: H } = scene.scale;
-  for (const [id, L] of Object.entries(LEVELS)) {
-    canvasTexture(scene, `bg-${id}-sky`, W, H, L.sky);
-    canvasTexture(scene, `bg-${id}-far`, W, FAR_H, L.far);
-    canvasTexture(scene, `bg-${id}-near`, W, NEAR_H, L.near);
-    canvasTexture(scene, `bg-${id}-ground`, W, GROUND_H, L.ground);
+  const key = `bg-${id}-sky`;
+  if (scene.textures.exists(key)) {
+    const src = scene.textures.get(key).getSourceImage();
+    if (src.width === W && src.height === H) return;
   }
+  canvasTexture(scene, key, W, H, L.sky);
+  canvasTexture(scene, `bg-${id}-far`, W, FAR_H, L.far);
+  canvasTexture(scene, `bg-${id}-near`, W, NEAR_H, L.near);
+  canvasTexture(scene, `bg-${id}-ground`, W, GROUND_H, L.ground);
+}
+
+export function buildBackgrounds(scene) {
+  Object.keys(LEVELS).forEach((id) => ensureBackground(scene, id));
 }

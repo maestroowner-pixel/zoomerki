@@ -63,6 +63,12 @@ export default class Game extends Phaser.Scene {
     const { width: W, height: H } = this.scale;
     this.W = W;
     this.H = H;
+    // Поле шире телефонного (iPad, альбомное окно): герой бегает быстрее, предметов больше —
+    // чтобы играть было так же, как на телефоне, а не бегать через полэкрана.
+    const wide = Math.max(1, W / 480);
+    this.moveMul = wide ** 0.8;
+    this.spawnMul = wide ** 0.6;
+    this.touchSens = TOUCH_SENS * Math.sqrt(wide);
 
     this.FLOOR = H - PAD_H - GROUND_H; // верх дороги, по которой бегает герой
     this.bg = addBackground(this, this.level.id, PAD_H);
@@ -147,7 +153,7 @@ export default class Game extends Phaser.Scene {
     });
     this.input.on('pointermove', (p) => {
       if (!p.isDown || !this.drag) return;
-      this.targetX = Phaser.Math.Clamp(this.drag.fromX + (p.x - this.drag.startX) * TOUCH_SENS, 30, this.W - 30);
+      this.targetX = Phaser.Math.Clamp(this.drag.fromX + (p.x - this.drag.startX) * this.touchSens, 30, this.W - 30);
     });
     this.input.on('pointerup', () => {
       this.drag = null;
@@ -204,7 +210,7 @@ export default class Game extends Phaser.Scene {
     this.spawnIn -= delta * slow;
     if (this.spawnIn <= 0) {
       this.spawn();
-      this.spawnIn = Math.max(240, 850 - (this.elapsed / 1000) * 10) / this.level.speed;
+      this.spawnIn = Math.max(240, 850 - (this.elapsed / 1000) * 10) / this.level.speed / this.spawnMul;
     }
 
     const px = this.player.x;
@@ -289,13 +295,13 @@ export default class Game extends Phaser.Scene {
     if (this.keys.RIGHT.isDown || this.keys.D.isDown) dir += 1;
     if (dir === 0 && this.targetX !== null) {
       const diff = this.targetX - this.player.x;
-      dir = Math.abs(diff) < 6 ? 0 : Math.sign(diff) * Math.min(1, Math.abs(diff) / 40);
+      dir = Math.abs(diff) < 6 ? 0 : Math.sign(diff) * Math.min(1, Math.abs(diff) / (40 * this.moveMul));
     }
     if (this.active('jitter')) {
       dir = -dir; // управление «плывёт»
       this.player.x += (Math.random() - 0.5) * 14;
     }
-    this.player.x = Phaser.Math.Clamp(this.player.x + dir * this.hero.speed * dt, 30, this.W - 30);
+    this.player.x = Phaser.Math.Clamp(this.player.x + dir * this.hero.speed * this.moveMul * dt, 30, this.W - 30);
 
     const id = this.hero.id;
     const moving = Math.abs(dir) > 0.1;
