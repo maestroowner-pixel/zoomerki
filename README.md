@@ -45,3 +45,13 @@ npm run ios:open  # то же + открыть в Xcode
 - `src/data/i18n/ru.json` — интерфейс и вывески на русском (остальные русские тексты — в `slang.json`, `items.json`, `levels.json`, `heroes.json`, `friends.json`).
 - `src/data/i18n/en.json`, `ko.json` — интерфейс, вывески, шутки, вердикты, локации, предметы, имена корешей.
 - Шутки не переводятся дословно, а заменяются местным кринжем (꼰대 «라떼는 말이야», 지옥철, «Per my last email» и т.п.).
+
+## Android (Google Play)
+Проект в `android/` (Capacitor 8), ID `com.kukasoft.zoomerki`, версия 1.2 (versionCode 10202). Сборка — JDK 21 и Android SDK:
+
+```bash
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=~/Library/Android/sdk
+zsh scripts/android-keystore.sh   # один раз: ключ загрузки ~/Keys/zoomerki/zoomerki-upload.jks + android/keystore.properties
+npm run android:aab               # подписанный AAB → android/app/build/outputs/bundle/release/app-release.aab
+```
+Ключ и `keystore.properties` в git не попадают. Перед каждой новой загрузкой в Play увеличить `versionCode` в `android/app/build.gradle`.

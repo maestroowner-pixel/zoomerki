@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Zoomerki</string>
+    <string name="title_activity_main">Zoomerki</string>
+    <string name="package_name">com.kukasoft.zoomerki</string>
+    <string name="custom_url_scheme">com.kukasoft.zoomerki</string>
+</resources>
