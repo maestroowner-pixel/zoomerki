@@ -5,7 +5,7 @@ import { FONT } from '../util.js';
 import { sound } from '../audio.js';
 import { shareText } from '../native.js';
 import levels from '../data/levels.json';
-import { levelIndex, addBackground, addMuteButton, safeTop } from '../ui.js';
+import { levelIndex, addBackground, addMuteButton, safeTop, makeButton, uiTap } from '../ui.js';
 
 export default class GameOver extends Phaser.Scene {
   constructor() {
@@ -48,31 +48,24 @@ export default class GameOver extends Phaser.Scene {
     const go = (key, data) => {
       if (leaving) return;
       leaving = true;
-      sound.play('click');
       this.scene.start(key, data);
     };
     const restart = () => go('Game', { heroId, startLevel, test });
-    this.button(H * 0.7, 'Ещё раз', 0x3ddc84, restart);
-    this.button(H * 0.79, 'Сменить героя', 0x6a5acd, () => go('HeroSelect'));
-    this.button(H * 0.88, 'Поделиться', 0xff5fb8, () =>
+    makeButton(this, H * 0.7, '↻  Ещё раз', 0x3ddc84, restart, { sfx: 'confirm', haptic: 'press' });
+    makeButton(this, H * 0.79, 'Сменить героя', 0x6a5acd, () => go('HeroSelect'));
+    makeButton(this, H * 0.88, 'Поделиться', 0xff5fb8, () =>
       this.share(`Я «${verdict.title}» в Зуммерках: ${score} очков, ${cans} банок энергоса. Сможешь лучше?`),
     );
 
-    this.input.keyboard.once('keydown-SPACE', restart);
-    this.input.keyboard.once('keydown-ENTER', restart);
-  }
-
-  button(y, label, color, onClick) {
-    const W = this.scale.width;
-    const bg = this.add.rectangle(W / 2, y, 260, 56, color).setInteractive({ useHandCursor: true });
-    this.add.text(W / 2, y, label, { fontFamily: FONT, fontSize: '22px', fontStyle: 'bold', color: '#111111' }).setOrigin(0.5);
-    bg.on('pointerdown', onClick);
-    bg.on('pointerover', () => bg.setScale(1.05));
-    bg.on('pointerout', () => bg.setScale(1));
+    const keyRestart = () => {
+      uiTap('confirm', 'press');
+      restart();
+    };
+    this.input.keyboard.once('keydown-SPACE', keyRestart);
+    this.input.keyboard.once('keydown-ENTER', keyRestart);
   }
 
   async share(text) {
-    sound.play('click');
     try {
       if ((await shareText(text)) === 'copied') this.toast('Скопировано — кидай в чат');
     } catch {

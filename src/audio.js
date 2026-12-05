@@ -135,6 +135,20 @@ class Sound {
       case 'click':
         this.tone({ freq: 880, dur: 0.04, vol: 0.1 });
         break;
+      case 'button': // мягкий «поп»
+        this.tone({ type: 'sine', freq: 520, to: 880, dur: 0.07, vol: 0.22 });
+        this.noise({ dur: 0.02, vol: 0.06, type: 'bandpass', freq: 3000 });
+        break;
+      case 'confirm': // «погнали»
+        seq([660, 990], 0.06, { type: 'square', dur: 0.08, vol: 0.1 });
+        this.tone({ type: 'sine', freq: 1320, dur: 0.12, vol: 0.12, at: t + 0.12 });
+        break;
+      case 'back': // выход
+        seq([660, 440], 0.07, { type: 'triangle', dur: 0.1, vol: 0.2 });
+        break;
+      case 'toggle':
+        this.tone({ type: 'square', freq: 1200, dur: 0.03, vol: 0.08 });
+        break;
       case 'gameover':
         seq([392, 330, 262, 196], 0.18, { type: 'triangle', dur: 0.25, vol: 0.22 });
         break;

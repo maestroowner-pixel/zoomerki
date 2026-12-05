@@ -3,7 +3,7 @@ import slang from '../data/slang.json';
 import { loadSave } from '../storage.js';
 import { sound } from '../audio.js';
 import levels from '../data/levels.json';
-import { levelIndex, addBackground, addMuteButton, GROUND_H } from '../ui.js';
+import { uiTap, levelIndex, addBackground, addMuteButton, GROUND_H } from '../ui.js';
 import { FONT, pick } from '../util.js';
 
 export default class Menu extends Phaser.Scene {
@@ -77,8 +77,7 @@ export default class Menu extends Phaser.Scene {
     const go = () => {
       if (started) return;
       started = true;
-      sound.unlock();
-      sound.play('click');
+      uiTap('confirm', 'press');
       this.scene.start('HeroSelect');
     };
     this.input.on('pointerdown', go);

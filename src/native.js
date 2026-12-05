@@ -5,12 +5,21 @@ import { Share } from '@capacitor/share';
 
 export const isNative = Capacitor.isNativePlatform();
 
-// Вибрация: 'tap' — лёгкая, 'hit' — удар кринжем, 'success' — уровень/туса
+// Вибрация: 'tap' — лёгкая (кнопки), 'press' — средняя (старт забега), 'hit' — удар кринжем, 'success' — уровень/туса
 export function buzz(kind = 'tap') {
-  if (!isNative) return;
+  if (!isNative) {
+    try {
+      navigator.vibrate?.(kind === 'hit' ? 60 : kind === 'press' || kind === 'success' ? 25 : 10);
+    } catch {
+      /* нет вибрации — ок */
+    }
+    return;
+  }
   const p =
     kind === 'hit'
       ? Haptics.impact({ style: ImpactStyle.Heavy })
+      : kind === 'press'
+        ? Haptics.impact({ style: ImpactStyle.Medium })
       : kind === 'success'
         ? Haptics.notification({ type: NotificationType.Success })
         : Haptics.impact({ style: ImpactStyle.Light });

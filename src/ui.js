@@ -1,5 +1,5 @@
 import { sound } from './audio.js';
-import { isNative } from './native.js';
+import { isNative, buzz } from './native.js';
 import { FONT } from './util.js';
 
 import levels from './data/levels.json';
@@ -62,6 +62,39 @@ export function safeTop(scene) {
   return v;
 }
 
+// Отклик интерфейса: звук + вибрация
+export function uiTap(sfx = 'button', haptic = 'tap') {
+  sound.unlock();
+  sound.play(sfx);
+  buzz(haptic);
+}
+
+// Кнопка: проседает под пальцем, звучит, вибрирует, потом выполняет действие.
+// opts.sfx — звук ('button' | 'confirm' | 'back'), opts.haptic — 'tap' | 'press'
+export function makeButton(scene, y, label, color, onClick, { sfx = 'button', haptic = 'tap', w = 270, h = 60 } = {}) {
+  const W = scene.scale.width;
+  const c = scene.add.container(W / 2, y);
+  const bg = scene.add.rectangle(0, 0, w, h, color).setStrokeStyle(3, 0x000000);
+  const txt = scene.add.text(0, 0, label, { fontFamily: FONT, fontSize: '23px', fontStyle: 'bold', color: '#111111' }).setOrigin(0.5);
+  c.add([bg, txt]);
+  bg.setInteractive({ useHandCursor: true });
+  let busy = false;
+  bg.on('pointerover', () => !busy && c.setScale(1.04));
+  bg.on('pointerout', () => !busy && c.setScale(1));
+  bg.on('pointerdown', (p, lx, ly, e) => {
+    e?.stopPropagation?.();
+    if (busy) return;
+    busy = true;
+    uiTap(sfx, haptic);
+    scene.tweens.add({ targets: c, scale: 0.92, duration: 70, yoyo: true, ease: 'Quad.easeOut' });
+    scene.time.delayedCall(120, () => {
+      busy = false;
+      onClick();
+    });
+  });
+  return c;
+}
+
 // Кнопка звука в углу; M — переключить с клавиатуры.
 export function addMuteButton(scene, x, y) {
   const label = () => (sound.muted ? '🔇' : '🔊');
@@ -74,6 +107,9 @@ export function addMuteButton(scene, x, y) {
     sound.unlock();
     sound.toggleMute();
     btn.setText(label());
+    sound.play('toggle'); // слышно только при включении — так и задумано
+    buzz('tap');
+    scene.tweens.add({ targets: btn, scale: 1.25, duration: 80, yoyo: true });
   };
   btn.on('pointerdown', (p, lx, ly, e) => {
     e.stopPropagation();

@@ -3,7 +3,7 @@ import heroes from '../data/heroes.json';
 import { sound } from '../audio.js';
 import levels from '../data/levels.json';
 import { loadSave } from '../storage.js';
-import { levelIndex, addBackground, addMuteButton } from '../ui.js';
+import { uiTap, levelIndex, addBackground, addMuteButton } from '../ui.js';
 import { FONT, TEST_MODE } from '../util.js';
 
 export default class HeroSelect extends Phaser.Scene {
@@ -36,7 +36,7 @@ export default class HeroSelect extends Phaser.Scene {
         .setOrigin(0.5);
       card.on('pointerover', () => this.select(i));
       card.on('pointerdown', () => this.start(i));
-      return { card, sprite, id: h.id };
+      return { card, sprite, id: h.id, x, y };
     });
 
     this.add
@@ -48,6 +48,7 @@ export default class HeroSelect extends Phaser.Scene {
     this.sel = -1;
     this.starting = false;
     this.startLevel = 0;
+    this.levelPicked = false;
     if (TEST_MODE) this.addLevelPicker(W, H);
     this.select(0);
     this.input.keyboard.on('keydown-LEFT', () => this.select(0));
@@ -72,8 +73,9 @@ export default class HeroSelect extends Phaser.Scene {
       return r;
     });
     const pickLevel = (i) => {
+      if (this.startLevel !== i || this.levelPicked) uiTap('button');
+      this.levelPicked = true;
       this.startLevel = i;
-      sound.play('click');
       btns.forEach((b, j) => b.setStrokeStyle(3, j === i ? 0xffe600 : 0x444466));
       label.setText(`ТЕСТ · старт: ${i + 1}. ${levels[i].name}`);
     };
@@ -82,7 +84,7 @@ export default class HeroSelect extends Phaser.Scene {
 
   select(i) {
     if (i === this.sel) return;
-    if (this.sel >= 0) sound.play('click');
+    if (this.sel >= 0) uiTap('toggle');
     this.sel = i;
     this.cards.forEach(({ card, sprite, id }, j) => {
       const on = j === i;
@@ -95,8 +97,15 @@ export default class HeroSelect extends Phaser.Scene {
   start(i) {
     if (this.starting) return;
     this.starting = true;
-    sound.unlock();
-    sound.play('catch');
-    this.scene.start('Game', { heroId: heroes[i].id, startLevel: this.startLevel, test: TEST_MODE });
+    this.select(i);
+    uiTap('confirm', 'press');
+    // карточка «проседает», герой подпрыгивает от радости — и погнали
+    const { card, sprite, id } = this.cards[i];
+    sprite.stop().setTexture(`hero-${id}-cheer`);
+    this.tweens.add({ targets: card, scale: 0.94, duration: 80, yoyo: true });
+    this.tweens.add({ targets: sprite, y: sprite.y - 30, duration: 140, yoyo: true, ease: 'Quad.easeOut' });
+    this.time.delayedCall(300, () =>
+      this.scene.start('Game', { heroId: heroes[i].id, startLevel: this.startLevel, test: TEST_MODE }),
+    );
   }
 }

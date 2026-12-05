@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import slang from '../data/slang.json';
-import { sound } from '../audio.js';
 import { FONT, pick } from '../util.js';
+import { makeButton, uiTap } from '../ui.js';
 
 // Экран паузы поверх замершей сцены Game
 export default class Pause extends Phaser.Scene {
@@ -23,7 +23,6 @@ export default class Pause extends Phaser.Scene {
     const once = (fn) => () => {
       if (leaving) return;
       leaving = true;
-      sound.play('click');
       fn();
     };
     const resume = once(() => {
@@ -36,21 +35,17 @@ export default class Pause extends Phaser.Scene {
       this.scene.start('Menu');
     });
 
-    this.button(H * 0.5, '▶  Продолжить', 0x3ddc84, resume);
-    this.button(H * 0.6, '↻  Заново', 0x6a5acd, restart);
-    this.button(H * 0.7, '⌂  В меню', 0xff5fb8, toMenu);
+    makeButton(this, H * 0.5, '▶  Продолжить', 0x3ddc84, resume, { sfx: 'confirm' });
+    makeButton(this, H * 0.6, '↻  Заново', 0x6a5acd, restart, { sfx: 'confirm', haptic: 'press' });
+    makeButton(this, H * 0.7, '⌂  В меню', 0xff5fb8, toMenu, { sfx: 'back' });
 
-    this.input.keyboard.on('keydown-ESC', resume);
-    this.input.keyboard.on('keydown-P', resume);
-    this.input.keyboard.on('keydown-SPACE', resume);
-  }
-
-  button(y, label, color, onClick) {
-    const W = this.scale.width;
-    const bg = this.add.rectangle(W / 2, y, 270, 60, color).setStrokeStyle(3, 0x000000).setInteractive({ useHandCursor: true });
-    this.add.text(W / 2, y, label, { fontFamily: FONT, fontSize: '24px', fontStyle: 'bold', color: '#111111' }).setOrigin(0.5);
-    bg.on('pointerdown', onClick);
-    bg.on('pointerover', () => bg.setScale(1.05));
-    bg.on('pointerout', () => bg.setScale(1));
+    const keyResume = () => {
+      if (leaving) return;
+      uiTap('confirm');
+      resume();
+    };
+    this.input.keyboard.on('keydown-ESC', keyResume);
+    this.input.keyboard.on('keydown-P', keyResume);
+    this.input.keyboard.on('keydown-SPACE', keyResume);
   }
 }

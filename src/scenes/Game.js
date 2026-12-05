@@ -6,7 +6,7 @@ import levels from '../data/levels.json';
 import friendsData from '../data/friends.json';
 import { sound } from '../audio.js';
 import { buzz } from '../native.js';
-import { addBackground, addMuteButton, safeTop, GROUND_H } from '../ui.js';
+import { addBackground, addMuteButton, safeTop, uiTap, GROUND_H } from '../ui.js';
 import { FONT, pick, weightedPick } from '../util.js';
 
 const BOOST_EVERY = 5; // каждые N банок — буст
@@ -30,6 +30,7 @@ export default class Game extends Phaser.Scene {
 
   init(data) {
     this.startData = data; // для «Заново» из паузы
+    this.paused = false;
     this.hero = heroes.find((h) => h.id === data.heroId) ?? heroes[0];
     this.score = 0;
     this.lives = this.hero.lives;
@@ -129,6 +130,8 @@ export default class Game extends Phaser.Scene {
       .setInteractive({ useHandCursor: true });
     pauseBtn.on('pointerdown', (p, lx, ly, e) => {
       e.stopPropagation();
+      if (this.over) return;
+      uiTap('button');
       this.pauseGame();
     });
     this.input.keyboard.on('keydown-ESC', () => this.pauseGame());
@@ -168,7 +171,7 @@ export default class Game extends Phaser.Scene {
   }
 
   update(_, delta) {
-    if (this.over || this.sys.isPaused()) return; // после нажатия паузы кадр не доигрываем
+    if (this.over || this.paused) return; // после нажатия паузы кадр не доигрываем (Phaser ставит паузу только после кадра)
     if (this.stunLeft > 0) {
       this.updateStun(delta);
       return;
@@ -323,13 +326,15 @@ export default class Game extends Phaser.Scene {
   }
 
   pauseGame() {
-    if (this.over || !this.scene.isActive()) return;
+    if (this.over || this.paused) return;
+    this.paused = true;
     sound.stopMusic();
     this.scene.launch('Pause', { score: this.score, levelName: this.level.name, restartData: this.startData });
     this.scene.pause();
   }
 
   onResume() {
+    this.paused = false;
     // палец могли отпустить, пока игра стояла
     this.drag = null;
     this.targetX = null;
