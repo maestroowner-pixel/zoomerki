@@ -46,9 +46,11 @@ export default class Menu extends Phaser.Scene {
     this.tweens.add({ targets: start, alpha: 0.3, duration: 600, yoyo: true, repeat: -1 });
 
     // герои бегают по тротуару
-    const y = H - GROUND_H - 36;
+    const y = H - GROUND_H + 6;
     [['pinky', 1], ['mint', -1]].forEach(([id, dir], i) => {
-      const s = this.add.sprite(W * (0.3 + i * 0.4), y, `hero-${id}`).play(`run-${id}`).setFlipX(dir < 0);
+      const shadow = this.add.image(W * (0.3 + i * 0.4), H - GROUND_H + 2, 'shadow');
+      const s = this.add.sprite(W * (0.3 + i * 0.4), y, `hero-${id}`).setOrigin(0.5, 1).play(`run-${id}`).setFlipX(dir < 0);
+      s.on('animationupdate', () => shadow.setX(s.x));
       this.tweens.add({
         targets: s, x: dir > 0 ? W - 40 : 40, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
         onYoyo: () => s.setFlipX(dir > 0), onRepeat: () => s.setFlipX(dir < 0),

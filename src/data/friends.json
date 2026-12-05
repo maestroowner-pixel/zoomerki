@@ -1,5 +1,5 @@
 [
-  { "name": "Тёма", "hair": "#4aa8ff", "shirt": "#ff9a1f", "pants": "#2b2b2b" },
-  { "name": "Лиза", "hair": "#b18cff", "shirt": "#ffe600", "pants": "#3a6fd8" },
-  { "name": "Гоша", "hair": "#ff9a1f", "shirt": "#2de2ff", "pants": "#7a4a1f" }
+  {"name": "Тёма", "hair": "#4aa8ff", "shirt": "#ff9a1f", "pants": "#2b2b2b", "accessory": {"type": "cap", "color": "#d62828"}},
+  {"name": "Лиза", "hair": "#b18cff", "shirt": "#ffe600", "pants": "#3a6fd8", "accessory": {"type": "headphones", "color": "#ffffff"}},
+  {"name": "Гоша", "hair": "#ff9a1f", "shirt": "#2de2ff", "pants": "#7a4a1f", "accessory": {"type": "beanie", "color": "#3ddc84"}}
 ]

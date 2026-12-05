@@ -7,7 +7,11 @@
     "shirt": "#f4f4f4",
     "speed": 430,
     "lives": 3,
-    "perk": "Шустрая\n3 жизни"
+    "perk": "Шустрая\n3 жизни",
+    "accessory": {
+      "type": "headphones",
+      "color": "#2de2ff"
+    }
   },
   {
     "id": "mint",
@@ -17,6 +21,10 @@
     "shirt": "#6c5ce7",
     "speed": 340,
     "lives": 4,
-    "perk": "Не спешит\n4 жизни"
+    "perk": "Не спешит\n4 жизни",
+    "accessory": {
+      "type": "beanie",
+      "color": "#ff5fb8"
+    }
   }
 ]

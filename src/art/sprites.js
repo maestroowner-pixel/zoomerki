@@ -6,47 +6,104 @@ export const PALETTE = {
   s: 0xc0c0c8, S: 0x7a7a86, n: 0xf6d36b, K: 0xf3c9a5, t: 0xd9b38c, v: 0x8b5cf6, q: 0x2de2ff,
 };
 
-// Герой 16x24: верх общий, ноги — по кадрам.
-// H/h — волосы (свет/тень), S/s — худи, P/p — штаны, K — кожа, E — глаза, M — рот, B — кеды, W — подошва
-export const HERO_TOP = [
-  '....HHHHHHH.....',
-  '...HHhHHHhHH....',
-  '..HHHHHHHHHHH...',
-  '..HHKKKKKKKHH...',
-  '..HKKKKKKKKKH...',
-  '..HKEKKKKEKKH...',
-  '..HKKKKKKKKKH...',
-  '...KKKKMMKKK....',
-  '....KKKKKKK.....',
-  '...SSSSSSSSS....',
-  '..SSSSSSSSSSS...',
-  '.KSSSSSSSSSSSK..',
-  '.KSSSSsssSSSSK..',
-  '.KSSSSsssSSSSK..',
-  '..SSSSSSSSSSS...',
-  '...PPPPPPPPP....',
-];
-
-export const HERO_LEGS = {
-  idle: [
-    '...PPPP.PPPP....',
-    '...PPPP.PPPP....',
-    '...PPpP.PpPP....',
-    '...PPPP.PPPP....',
-    '...PPPP.PPPP....',
-    '...PPPP.PPPP....',
-    '..BBBBB.BBBBB...',
-    '..WWWWW.WWWWW...',
+// Герой 16x27 собирается из частей: голова (10 строк) + торс (7) + ноги (9) + 1 строка на «подпрыгивание».
+// H/h/D — волосы (основной/блик/тень), K/k — кожа/тень, w/E — белок/зрачок, M — рот,
+// S/s — худи/тень, T — шнурки худи, P/p — штаны/тень, B — кеды, W — подошва, A/a — аксессуар.
+export const HERO = {
+  head: [
+    '.....HHHHHH.....',
+    '...HHhhHHHHHH...',
+    '..HHhHHHHHHHHH..',
+    '..HHHHHHHHHHHD..',
+    '..HDKKKKKKKKHD..',
+    '..HKKwEKKwEKKD..',
+    '..HKKwEKKwEKKH..',
+    '...KKKKKKKKKk...',
+    '...kKKKMMKKKk...',
+    '.....kKKKKk.....',
   ],
-  run: [
-    '...PPPP..PPPP...',
-    '..PPPP...PPPP...',
-    '..PPpP....PPpP..',
-    '.PPPP.....PPPP..',
-    '.PPPP......PPP..',
-    'BBBBB......PPP..',
-    'WWWWW.....BBBB..',
-    '..........WWWW..',
+  // замены строк головы для моргания и «ай»
+  blink: { 5: '..HKKKKKKKKKKD..', 6: '..HKKEEKKEEKKH..' },
+  hurt: { 5: '..HKEKEKKEKEKD..', 6: '..HKKEKKKKEKKH..', 8: '...kKKMMMMKKk...' },
+  torso: {
+    neutral: [
+      '....SSSSSSSS....',
+      '...SSSTSSTSSS...',
+      '..sSSSTSSTSSSs..',
+      '..sSSSSSSSSSSs..',
+      '..sSSSsssSSSSs..',
+      '..KSSSsssSSSSK..',
+      '...SSSSSSSSSS...',
+    ],
+    swing: [
+      '....SSSSSSSS....',
+      '..KsSSTSSTSSS...',
+      '..sSSSTSSTSSSs..',
+      '...SSSSSSSSSSs..',
+      '...SSSsssSSSSs..',
+      '...SSSsssSSSSs..',
+      '...SSSSSSSSSSK..',
+    ],
+  },
+  legs: {
+    idle: [
+      '...PPPPPPPPPP...',
+      '...PPPP..PPPP...',
+      '...PPPp..pPPP...',
+      '...PPPp..pPPP...',
+      '...PPPp..pPPP...',
+      '...PPPp..pPPP...',
+      '..BBBBB..BBBBB..',
+      '..BBBBB..BBBBB..',
+      '..WWWWW..WWWWW..',
+    ],
+    contact: [
+      '...PPPPPPPPPP...',
+      '..PPPP....PPPP..',
+      '..PPPp.....pPP..',
+      '.PPPp.......PPp.',
+      '.PPPp.......PPp.',
+      'BBBBB.......PPp.',
+      'BBBBB......BBBB.',
+      'WWWWW......BBBB.',
+      '...........WWWW.',
+    ],
+    passing: [
+      '...PPPPPPPPPP...',
+      '...PPPP..PPPP...',
+      '...PPPp..pPPP...',
+      '...PPPp..pPPP...',
+      '...PPPp.BBBBB...',
+      '...PPPp.WWWWW...',
+      '..BBBBB.........',
+      '..BBBBB.........',
+      '..WWWWW.........',
+    ],
+  },
+};
+
+// Аксессуары — оверлеи поверх головы (строки сверху вниз)
+export const ACCESSORIES = {
+  headphones: [
+    '....AAAAAAAA....',
+    '...A........A...',
+    '..A..........A..',
+    '................',
+    '.AA..........AA.',
+    '.Aa..........aA.',
+    '.AA..........AA.',
+  ],
+  beanie: [
+    '....AAAAAAAA....',
+    '...AAaAAAaAAA...',
+    '..AAAAAAAAAAAA..',
+    '..aaaaaaaaaaaa..',
+  ],
+  cap: [
+    '................',
+    '....AAAAAAAA....',
+    '...AAAAAAAAAA...',
+    '..aaaaaaaaaaaaa.',
   ],
 };
 

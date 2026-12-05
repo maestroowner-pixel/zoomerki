@@ -25,7 +25,7 @@ export default class HeroSelect extends Phaser.Scene {
       const x = W * (i === 0 ? 0.28 : 0.72);
       const y = H * 0.42;
       const card = this.add.rectangle(x, y, 200, 330, 0x1c1236, 0.85).setInteractive({ useHandCursor: true });
-      const sprite = this.add.sprite(x, y - 60, `hero-${h.id}`).setScale(2);
+      const sprite = this.add.sprite(x, y + 28, `hero-${h.id}`).setOrigin(0.5, 1).setScale(2).play(`idle-${h.id}`);
       this.add
         .text(x, y + 62, h.name, {
           fontFamily: FONT, fontSize: '28px', fontStyle: 'bold', color: h.hair, stroke: '#000000', strokeThickness: 4,
@@ -88,7 +88,7 @@ export default class HeroSelect extends Phaser.Scene {
       const on = j === i;
       card.setStrokeStyle(4, on ? 0x3ddc84 : 0x444466);
       if (on) sprite.play(`run-${id}`);
-      else sprite.stop().setTexture(`hero-${id}`);
+      else sprite.play(`idle-${id}`, true);
     });
   }
 

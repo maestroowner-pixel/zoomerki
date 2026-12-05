@@ -14,6 +14,7 @@ const MS = { boost: 4000, jitter: 2500, invuln: 4000, double: 5000, magnet: 5000
 const FRIEND_SLOTS = [-52, 52, -100]; // где кореша стоят относительно героя
 const PARTY_COLORS = [0xff3fa4, 0x2de2ff, 0xffe600, 0x39ff88, 0xb18cff];
 const SLOWMO = 0.35;
+const BODY_H = 45; // от ступней до «центра» героя — для столкновений
 const FOOD_SOUND = { chips: 'crunch' };
 const EFFECT_SOUND = { heal: 'heal', invuln: 'invuln', double: 'double', magnet: 'magnet' };
 
@@ -38,6 +39,8 @@ export default class Game extends Phaser.Scene {
     this.pointerX = null;
     this.wasBoost = false;
     this.running = false;
+    this.hurtUntil = 0;
+    this.dustIn = 0;
     this.test = !!data.test;
     this.startLevelIdx = data.startLevel | 0;
     this.levelIdx = Math.max(0, Math.min(levels.length - 1, data.startLevel | 0));
@@ -54,7 +57,21 @@ export default class Game extends Phaser.Scene {
     this.H = H;
 
     this.bg = addBackground(this, this.level.id);
-    this.player = this.add.sprite(W / 2, H - GROUND_H - 36, `hero-${this.hero.id}`).setDepth(3);
+    this.FEET_Y = H - GROUND_H + 6;
+    this.playerShadow = this.add.image(W / 2, H - GROUND_H + 2, 'shadow').setDepth(2.5);
+    this.player = this.add
+      .sprite(W / 2, this.FEET_Y, `hero-${this.hero.id}`)
+      .setOrigin(0.5, 1)
+      .setDepth(3)
+      .play(`idle-${this.hero.id}`);
+
+    this.dust = this.add.particles(0, 0, 'dust', {
+      lifespan: 420, speedX: { min: -25, max: 25 }, speedY: { min: -35, max: -10 },
+      scale: { start: 0.7, end: 0 }, alpha: { start: 0.45, end: 0 }, tint: 0xd9c8b0, emitting: false,
+    }).setDepth(2.6);
+    this.twinkles = this.add.particles(0, 0, 'star', {
+      lifespan: 520, scale: { start: 0.9, end: 0 }, alpha: { start: 1, end: 0 }, rotate: { min: 0, max: 90 }, emitting: false,
+    }).setDepth(2.2);
 
     this.magnetRing = this.add.circle(0, 0, 70).setStrokeStyle(3, 0xfff3c4, 0.7).setDepth(2).setVisible(false);
     this.tweens.add({ targets: this.magnetRing, scale: { from: 0.8, to: 1.15 }, alpha: { from: 1, to: 0.4 }, duration: 450, yoyo: true, repeat: -1 });
@@ -134,7 +151,8 @@ export default class Game extends Phaser.Scene {
       this.spawnIn = Math.max(240, 850 - (this.elapsed / 1000) * 10) / this.level.speed;
     }
 
-    const { x: px, y: py } = this.player;
+    const px = this.player.x;
+    const py = this.player.y - BODY_H;
     const magnet = this.active('magnet');
     for (let i = this.items.length - 1; i >= 0; i--) {
       const it = this.items[i];
@@ -142,21 +160,45 @@ export default class Game extends Phaser.Scene {
       if (magnet && it.def.kind !== 'cringe') {
         // «реки» тянут всё хорошее (и банки — осторожно с тряской)
         const k = Math.min(1, 6 * dt * slow);
-        it.obj.x += (px - it.obj.x) * k;
+        it.baseX += (px - it.baseX) * k;
         if (it.obj.y > 0) it.obj.y += (py - it.obj.y) * k * 0.6;
       }
-      it.obj.angle += it.spin * slow * dt;
+      const ph = this.elapsed / 280 + it.phase;
+      if (it.def.kind === 'cringe') {
+        it.obj.x = it.baseX;
+        it.obj.angle += it.spin * slow * dt;
+        it.glow.setAlpha(0.45 + Math.sin(ph * 2) * 0.2);
+      } else {
+        it.obj.x = it.baseX + Math.sin(ph) * 7;
+        it.obj.angle = Math.sin(ph) * 10;
+        it.glow.setAlpha((it.rare ? 0.85 : 0.5) + Math.sin(ph * 1.5) * 0.12);
+      }
+      it.glow.setPosition(it.obj.x, it.obj.y);
+      if (it.rare && (it.tw -= dt) <= 0) {
+        it.tw = 0.11;
+        this.twinkles.emitParticleAt(it.obj.x + Phaser.Math.Between(-20, 20), it.obj.y + Phaser.Math.Between(-20, 20));
+      }
       const hitPlayer = Math.abs(it.obj.x - px) < 36 && Math.abs(it.obj.y - py) < 48;
       // кореша ловят всё, кроме кринжа (кринж пролетает сквозь них)
-      const hitFriend = it.def.kind !== 'cringe' && this.friends.some((f) => Math.abs(it.obj.x - f.sprite.x) < 28 && Math.abs(it.obj.y - f.sprite.y) < 42);
+      const hitFriend = it.def.kind !== 'cringe' && this.friends.some((f) => Math.abs(it.obj.x - f.sprite.x) < 28 && Math.abs(it.obj.y - (f.sprite.y - 38)) < 42);
       if (hitPlayer || hitFriend) {
         this.items.splice(i, 1);
         this.collect(it);
         it.obj.destroy();
+        it.glow.destroy();
         if (this.over) return;
-      } else if (it.obj.y > this.H - GROUND_H + 10) {
+      } else if (it.obj.y > this.H - GROUND_H + 4) {
+        // упал на землю: подпрыгнул и растаял
         this.items.splice(i, 1);
-        this.tweens.add({ targets: it.obj, alpha: 0, scale: 0.3, duration: 150, onComplete: () => it.obj.destroy() });
+        this.tweens.add({ targets: it.glow, alpha: 0, duration: 200, onComplete: () => it.glow.destroy() });
+        this.tweens.chain({
+          targets: it.obj,
+          tweens: [
+            { y: it.obj.y - 16, angle: it.obj.angle + 20, duration: 130, ease: 'Quad.easeOut' },
+            { y: it.obj.y + 2, alpha: 0, scale: 0.6, duration: 220, ease: 'Quad.easeIn' },
+          ],
+          onComplete: () => it.obj.destroy(),
+        });
       }
     }
 
@@ -197,11 +239,44 @@ export default class Game extends Phaser.Scene {
     }
     this.player.x = Phaser.Math.Clamp(this.player.x + dir * this.hero.speed * dt, 30, this.W - 30);
 
+    const id = this.hero.id;
     const moving = Math.abs(dir) > 0.1;
-    if (moving) this.player.setFlipX(dir < 0);
-    if (moving && !this.running) this.player.play(`run-${this.hero.id}`);
-    if (!moving && this.running) this.player.stop().setTexture(`hero-${this.hero.id}`);
+    if (moving) {
+      const left = dir < 0;
+      if (this.running && left !== this.player.flipX) this.squash(0.82, 1.08); // разворот
+      this.player.setFlipX(left);
+    }
+    if (this.elapsed >= this.hurtUntil) this.player.play(moving ? `run-${id}` : `idle-${id}`, true);
     this.running = moving;
+
+    // наклон в сторону бега (поворот вокруг ступней)
+    if (this.elapsed >= this.hurtUntil) {
+      const lean = moving ? dir * 8 : 0;
+      this.player.angle += (lean - this.player.angle) * Math.min(1, 10 * dt);
+    }
+
+    // пыль из-под кед
+    if (moving && (this.dustIn -= dt) <= 0) {
+      this.dustIn = 0.08;
+      this.dust.emitParticleAt(this.player.x - Math.sign(dir) * 14, this.FEET_Y - 6);
+    }
+    this.playerShadow.x = this.player.x;
+  }
+
+  hurt(fromX) {
+    const id = this.hero.id;
+    this.hurtUntil = this.elapsed + 420;
+    this.player.stop().setTexture(`hero-${id}-hurt`).setTintFill(0xffffff);
+    this.time.delayedCall(90, () => this.player.clearTint());
+    // отдача от удара
+    const push = Math.sign(this.player.x - fromX) || 1;
+    this.tweens.add({
+      targets: this.player,
+      x: Phaser.Math.Clamp(this.player.x + push * 22, 30, this.W - 30),
+      angle: push * 14,
+      duration: 160,
+      ease: 'Quad.easeOut',
+    });
   }
 
   spawn() {
@@ -214,13 +289,24 @@ export default class Game extends Phaser.Scene {
       .map((d) => ({ d, w: d.kind === 'cringe' ? d.weight * (1 + t / 45) : d.weight }));
     const def = weightedPick(pool).d;
     const x = Phaser.Math.Between(30, this.W - 30);
-    const obj = this.add.image(x, -30, def.sprite).setDepth(2);
+    const good = def.kind !== 'cringe';
+    const rare = good && def.weight <= 3;
+    const glowTint = !good ? 0xff3355 : rare ? 0xffe680 : def.kind === 'can' ? 0x39ff88 : 0xfff0c0;
+    const glow = this.add.image(x, -30, 'glow').setDepth(1.9).setTint(glowTint).setScale(0);
+    const obj = this.add.image(x, -30, def.sprite).setDepth(2).setScale(0);
+    this.tweens.add({ targets: obj, scale: 1, duration: 240, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: glow, scale: rare ? 1.15 : 0.85, duration: 240 });
     const base = Math.min(600, (190 + t * 6) * this.level.speed);
     this.items.push({
       def,
       obj,
+      glow,
+      rare,
+      baseX: x,
+      phase: Math.random() * Math.PI * 2,
+      tw: 0,
       vy: base * Phaser.Math.FloatBetween(0.85, 1.2),
-      spin: def.kind === 'cringe' ? Phaser.Math.Between(-90, 90) : 0,
+      spin: good ? 0 : Phaser.Math.Between(-90, 90),
     });
   }
 
@@ -229,10 +315,34 @@ export default class Game extends Phaser.Scene {
     this.sparks.explode(n, x, y);
   }
 
-  squash() {
-    this.tweens.killTweensOf(this.player);
+  squash(sx = 1.15, sy = 0.88) {
+    if (this.squashTween) this.squashTween.stop();
     this.player.setScale(1);
-    this.tweens.add({ targets: this.player, scaleX: 1.15, scaleY: 0.88, duration: 70, yoyo: true });
+    this.squashTween = this.tweens.add({ targets: this.player, scaleX: sx, scaleY: sy, duration: 70, yoyo: true });
+  }
+
+  // копия предмета улетает в счётчик HUD, счётчик подпрыгивает
+  flyToHud(obj, hudText) {
+    const ghost = this.add.image(obj.x, obj.y, obj.texture.key).setDepth(11);
+    this.tweens.add({
+      targets: ghost,
+      x: hudText.x + 12,
+      y: hudText.y + 10,
+      scale: 0.45,
+      angle: 360,
+      duration: 420,
+      ease: 'Cubic.easeIn',
+      onComplete: () => {
+        ghost.destroy();
+        this.pop(hudText);
+      },
+    });
+  }
+
+  pop(target) {
+    this.tweens.killTweensOf(target);
+    target.setScale(1);
+    this.tweens.add({ targets: target, scale: 1.25, duration: 90, yoyo: true, ease: 'Quad.easeOut' });
   }
 
   collect({ def, obj }) {
@@ -258,6 +368,8 @@ export default class Game extends Phaser.Scene {
       }
       this.lives--;
       sound.play('cringe');
+      this.hurt(x);
+      this.pop(this.livesText);
       this.burst(x, y, 0xff3b3b, 18);
       this.cameras.main.shake(200, 0.012);
       this.cameras.main.flash(150, 255, 0, 0);
@@ -276,6 +388,7 @@ export default class Game extends Phaser.Scene {
     if (def.kind === 'can') {
       this.cans++;
       this.canStreak++;
+      this.flyToHud(obj, this.canText);
       this.addScore(def.points);
       this.burst(x, y, 0x39ff88);
       if (this.canStreak >= JITTER_STREAK) {
@@ -298,6 +411,7 @@ export default class Game extends Phaser.Scene {
     // еда
     this.canStreak = 0;
     this.addScore(def.points);
+    this.pop(this.scoreText);
     this.burst(x, y, 0xffd76b);
     sound.play(EFFECT_SOUND[def.effect] ?? FOOD_SOUND[def.id] ?? 'catch');
     switch (def.effect) {
@@ -334,11 +448,14 @@ export default class Game extends Phaser.Scene {
     const usedIdx = this.friends.map((f) => f.idx);
     const idx = friendsData.findIndex((_, i) => !usedIdx.includes(i));
     const side = FRIEND_SLOTS[slot] < 0 ? -1 : 1;
+    const sx = side < 0 ? -30 : this.W + 30;
+    const shadow = this.add.image(sx, this.H - GROUND_H + 2, 'shadow').setScale(0.8).setDepth(2.4);
     const sprite = this.add
-      .sprite(side < 0 ? -30 : this.W + 30, this.player.y + 4, `hero-friend${idx}`)
+      .sprite(sx, this.FEET_Y, `hero-friend${idx}`)
+      .setOrigin(0.5, 1)
       .setScale(0.85)
       .setDepth(2.9);
-    this.friends.push({ sprite, idx, slot, name: friendsData[idx].name, running: false });
+    this.friends.push({ sprite, shadow, idx, slot, name: friendsData[idx].name, dustIn: 0 });
     sound.play('friend');
     this.burst(x, y, 0xb18cff);
     this.say(`${friendsData[idx].name} ${pick(slang.friendJoin)}`, x, y, '#b18cff');
@@ -353,12 +470,17 @@ export default class Game extends Phaser.Scene {
       f.sprite.x += dx * Math.min(1, 6 * dt);
       const moving = Math.abs(dx) > 3;
       if (moving) f.sprite.setFlipX(dx < 0);
-      if (moving && !f.running) f.sprite.play(`run-friend${f.idx}`);
-      if (!moving && f.running) f.sprite.stop().setTexture(`hero-friend${f.idx}`);
-      f.running = moving;
+      f.sprite.play(moving ? `run-friend${f.idx}` : `idle-friend${f.idx}`, true);
+      f.sprite.angle += ((moving ? Math.sign(dx) * 7 : 0) - f.sprite.angle) * Math.min(1, 10 * dt);
+      if (moving && (f.dustIn -= dt) <= 0) {
+        f.dustIn = 0.1;
+        this.dust.emitParticleAt(f.sprite.x - Math.sign(dx) * 12, this.FEET_Y - 6);
+      }
       // на тусе — пляшут
-      const bounce = party ? Math.abs(Math.sin(this.elapsed / 130 + f.slot)) * 12 : 0;
-      f.sprite.y = this.player.y + 4 - bounce;
+      const bounce = party ? Math.abs(Math.sin(this.elapsed / 130 + f.slot)) * 14 : 0;
+      f.sprite.y = this.FEET_Y - bounce;
+      f.shadow.x = f.sprite.x;
+      f.shadow.setScale(0.8 - bounce / 40);
     }
   }
 
@@ -366,10 +488,18 @@ export default class Game extends Phaser.Scene {
     const f = this.friends.pop();
     if (!f) return;
     sound.play('leave');
-    this.say(`${f.name}: ${line}`, f.sprite.x, f.sprite.y - 60, '#c8c0e8', true);
+    this.say(`${f.name}: ${line}`, f.sprite.x, f.sprite.y - 100, '#c8c0e8', true);
     const out = f.sprite.x < this.W / 2 ? -40 : this.W + 40;
     f.sprite.setFlipX(out < 0).play(`run-friend${f.idx}`);
-    this.tweens.add({ targets: f.sprite, x: out, duration: 700, onComplete: () => f.sprite.destroy() });
+    this.tweens.add({
+      targets: [f.sprite, f.shadow],
+      x: out,
+      duration: 700,
+      onComplete: () => {
+        f.sprite.destroy();
+        f.shadow.destroy();
+      },
+    });
   }
 
   startParty() {
@@ -457,15 +587,24 @@ export default class Game extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(20);
     t.x = Phaser.Math.Clamp(x, t.width / 2 + 8, this.W - t.width / 2 - 8);
-    this.tweens.add({ targets: t, y: t.y - 70, alpha: 0, duration: 1100, ease: 'Cubic.easeOut', onComplete: () => t.destroy() });
+    t.setScale(0.4).setAngle(Phaser.Math.Between(-6, 6));
+    this.tweens.chain({
+      targets: t,
+      tweens: [
+        { scale: 1.15, duration: 130, ease: 'Back.easeOut' },
+        { scale: 1, duration: 90 },
+        { y: t.y - 64, alpha: 0, duration: 900, delay: 220, ease: 'Cubic.easeIn' },
+      ],
+      onComplete: () => t.destroy(),
+    });
   }
 
   gameOver() {
     this.over = true;
     sound.stopMusic();
     sound.play('gameover');
-    this.player.stop().setTexture(`hero-${this.hero.id}`).setAlpha(1).setTint(0x888888);
-    this.tweens.add({ targets: this.player, angle: 90, y: this.player.y + 14, duration: 400, ease: 'Bounce.easeOut' });
+    this.player.stop().setTexture(`hero-${this.hero.id}-hurt`).setAlpha(1).setTint(0x9a9aaa);
+    this.tweens.add({ targets: this.player, angle: this.player.flipX ? -90 : 90, duration: 450, ease: 'Bounce.easeOut' });
     this.time.delayedCall(1000, () =>
       this.scene.start('GameOver', { score: Math.floor(this.score), cans: this.cans, heroId: this.hero.id, level: this.levelIdx, startLevel: this.startLevelIdx, test: this.test }),
     );
