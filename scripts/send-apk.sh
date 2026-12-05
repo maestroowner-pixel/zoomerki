@@ -15,7 +15,8 @@ APK=android/app/build/outputs/apk/debug/app-debug.apk
 DIR=~/Library/Application\ Support/CCShell
 VERSION=$(grep -m1 'versionName' android/app/build.gradle | cut -d'"' -f2)
 H=$(git log -1 --format=%h)
-CAPTION="Zoomerki $VERSION (Android, тестовая) · $H $(git log -1 --format=%s | head -c 80) · $(date '+%d.%m %H:%M')"
+SUBJ=$(git log -1 --format=%s)  # обрезаем по символам (zsh), а не по байтам — иначе бьётся кириллица
+CAPTION="Zoomerki $VERSION (Android, тестовая) · $H ${SUBJ[1,70]} · $(date '+%d.%m %H:%M')"
 [[ -n $* ]] && CAPTION="$CAPTION"$'\n'"$*"
 curl -sf "https://api.telegram.org/bot$(<$DIR/telegram-token)/sendDocument" \
   --form-string chat_id="$(<$DIR/telegram-chat)" --form-string caption="$CAPTION" \
