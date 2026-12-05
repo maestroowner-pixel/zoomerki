@@ -14,7 +14,7 @@ export default class Codex extends Phaser.Scene {
   }
 
   init(data) {
-    this.tab = data?.tab ?? 'items';
+    this.tab = data?.tab ?? import.meta.env.VITE_TAB ?? 'items'; // VITE_TAB — только для скриншотов
   }
 
   create() {
@@ -52,9 +52,12 @@ export default class Codex extends Phaser.Scene {
     const top = T + 120;
     const bottom = H - 96;
     this.list = this.add.container(0, top);
-    const maskShape = this.make.graphics({ add: false }).fillRect(0, top, W, bottom - top);
+    const maskShape = this.make.graphics({ add: false }).fillRect(0, top, W, bottom - top); // маска в координатах экрана
     this.list.setMask(maskShape.createGeometryMask());
-    const contentH = this.tab === 'items' ? this.buildItems(W) : this.buildChallenges(W);
+    // на широком экране (iPad) список — аккуратной колонкой по центру
+    const CW = Math.min(W, 600);
+    this.list.x = (W - CW) / 2;
+    const contentH = this.tab === 'items' ? this.buildItems(CW) : this.buildChallenges(CW);
     this.minY = Math.min(top, bottom - contentH - 12);
     this.top = top;
     this.enableScroll();

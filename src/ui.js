@@ -46,6 +46,7 @@ export function addBackground(scene, levelId = levels[0].id, bottom = 0) {
 
 // Отступ сверху под вырез/Dynamic Island — в единицах игры (0 в обычном браузере)
 export function safeTop(scene) {
+  if (import.meta.env.VITE_SAFETOP) return Number(import.meta.env.VITE_SAFETOP); // только для скриншотов
   if (scene.registry.has('safeTop')) return scene.registry.get('safeTop');
   let px = 0;
   try {
