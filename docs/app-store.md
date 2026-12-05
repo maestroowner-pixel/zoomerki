@@ -9,7 +9,7 @@
 |---|---|
 | Privacy Policy URL | https://maestroowner-pixel.github.io/zoomerki/privacy.html |
 | Support URL | https://maestroowner-pixel.github.io/zoomerki/support.html |
-| Marketing URL (необязательно) | https://maestroowner-pixel.github.io/zoomerki/ |
+| Marketing URL (необязательно) | https://maestroowner-pixel.github.io/zoomerki/ — лендинг |
 
 ## Основное
 | Поле | Значение | Символов |

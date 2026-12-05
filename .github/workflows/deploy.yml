@@ -25,9 +25,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # сайт: лендинг, privacy и support — в корне, игра для браузера — в /play/
+      - run: npm run site
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build

@@ -6,7 +6,11 @@
 npm install
 npm run dev      # локально, адрес покажет Vite (доступен и с телефона в той же сети)
 npm run build    # сборка в dist/
+npm run site     # сайт для GitHub Pages в _site/: лендинг + privacy + support, игра в _site/play/
 ```
+
+## Сайт
+`site/` — лендинг, `privacy.html`, `support.html` (EN / RU / KO, переключатель вверху). На GitHub Pages: лендинг — https://maestroowner-pixel.github.io/zoomerki/, игра в браузере — `…/zoomerki/play/`. Картинки в `site/img/` — уменьшенные скриншоты из `docs/screenshots/iphone-6.3/`.
 
 ## Где что менять
 - `src/data/slang.json` — все фразы, слоганы и вердикты.
