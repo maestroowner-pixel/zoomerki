@@ -17,6 +17,8 @@ const SLOWMO = 0.35;
 const BODY_H = 45; // от ступней до «центра» героя — для столкновений
 const PAD_H = 120; // полоса управления внизу: палец там, герой выше и его видно
 const TOUCH_SENS = 1.4; // палец сдвинулся на 10px — герой на 14px
+const STUN_MS = 1000; // головокружение после кринжа: всё замирает
+const GRACE_MS = 700; // после головокружения — неуязвимость, чтобы не словить кринж сразу
 const FOOD_SOUND = { chips: 'crunch' };
 const EFFECT_SOUND = { heal: 'heal', invuln: 'invuln', double: 'double', magnet: 'magnet' };
 
@@ -33,7 +35,9 @@ export default class Game extends Phaser.Scene {
     this.canStreak = 0;
     this.elapsed = 0;
     this.spawnIn = 600;
-    this.until = { boost: 0, jitter: 0, invuln: 0, double: 0, magnet: 0, party: 0 };
+    this.until = { boost: 0, jitter: 0, invuln: 0, double: 0, magnet: 0, party: 0, grace: 0 };
+    this.stunLeft = 0;
+    this.dizzyStars = [];
     this.friends = [];
     this.wasParty = false;
     this.items = [];
@@ -143,6 +147,10 @@ export default class Game extends Phaser.Scene {
 
   update(_, delta) {
     if (this.over) return;
+    if (this.stunLeft > 0) {
+      this.updateStun(delta);
+      return;
+    }
     const dt = delta / 1000;
     this.elapsed += delta;
 
@@ -232,7 +240,9 @@ export default class Game extends Phaser.Scene {
     // лёгкий параллакс от положения героя
     this.bg.parallax(this.player.x - this.W / 2);
 
-    const blink = this.active('invuln') && Math.floor(this.elapsed / 100) % 2;
+    const blink = (this.active('invuln') || this.active('grace')) && Math.floor(this.elapsed / 100) % 2;
+    // в прыжке тень меньше
+    this.playerShadow.setScale(Math.max(0.5, 1 - (this.FEET_Y - this.player.y) / 90));
     this.player.setAlpha(blink ? 0.4 : 1);
     this.magnetRing.setVisible(magnet).setPosition(px, py);
     this.overlays.double.setVisible(this.active('double'));
@@ -288,6 +298,63 @@ export default class Game extends Phaser.Scene {
       this.dust.emitParticleAt(this.player.x - Math.sign(dir) * 14, this.FEET_Y - 6);
     }
     this.playerShadow.x = this.player.x;
+  }
+
+  // радостный прыжок после вайба
+  hop(big = false) {
+    if (this.over) return;
+    if (this.hopTween) this.hopTween.stop();
+    const h = big ? 48 : 30;
+    this.hopTween = this.tweens.chain({
+      targets: this.player,
+      tweens: [
+        { y: this.FEET_Y - h, scaleY: 1.08, scaleX: 0.94, duration: 170, ease: 'Quad.easeOut' },
+        { y: this.FEET_Y, scaleY: 1, scaleX: 1, duration: 160, ease: 'Quad.easeIn' },
+      ],
+      onComplete: () => this.squash(1.18, 0.84),
+    });
+    this.friends.forEach((f, i) => {
+      this.tweens.add({ targets: f, hopY: { from: 0, to: h * 0.7 }, duration: 160, delay: 70 * (i + 1), yoyo: true, ease: 'Quad.easeOut' });
+    });
+  }
+
+  // головокружение: мир замирает, над головой кружатся звёздочки
+  stun() {
+    this.stunLeft = STUN_MS;
+    if (this.hopTween) this.hopTween.stop();
+    this.player.y = this.FEET_Y;
+    this.player.stop().setTexture(`hero-${this.hero.id}-hurt`);
+    this.friends.forEach((f) => f.sprite.anims.pause());
+    sound.setSlowmo(true);
+    this.dizzyStars = [0, 1, 2].map(() => this.add.image(0, 0, 'star').setTint(0xffe600));
+    this.dizzyStars.forEach((s) => this.tweens.add({ targets: s, scale: { from: 0, to: 0.9 }, duration: 200 }));
+  }
+
+  updateStun(delta) {
+    this.stunLeft -= delta;
+    const t = this.time.now / 1000;
+    const hx = this.player.x;
+    const hy = this.player.y - 92;
+    this.dizzyStars.forEach((s, i) => {
+      const a = t * 7 + (i * Math.PI * 2) / 3;
+      s.setPosition(hx + Math.cos(a) * 24, hy + Math.sin(a) * 7);
+      s.setDepth(Math.sin(a) > 0 ? 3.1 : 2.9); // звёздочки то перед головой, то за ней
+      s.angle += 8;
+    });
+    this.player.angle = Math.sin(t * 9) * 9; // покачивается
+    this.playerShadow.x = this.player.x;
+    if (this.stunLeft <= 0) this.endStun();
+  }
+
+  endStun() {
+    this.stunLeft = 0;
+    this.dizzyStars.forEach((s) => s.destroy());
+    this.dizzyStars = [];
+    this.friends.forEach((f) => f.sprite.anims.resume());
+    sound.setSlowmo(this.active('boost'));
+    this.until.grace = this.elapsed + GRACE_MS;
+    this.hurtUntil = this.elapsed + 120;
+    this.player.angle = 0;
   }
 
   hurt(fromX) {
@@ -378,6 +445,10 @@ export default class Game extends Phaser.Scene {
     const phrase = (fallback) => pick(def.phrases?.length ? def.phrases : fallback);
 
     if (def.kind === 'cringe') {
+      if (this.active('grace')) {
+        this.burst(x, y, 0xffffff, 6);
+        return;
+      }
       if (this.active('invuln')) {
         this.addScore(5);
         sound.play('catch');
@@ -402,6 +473,7 @@ export default class Game extends Phaser.Scene {
       this.cameras.main.flash(150, 255, 0, 0);
       this.say(phrase(slang.hitCringe), x, y, '#ff4d4d');
       if (this.lives <= 0) this.gameOver();
+      else this.stun();
       return;
     }
 
@@ -409,6 +481,7 @@ export default class Game extends Phaser.Scene {
 
     if (def.kind === 'friend') {
       this.addFriend(x, y);
+      this.hop(true);
       return;
     }
 
@@ -432,6 +505,7 @@ export default class Game extends Phaser.Scene {
         sound.play('can');
         this.say(`+${def.points}`, x, y, '#39ff88', true);
       }
+      if (this.elapsed >= this.until.jitter) this.hop(this.active('boost'));
       return;
     }
 
@@ -439,6 +513,7 @@ export default class Game extends Phaser.Scene {
     this.canStreak = 0;
     this.addScore(def.points);
     this.pop(this.scoreText);
+    this.hop(def.weight <= 3 || !!def.effect);
     this.burst(x, y, 0xffd76b);
     sound.play(EFFECT_SOUND[def.effect] ?? FOOD_SOUND[def.id] ?? 'catch');
     switch (def.effect) {
@@ -505,7 +580,7 @@ export default class Game extends Phaser.Scene {
       }
       // на тусе — пляшут
       const bounce = party ? Math.abs(Math.sin(this.elapsed / 130 + f.slot)) * 14 : 0;
-      f.sprite.y = this.FEET_Y - bounce;
+      f.sprite.y = this.FEET_Y - bounce - (f.hopY || 0);
       f.shadow.x = f.sprite.x;
       f.shadow.setScale(0.8 - bounce / 40);
     }
@@ -636,6 +711,9 @@ export default class Game extends Phaser.Scene {
 
   gameOver() {
     this.over = true;
+    if (this.hopTween) this.hopTween.stop();
+    this.player.y = this.FEET_Y;
+    this.playerShadow.setScale(1);
     sound.stopMusic();
     sound.play('gameover');
     this.player.stop().setTexture(`hero-${this.hero.id}-hurt`).setAlpha(1).setTint(0x9a9aaa);
