@@ -11,13 +11,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window?.rootViewController = CAPBridgeViewController()
         window?.makeKeyAndVisible()
 
-        // iPad с окнами (iPadOS 26+): не даём системе открыть игру узким «телефонным» окошком —
-        // минимальный размер окна = почти весь экран, так игра стартует развёрнутой.
-        if UIDevice.current.userInterfaceIdiom == .pad, let limits = windowScene.sizeRestrictions {
-            let screen = windowScene.screen.bounds.size
-            let side = min(screen.width, screen.height)
-            limits.minimumSize = CGSize(width: side * 0.75, height: side)
-        }
 
         SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
     }

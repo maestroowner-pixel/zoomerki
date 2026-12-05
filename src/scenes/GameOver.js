@@ -11,7 +11,7 @@ export default class GameOver extends Phaser.Scene {
     super('GameOver');
   }
 
-  create({ score, cans, heroId, level = 0, startLevel = 0, test = false, chain = null }) {
+  create({ score = 0, cans = 0, heroId = 'pinky', level = 0, startLevel = 0, test = false, chain = null }) {
     const { width: W, height: H } = this.scale;
     const save = loadSave();
     // тестовые забеги не портят рекорды
@@ -53,11 +53,16 @@ export default class GameOver extends Phaser.Scene {
       this.scene.start(key, data);
     };
     const restart = () => go('Game', { heroId, startLevel, test });
-    makeButton(this, H * 0.7, t('again'), 0x3ddc84, restart, { sfx: 'confirm', haptic: 'press' });
-    makeButton(this, H * 0.79, t('changeHero'), 0x6a5acd, () => go('HeroSelect'));
-    makeButton(this, H * 0.88, t('share'), 0xff5fb8, () =>
+    makeButton(this, H * 0.685, t('again'), 0x3ddc84, restart, { sfx: 'confirm', haptic: 'press' });
+    makeButton(this, H * 0.763, t('changeHero'), 0x6a5acd, () => go('HeroSelect'));
+    makeButton(this, H * 0.841, t('share'), 0xff5fb8, () =>
       this.share(t('shareText', { title: verdict.title, score, cans })),
     );
+    makeButton(this, H * 0.919, t('toMenu'), 0xffe066, () => go('Menu'), { sfx: 'back' });
+    this.input.keyboard.once('keydown-ESC', () => {
+      uiTap('back');
+      go('Menu');
+    });
 
     const keyRestart = () => {
       uiTap('confirm', 'press');
@@ -78,7 +83,7 @@ export default class GameOver extends Phaser.Scene {
   toast(msg) {
     const { width: W, height: H } = this.scale;
     const t = this.add
-      .text(W / 2, H - 30, msg, { fontFamily: FONT, fontSize: '16px', color: '#ffffff' })
+      .text(W / 2, H - 14, msg, { fontFamily: FONT, fontSize: '15px', color: '#ffffff' })
       .setOrigin(0.5);
     this.tweens.add({ targets: t, alpha: 0, delay: 1200, duration: 500, onComplete: () => t.destroy() });
   }
