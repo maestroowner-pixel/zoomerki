@@ -220,3 +220,11 @@ footer .sp { margin-left: auto; }
 .vs li .it { flex: 0 0 auto; width: 30px; height: 36px; object-fit: contain; image-rendering: auto; }
 .vs .vibe .it { filter: drop-shadow(0 0 4px rgba(255, 230, 140, 0.8)); }
 .vs .cringe .it { filter: drop-shadow(0 0 4px rgba(255, 60, 90, 0.6)); }
+
+/* спрайты вместо эмодзи в карточках фич */
+.feature .ico.sp { display: flex; align-items: flex-end; gap: 6px; height: 48px; }
+.feature .ico.sp img { height: 38px; width: auto; image-rendering: auto; filter: drop-shadow(0 0 4px rgba(255, 230, 140, 0.75)); }
+.feature .ico.sp img.bad { filter: drop-shadow(0 0 4px rgba(255, 60, 90, 0.6)); }
+.feature .ico.sp img.hero { height: 48px; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.15)); }
+.feature .ico.sp img.flip { transform: scaleX(-1); }
+.feature .ico.sp .arrow { font: 800 14px/38px inherit; color: var(--muted); }
