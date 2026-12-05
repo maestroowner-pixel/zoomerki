@@ -2,11 +2,15 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Зуммерки</title>
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <style>
-      html, body { margin: 0; height: 100%; background: #0d0820; overflow: hidden; touch-action: none; }
-      #game { width: 100%; height: 100%; }
+      html, body { margin: 0; height: 100%; background: #0d0820; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      /* игра на весь экран (небо уходит под вырез), HUD сам отступает от выреза — см. safeTop() */
+      #game { position: fixed; inset: 0; }
     </style>
   </head>
   <body>

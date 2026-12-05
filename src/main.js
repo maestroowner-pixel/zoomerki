@@ -6,11 +6,16 @@ import HeroSelect from './scenes/HeroSelect.js';
 import Game from './scenes/Game.js';
 import GameOver from './scenes/GameOver.js';
 
+// Ширина игры фиксированная (480), высота — под пропорции экрана: на вытянутых
+// iPhone игра занимает весь экран без чёрных полос сверху и снизу.
+const ratio = window.innerHeight / Math.max(1, window.innerWidth);
+const HEIGHT = Math.round(Math.min(1100, Math.max(854, 480 * ratio)));
+
 new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   width: 480,
-  height: 854,
+  height: HEIGHT,
   backgroundColor: '#1a1033',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   scene: [Boot, Menu, HeroSelect, Game, GameOver],

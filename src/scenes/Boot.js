@@ -39,9 +39,10 @@ export default class Boot extends Phaser.Scene {
     };
 
     // голова с вариантами (обычная / моргнул / «ай») + аксессуар
-    const head = (variant = {}) => {
-      const rows = HERO.head.map((r, i) => variant[i] ?? r);
-      return h.accessory ? overlay(rows, ACCESSORIES[h.accessory.type]) : rows;
+    const head = (variant = {}, armsUp = false) => {
+      let rows = HERO.head.map((r, i) => variant[i] ?? r);
+      if (h.accessory) rows = overlay(rows, ACCESSORIES[h.accessory.type]);
+      return armsUp ? overlay(rows, HERO.armsUp) : rows;
     };
     const { torso, legs } = HERO;
     // contact-кадры ниже на пиксель, passing — выше: получается подпрыгивание при беге
@@ -50,7 +51,8 @@ export default class Boot extends Phaser.Scene {
     const frames = {
       idle: low([...head(), ...torso.neutral, ...legs.idle]),
       blink: low([...head(HERO.blink), ...torso.neutral, ...legs.idle]),
-      hurt: low([...head(HERO.hurt), ...torso.swing, ...legs.idle]),
+      hurt: low([...head(HERO.hurt, true), ...torso.up, ...legs.idle]),
+      cheer: high([...head(HERO.cheer, true), ...torso.up, ...legs.idle]),
       run1: low([...head(), ...torso.swing, ...legs.contact]),
       run2: high([...head(), ...torso.neutral, ...legs.passing]),
       run3: low([...head(), ...mirrorRows(torso.swing), ...mirrorRows(legs.contact)]),

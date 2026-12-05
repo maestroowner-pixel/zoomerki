@@ -5,7 +5,8 @@ import slang from '../data/slang.json';
 import levels from '../data/levels.json';
 import friendsData from '../data/friends.json';
 import { sound } from '../audio.js';
-import { addBackground, addMuteButton, GROUND_H } from '../ui.js';
+import { buzz } from '../native.js';
+import { addBackground, addMuteButton, safeTop, GROUND_H } from '../ui.js';
 import { FONT, pick, weightedPick } from '../util.js';
 
 const BOOST_EVERY = 5; // каждые N банок — буст
@@ -48,6 +49,7 @@ export default class Game extends Phaser.Scene {
     this.wasBoost = false;
     this.running = false;
     this.hurtUntil = 0;
+    this.cheerUntil = 0;
     this.dustIn = 0;
     this.test = !!data.test;
     this.startLevelIdx = data.startLevel | 0;
@@ -107,14 +109,15 @@ export default class Game extends Phaser.Scene {
     };
 
     const hud = { fontFamily: FONT, fontSize: '22px', color: '#ffffff', stroke: '#000000', strokeThickness: 4 };
-    this.scoreText = this.add.text(16, 14, '', hud).setDepth(10);
-    this.livesText = this.add.text(W - 52, 16, '', { ...hud, fontSize: '20px' }).setOrigin(1, 0).setDepth(10);
-    this.canText = this.add.text(16, 48, '', { ...hud, fontSize: '17px', color: '#39ff88' }).setDepth(10);
+    const T = safeTop(this); // под вырезом iPhone
+    this.scoreText = this.add.text(16, 14 + T, '', hud).setDepth(10);
+    this.livesText = this.add.text(W - 52, 16 + T, '', { ...hud, fontSize: '20px' }).setOrigin(1, 0).setDepth(10);
+    this.canText = this.add.text(16, 48 + T, '', { ...hud, fontSize: '17px', color: '#39ff88' }).setDepth(10);
     this.statusText = this.add
-      .text(W / 2, 96, '', { ...hud, fontSize: '18px', color: '#ffe600' })
+      .text(W / 2, 96 + T, '', { ...hud, fontSize: '18px', color: '#ffe600' })
       .setOrigin(0.5, 0)
       .setDepth(10);
-    this.levelText = this.add.text(16, 74, '', { ...hud, fontSize: '15px', color: '#c8c0e8' }).setDepth(10);
+    this.levelText = this.add.text(16, 74 + T, '', { ...hud, fontSize: '15px', color: '#c8c0e8' }).setDepth(10);
     addMuteButton(this, W - 10, 12);
 
     this.keys = this.input.keyboard.addKeys('LEFT,RIGHT,A,D');
@@ -283,7 +286,7 @@ export default class Game extends Phaser.Scene {
       if (this.running && left !== this.player.flipX) this.squash(0.82, 1.08); // разворот
       this.player.setFlipX(left);
     }
-    if (this.elapsed >= this.hurtUntil) this.player.play(moving ? `run-${id}` : `idle-${id}`, true);
+    if (this.elapsed >= this.hurtUntil && this.elapsed >= this.cheerUntil) this.player.play(moving ? `run-${id}` : `idle-${id}`, true);
     this.running = moving;
 
     // наклон в сторону бега (поворот вокруг ступней)
@@ -305,6 +308,9 @@ export default class Game extends Phaser.Scene {
     if (this.over) return;
     if (this.hopTween) this.hopTween.stop();
     const h = big ? 48 : 30;
+    // в прыжке — руки вверх
+    this.cheerUntil = this.elapsed + 330;
+    if (this.elapsed >= this.hurtUntil) this.player.stop().setTexture(`hero-${this.hero.id}-cheer`);
     this.hopTween = this.tweens.chain({
       targets: this.player,
       tweens: [
@@ -466,6 +472,7 @@ export default class Game extends Phaser.Scene {
       }
       this.lives--;
       sound.play('cringe');
+      buzz('hit');
       this.hurt(x);
       this.pop(this.livesText);
       this.burst(x, y, 0xff3b3b, 18);
@@ -488,6 +495,7 @@ export default class Game extends Phaser.Scene {
     if (def.kind === 'can') {
       this.cans++;
       this.canStreak++;
+      buzz('tap');
       this.flyToHud(obj, this.canText);
       this.addScore(def.points);
       this.burst(x, y, 0x39ff88);
@@ -607,6 +615,7 @@ export default class Game extends Phaser.Scene {
   startParty() {
     this.until.party = this.elapsed + MS.party;
     sound.play('party');
+    buzz('success');
     this.cameras.main.flash(250, 255, 63, 164);
     const t = this.add
       .text(this.W / 2, this.H * 0.4, pick(slang.party), {
@@ -639,6 +648,7 @@ export default class Game extends Phaser.Scene {
     this.bg.switchTo(this.level.id);
     sound.setBpm(this.level.bpm);
     sound.play('levelup');
+    buzz('success');
     this.cameras.main.flash(300, 255, 255, 255);
     this.banner(pick(slang.levelUp));
   }

@@ -1,0 +1,11 @@
+{
+  "appId": "com.kukasoft.zoomerki",
+  "appName": "Зуммерки",
+  "webDir": "dist",
+  "backgroundColor": "#1a1033",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#1a1033"
+  }
+}

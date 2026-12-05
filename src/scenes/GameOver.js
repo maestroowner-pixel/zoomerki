@@ -3,8 +3,9 @@ import slang from '../data/slang.json';
 import { loadSave, writeSave } from '../storage.js';
 import { FONT } from '../util.js';
 import { sound } from '../audio.js';
+import { shareText } from '../native.js';
 import levels from '../data/levels.json';
-import { levelIndex, addBackground, addMuteButton } from '../ui.js';
+import { levelIndex, addBackground, addMuteButton, safeTop } from '../ui.js';
 
 export default class GameOver extends Phaser.Scene {
   constructor() {
@@ -33,7 +34,7 @@ export default class GameOver extends Phaser.Scene {
     const txt = (y, s, style) =>
       this.add.text(W / 2, y, s, { fontFamily: FONT, align: 'center', wordWrap: { width: W - 60 }, ...style }).setOrigin(0.5);
 
-    if (test) txt(H * 0.05, 'ТЕСТОВЫЙ ЗАБЕГ — рекорд не сохраняется', { fontSize: '14px', color: '#ffe600' });
+    if (test) txt(H * 0.05 + safeTop(this), 'ТЕСТОВЫЙ ЗАБЕГ — рекорд не сохраняется', { fontSize: '14px', color: '#ffe600' });
     txt(H * 0.12, 'Вайб закончился', { fontSize: '36px', fontStyle: 'bold', color: '#ff5fb8' });
     txt(H * 0.22, `${score}`, { fontSize: '64px', fontStyle: 'bold', color: '#ffffff' });
     txt(H * 0.29, isRecord ? '🏆 Новый рекорд!' : `Рекорд: ${save.best}`, { fontSize: '20px', color: '#ffe600' });
@@ -73,12 +74,7 @@ export default class GameOver extends Phaser.Scene {
   async share(text) {
     sound.play('click');
     try {
-      if (navigator.share) {
-        await navigator.share({ text });
-      } else {
-        await navigator.clipboard.writeText(text);
-        this.toast('Скопировано — кидай в чат');
-      }
+      if ((await shareText(text)) === 'copied') this.toast('Скопировано — кидай в чат');
     } catch {
       /* отмена шаринга — ок */
     }

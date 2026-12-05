@@ -25,24 +25,39 @@ export const HERO = {
   // замены строк головы для моргания и «ай»
   blink: { 5: '..HKKKKKKKKKKD..', 6: '..HKKEEKKEEKKH..' },
   hurt: { 5: '..HKEKEKKEKEKD..', 6: '..HKKEKKKKEKKH..', 8: '...kKKMMMMKKk...' },
+  cheer: { 8: '...kKKMMMMKKk...' },
+  // поднятые руки по бокам головы (строки 6–9 головы)
+  armsUp: ['', '', '', '', '', '', 'KK............KK', 'ss............ss', 'ss............ss', '.ss..........ss.'],
   torso: {
+    // руки опущены по бокам (рукава отделены от худи контуром)
     neutral: [
-      '....SSSSSSSS....',
-      '...SSSTSSTSSS...',
+      '...SSSSSSSSSS...',
       '..sSSSTSSTSSSs..',
-      '..sSSSSSSSSSSs..',
-      '..sSSSsssSSSSs..',
-      '..KSSSsssSSSSK..',
+      '.ssSSSTSSTSSSss.',
+      '.ss.SSSSSSSS.ss.',
+      '.ss.SSsssSSS.ss.',
+      '.KK.SSsssSSS.KK.',
       '...SSSSSSSSSS...',
     ],
+    // бег: левая рука вперёд-вверх, правая назад-вниз
     swing: [
-      '....SSSSSSSS....',
-      '..KsSSTSSTSSS...',
-      '..sSSSTSSTSSSs..',
-      '...SSSSSSSSSSs..',
-      '...SSSsssSSSSs..',
-      '...SSSsssSSSSs..',
-      '...SSSSSSSSSSK..',
+      '...SSSSSSSSSS...',
+      '.KsSSSTSSTSSSs..',
+      '.ssSSSTSSTSSSss.',
+      '.s..SSSSSSSS.ss.',
+      '....SSsssSSS.ss.',
+      '....SSsssSSS.ss.',
+      '...SSSSSSSSSSKK.',
+    ],
+    // обе руки вверх (кисти — в оверлее armsUp поверх головы): «ура!» и «аааа»
+    up: [
+      '..sSSSSSSSSSSs..',
+      '...SSSTSSTSSS...',
+      '...SSSTSSTSSS...',
+      '...SSSSSSSSSS...',
+      '...SSSsssSSSS...',
+      '...SSSsssSSSS...',
+      '...SSSSSSSSSS...',
     ],
   },
   legs: {
