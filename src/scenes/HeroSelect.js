@@ -1,0 +1,76 @@
+import Phaser from 'phaser';
+import heroes from '../data/heroes.json';
+import { sound } from '../audio.js';
+import levels from '../data/levels.json';
+import { loadSave } from '../storage.js';
+import { levelIndex, addBackground, addMuteButton } from '../ui.js';
+import { FONT } from '../util.js';
+
+export default class HeroSelect extends Phaser.Scene {
+  constructor() {
+    super('HeroSelect');
+  }
+
+  create() {
+    const { width: W, height: H } = this.scale;
+    addBackground(this, levels[levelIndex(loadSave().maxLevel)].id);
+    addMuteButton(this, W - 12, 12);
+    this.add
+      .text(W / 2, H * 0.12, 'Выбери героя', {
+        fontFamily: FONT, fontSize: '36px', fontStyle: 'bold', color: '#ffffff', stroke: '#000000', strokeThickness: 5,
+      })
+      .setOrigin(0.5);
+
+    this.cards = heroes.map((h, i) => {
+      const x = W * (i === 0 ? 0.28 : 0.72);
+      const y = H * 0.42;
+      const card = this.add.rectangle(x, y, 200, 330, 0x1c1236, 0.85).setInteractive({ useHandCursor: true });
+      const sprite = this.add.sprite(x, y - 60, `hero-${h.id}`).setScale(2);
+      this.add
+        .text(x, y + 62, h.name, {
+          fontFamily: FONT, fontSize: '28px', fontStyle: 'bold', color: h.hair, stroke: '#000000', strokeThickness: 4,
+        })
+        .setOrigin(0.5);
+      this.add
+        .text(x, y + 115, h.perk, { fontFamily: FONT, fontSize: '17px', color: '#dddddd', align: 'center' })
+        .setOrigin(0.5);
+      card.on('pointerover', () => this.select(i));
+      card.on('pointerdown', () => this.start(i));
+      return { card, sprite, id: h.id };
+    });
+
+    this.add
+      .text(W / 2, H * 0.78, 'Тапни по герою\n(или ← → и Enter)', {
+        fontFamily: FONT, fontSize: '18px', color: '#c8c0e8', align: 'center', stroke: '#000000', strokeThickness: 3,
+      })
+      .setOrigin(0.5);
+
+    this.sel = -1;
+    this.starting = false;
+    this.select(0);
+    this.input.keyboard.on('keydown-LEFT', () => this.select(0));
+    this.input.keyboard.on('keydown-RIGHT', () => this.select(1));
+    this.input.keyboard.on('keydown-ENTER', () => this.start(this.sel));
+    this.input.keyboard.on('keydown-SPACE', () => this.start(this.sel));
+  }
+
+  select(i) {
+    if (i === this.sel) return;
+    if (this.sel >= 0) sound.play('click');
+    this.sel = i;
+    this.cards.forEach(({ card, sprite, id }, j) => {
+      const on = j === i;
+      card.setStrokeStyle(4, on ? 0x3ddc84 : 0x444466);
+      if (on) sprite.play(`run-${id}`);
+      else sprite.stop().setTexture(`hero-${id}`);
+    });
+  }
+
+  start(i) {
+    if (this.starting) return;
+    this.starting = true;
+    sound.unlock();
+    sound.play('catch');
+    this.scene.start('Game', { heroId: heroes[i].id });
+  }
+}

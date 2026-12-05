@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pinky",
+    "name": "Пинки",
+    "hair": "#ff5fb8",
+    "pants": "#3ddc84",
+    "shirt": "#f4f4f4",
+    "speed": 430,
+    "lives": 3,
+    "perk": "Шустрая\n3 жизни"
+  },
+  {
+    "id": "mint",
+    "name": "Мятный",
+    "hair": "#3ddc84",
+    "pants": "#ff5fb8",
+    "shirt": "#6c5ce7",
+    "speed": 340,
+    "lives": 4,
+    "perk": "Не спешит\n4 жизни"
+  }
+]
