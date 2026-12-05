@@ -58,7 +58,9 @@
     "chNone": "not tried yet",
     "chTiers": "🥉{a} 🥈{b} 🥇{c}",
     "chTotal": "Medals: 🥇{g}  🥈{s}  🥉{b}  of {all}",
-    "back": "←  Back"
+    "back": "←  Back",
+    "hintVibe": "Green — catch it!",
+    "hintCringe": "Red — dodge it!"
   },
   "signs": {
     "selpo": "STORE",

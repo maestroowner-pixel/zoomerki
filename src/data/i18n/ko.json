@@ -59,7 +59,9 @@
     "chNone": "아직 도전 안 함",
     "chTiers": "🥉{a} 🥈{b} 🥇{c}",
     "chTotal": "메달: 🥇{g}  🥈{s}  🥉{b}  / {all}",
-    "back": "←  뒤로"
+    "back": "←  뒤로",
+    "hintVibe": "초록색 — 잡아라!",
+    "hintCringe": "빨간색 — 피해라!"
   },
   "signs": {
     "selpo": "구멍가게",

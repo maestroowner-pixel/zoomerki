@@ -1,5 +1,5 @@
 const KEY = 'zoomerki-save-v1';
-const DEFAULTS = { best: 0, totalCans: 0, maxLevel: 0, chains: {}, seen: {} };
+const DEFAULTS = { best: 0, totalCans: 0, maxLevel: 0, chains: {}, seen: {}, hints: 0 };
 
 export function loadSave() {
   try {
