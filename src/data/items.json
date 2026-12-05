@@ -32,5 +32,25 @@
 
   { "id": "zoomcall",  "kind": "cringe", "sprite": "zoomcall",  "levels": ["megapolis"], "weight": 8, "phrases": ["Созвон в 9:00", "Вас не слышно, вы на муте"] },
   { "id": "mortgage",  "kind": "cringe", "sprite": "mortgage",  "levels": ["megapolis"], "weight": 6, "phrases": ["Ипотека на 30 лет", "Студия 12 м², зато в центре"] },
-  { "id": "sneakers",  "kind": "food",   "sprite": "sneakers",  "levels": ["megapolis"], "weight": 3, "points": 60, "phrases": ["Залетели кроссы с дропа", "Лимитка!"] }
+  { "id": "sneakers",  "kind": "food",   "sprite": "sneakers",  "levels": ["megapolis"], "weight": 3, "points": 60, "phrases": ["Залетели кроссы с дропа", "Лимитка!"] },
+
+  { "id": "crowd",      "kind": "cringe", "sprite": "crowd",      "levels": ["metro"], "weight": 8, "phrases": ["Давка в час пик", "Вы выходите на следующей?"] },
+  { "id": "inspector",  "kind": "cringe", "sprite": "inspector",  "levels": ["metro"], "weight": 6, "phrases": ["Предъявите проездной", "Молодой человек, пройдёмте"] },
+  { "id": "headphones", "kind": "food",   "sprite": "headphones", "levels": ["metro"], "weight": 6, "points": 25, "phrases": ["Шумодав включён", "Плейлист спас"] },
+
+  { "id": "raincloud",  "kind": "cringe", "sprite": "raincloud",  "levels": ["festival"], "weight": 8, "phrases": ["Ливень на опен-эйре", "Дождевик за 900 ₽"] },
+  { "id": "toilet",     "kind": "cringe", "sprite": "toilet",     "levels": ["festival"], "weight": 6, "phrases": ["Очередь в туалет на час", "Занято!!!"] },
+  { "id": "glowstick",  "kind": "food",   "sprite": "glowstick",  "levels": ["festival"], "weight": 6, "points": 30, "phrases": ["Светим палками", "Прыгаем!"] },
+
+  { "id": "mosquito",   "kind": "cringe", "sprite": "mosquito",   "levels": ["bali"], "weight": 8, "phrases": ["Ззззз... укусил", "Москитная сетка не спасла"] },
+  { "id": "badwifi",    "kind": "cringe", "sprite": "badwifi",    "levels": ["bali"], "weight": 7, "phrases": ["Wi-Fi 2 Мбит", "Созвон отвалился"] },
+  { "id": "coconut",    "kind": "food",   "sprite": "coconut",    "levels": ["bali"], "weight": 6, "points": 30, "effect": "heal", "phrases": ["Кокос — это база", "Дауншифтинг"] },
+
+  { "id": "glitch",     "kind": "cringe", "sprite": "glitch",     "levels": ["metaverse"], "weight": 8, "phrases": ["Глюк текстур", "Ошибка 404: вайб не найден"] },
+  { "id": "robot",      "kind": "cringe", "sprite": "robot",      "levels": ["metaverse"], "weight": 7, "phrases": ["Тебя заменила нейросеть", "Я тоже умею в мемы"] },
+  { "id": "like",       "kind": "food",   "sprite": "like",       "levels": ["metaverse"], "weight": 6, "points": 35, "phrases": ["+1 лайк", "Залетело!"] },
+
+  { "id": "meteor",     "kind": "cringe", "sprite": "meteor",     "levels": ["mars"], "weight": 8, "phrases": ["Метеорит!", "Космический кринж"] },
+  { "id": "hourglass",  "kind": "cringe", "sprite": "hourglass",  "levels": ["mars"], "weight": 6, "phrases": ["Пинг с Землёй: 20 минут", "Сообщение доставлено... через год"] },
+  { "id": "spacefood",  "kind": "food",   "sprite": "spacefood",  "levels": ["mars"], "weight": 6, "points": 40, "effect": "heal", "phrases": ["Лапша в тюбике", "Космическая еда"] }
 ]

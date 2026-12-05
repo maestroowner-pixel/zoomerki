@@ -1,6 +1,11 @@
 [
-  { "id": "kolkhoz",   "name": "Колхоз «Рассвет»", "subtitle": "Wi-Fi только у сельпо",  "minScore": 0,    "speed": 1.0, "bpm": 100 },
-  { "id": "raicentr",  "name": "Райцентр",         "subtitle": "Есть ТЦ, ДК и шаурма",   "minScore": 250,  "speed": 1.1, "bpm": 108 },
-  { "id": "city",      "name": "Большой город",    "subtitle": "Самокаты и кофе за 400", "minScore": 650,  "speed": 1.2, "bpm": 116 },
-  { "id": "megapolis", "name": "Мегаполис",        "subtitle": "Вайбы — имба",           "minScore": 1300, "speed": 1.3, "bpm": 126 }
+  {"id": "kolkhoz", "name": "Колхоз «Рассвет»", "subtitle": "Wi-Fi только у сельпо", "minScore": 0, "speed": 1.0, "bpm": 100},
+  {"id": "raicentr", "name": "Райцентр", "subtitle": "Есть ТЦ, ДК и шаурма", "minScore": 250, "speed": 1.1, "bpm": 108},
+  {"id": "city", "name": "Большой город", "subtitle": "Самокаты и кофе за 400", "minScore": 650, "speed": 1.2, "bpm": 116},
+  {"id": "megapolis", "name": "Мегаполис", "subtitle": "Вайбы — имба", "minScore": 1300, "speed": 1.3, "bpm": 126},
+  {"id": "metro", "name": "Метро в час пик", "subtitle": "Осторожно, двери закрываются", "minScore": 2000, "speed": 1.38, "bpm": 132},
+  {"id": "festival", "name": "Фестиваль", "subtitle": "Хедлайнер выйдет через 3 часа", "minScore": 2900, "speed": 1.46, "bpm": 138},
+  {"id": "bali", "name": "Релокация: Бали", "subtitle": "Работаю удалённо с пляжа", "minScore": 4000, "speed": 1.54, "bpm": 104},
+  {"id": "metaverse", "name": "Метавселенная", "subtitle": "Загрузка вайба: 99%", "minScore": 5300, "speed": 1.62, "bpm": 144},
+  {"id": "mars", "name": "Колония на Марсе", "subtitle": "Вайб за пределами Земли", "minScore": 7000, "speed": 1.7, "bpm": 150}
 ]

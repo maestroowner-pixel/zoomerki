@@ -418,6 +418,397 @@ const LEVELS = {
       ctx.restore();
     },
   },
+
+  metro: {
+    sky(ctx, w, h) {
+      gradient(ctx, w, h, [[0, '#15141c'], [1, '#3a3540']]);
+      // свод тоннеля
+      ctx.fillStyle = '#2a2632';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, 0, w * 0.75, h * 0.32, 0, 0, Math.PI);
+      ctx.fill();
+      for (let x = 40; x < w; x += 100) glowCircle(ctx, x, h * 0.12, 8, '#fff6d0', 30);
+    },
+    far(ctx, w, h) {
+      ctx.fillStyle = '#c9c2b0';
+      ctx.fillRect(0, h - 270, w, 270);
+      ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+      ctx.lineWidth = 1;
+      for (let y = h - 270; y < h; y += 16) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      for (let x = 0; x < w; x += 24) {
+        ctx.beginPath(); ctx.moveTo(x, h - 270); ctx.lineTo(x, h); ctx.stroke();
+      }
+      // мозаичная полоса и название станции
+      ctx.fillStyle = '#8a2b2b';
+      ctx.fillRect(0, h - 250, w, 10);
+      sign(ctx, 'СТ. КРИНЖЕВСКАЯ', w / 2, h - 205, { bg: '#1f2a5a', fg: '#ffffff', size: 17, pad: 7 });
+      glowCircle(ctx, w / 2 - 120, h - 205, 14, '#d62828', 10);
+      sign(ctx, 'М', w / 2 - 120, h - 205, { fg: '#ffffff', size: 16 });
+    },
+    near(ctx, w, h) {
+      // вагоны поезда
+      for (let x = 0; x < w; x += 250) {
+        const cw = Math.min(240, w - x);
+        ctx.fillStyle = '#2b5fae';
+        ctx.fillRect(x, h - 150, cw, 130);
+        ctx.fillStyle = '#e8e8e8';
+        ctx.fillRect(x, h - 70, cw, 8);
+        for (let wx = x + 12; wx < x + cw - 40; wx += 56) {
+          ctx.fillStyle = '#ffe9a8';
+          ctx.fillRect(wx, h - 135, 42, 50);
+          // пассажиры
+          ctx.fillStyle = 'rgba(30,20,40,0.75)';
+          for (let k = 0; k < 2; k++) {
+            if (Math.random() < 0.8) {
+              ctx.beginPath();
+              ctx.arc(wx + 10 + k * 20, h - 108, 7, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillRect(wx + 3 + k * 20, h - 100, 14, 15);
+            }
+          }
+        }
+        ctx.fillStyle = '#9aa3b0';
+        ctx.fillRect(x + cw / 2 - 14, h - 140, 28, 118);
+        ctx.fillStyle = '#1b1b22';
+        ctx.fillRect(x + cw / 2 - 1, h - 140, 2, 118);
+      }
+      sign(ctx, 'ВЫХОД В ГОРОД →', w * 0.7, 30, { bg: '#1f2a5a', fg: '#ffffff', size: 13 });
+    },
+    ground(ctx, w, h) {
+      ctx.fillStyle = '#6b6670';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#ffd400';
+      ctx.fillRect(0, 6, w, 8);
+      ctx.fillStyle = '#8a8590';
+      for (let x = 0; x < w; x += 40) ctx.fillRect(x, 20, 2, h);
+    },
+  },
+
+  festival: {
+    sky(ctx, w, h) {
+      gradient(ctx, w, h, [[0, '#0a0520'], [1, '#3a1060']]);
+      stars(ctx, w, h * 0.4, 40, 0.6);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const colors = ['255,63,164', '45,226,255', '255,230,0', '57,255,136'];
+      for (let i = 0; i < 6; i++) {
+        const fx = w * (0.2 + i * 0.12);
+        const tx = fx + rnd(-200, 200);
+        const g = ctx.createLinearGradient(0, h, 0, 0);
+        g.addColorStop(0, `rgba(${colors[i % 4]},0.35)`);
+        g.addColorStop(1, `rgba(${colors[i % 4]},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(fx - 4, h * 0.8);
+        ctx.lineTo(tx - 40, 0);
+        ctx.lineTo(tx + 40, 0);
+        ctx.lineTo(fx + 4, h * 0.8);
+        ctx.fill();
+      }
+      ctx.restore();
+    },
+    far(ctx, w, h) {
+      // сцена: фермы, экран, колонки
+      const sx = w * 0.15, sw = w * 0.7, top = h - 330;
+      ctx.strokeStyle = '#8a8a95';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(sx, top, sw, 330);
+      for (let y = top; y < h; y += 24) {
+        ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(sx + 12, y + 12); ctx.lineTo(sx, y + 24); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx + sw, y); ctx.lineTo(sx + sw - 12, y + 12); ctx.lineTo(sx + sw, y + 24); ctx.stroke();
+      }
+      ctx.fillStyle = '#0d0a1a';
+      ctx.fillRect(sx + 40, top + 40, sw - 80, 120);
+      sign(ctx, 'ТУСА FEST', w / 2, top + 100, { fg: '#ff3fa4', glow: '#ff3fa4', size: 34 });
+      ctx.fillStyle = '#111';
+      [sx + 6, sx + sw - 46].forEach((x) => ctx.fillRect(x, h - 160, 40, 160));
+      for (let x = sx + 20; x < sx + sw; x += 30) glowCircle(ctx, x, top + 8, 4, any(['#ff3fa4', '#2de2ff', '#ffe600']), 12);
+    },
+    near(ctx, w, h) {
+      // толпа с поднятыми руками и телефонами
+      for (let x = -10; x < w + 10; x += rnd(14, 22)) {
+        const y = h - rnd(40, 70);
+        ctx.fillStyle = '#120a20';
+        ctx.beginPath();
+        ctx.arc(x, y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(x - 13, y + 8, 26, h - y);
+        if (Math.random() < 0.35) {
+          ctx.fillRect(x + 6, y - 34, 4, 30);
+          if (Math.random() < 0.5) glowCircle(ctx, x + 8, y - 38, 3, '#ffffff', 10);
+        }
+      }
+      // флажки
+      for (let x = 60; x < w; x += 150) {
+        ctx.fillStyle = '#333';
+        ctx.fillRect(x, h - 170, 3, 120);
+        ctx.fillStyle = any(['#ff3fa4', '#2de2ff', '#ffe600', '#39ff88']);
+        ctx.beginPath();
+        ctx.moveTo(x + 3, h - 170); ctx.lineTo(x + 33, h - 160); ctx.lineTo(x + 3, h - 150);
+        ctx.fill();
+      }
+    },
+    ground(ctx, w, h) {
+      ctx.fillStyle = '#2f5a2a';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#5a4a30';
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.ellipse(rnd(0, w), rnd(15, h - 10), rnd(20, 40), 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = Math.random() < 0.7 ? '#d62828' : '#ffffff';
+        ctx.fillRect(rnd(0, w), rnd(10, h - 10), 6, 8);
+      }
+    },
+  },
+
+  bali: {
+    sky(ctx, w, h) {
+      gradient(ctx, w, h, [[0, '#3ec6e0'], [0.6, '#ffd6a5'], [1, '#ff8fab']]);
+      glowCircle(ctx, w * 0.35, h * 0.62, 50, '#ffe08a', 60);
+      ctx.strokeStyle = '#3a2a3a';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 5; i++) {
+        const bx = rnd(40, w - 40), by = rnd(60, h * 0.35);
+        ctx.beginPath();
+        ctx.moveTo(bx - 8, by); ctx.quadraticCurveTo(bx - 4, by - 5, bx, by);
+        ctx.quadraticCurveTo(bx + 4, by - 5, bx + 8, by);
+        ctx.stroke();
+      }
+    },
+    far(ctx, w, h) {
+      // вулкан
+      ctx.fillStyle = '#6b5f8a';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.05, h - 130); ctx.lineTo(w * 0.28, h - 290); ctx.lineTo(w * 0.36, h - 290); ctx.lineTo(w * 0.62, h - 130);
+      ctx.fill();
+      // океан
+      const g = ctx.createLinearGradient(0, h - 140, 0, h);
+      g.addColorStop(0, '#1e90b8');
+      g.addColorStop(1, '#55c2d6');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, h - 140, w, 140);
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 14; i++) {
+        const x = rnd(0, w), y = rnd(h - 130, h - 10);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + rnd(10, 26), y); ctx.stroke();
+      }
+    },
+    near(ctx, w, h) {
+      const palm = (x, height, lean) => {
+        ctx.strokeStyle = '#7a4a1f';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(x, h);
+        ctx.quadraticCurveTo(x + lean * 0.3, h - height / 2, x + lean, h - height);
+        ctx.stroke();
+        ctx.strokeStyle = '#2f9e44';
+        ctx.lineWidth = 6;
+        const tx = x + lean, ty = h - height;
+        for (const [dx, dy] of [[-50, 20], [50, 20], [-36, -14], [36, -14], [0, -30], [-60, 40], [60, 40]]) {
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.quadraticCurveTo(tx + dx * 0.5, ty + dy - 20, tx + dx, ty + dy);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#7a4a1f';
+        ctx.beginPath(); ctx.arc(tx - 4, ty + 6, 5, 0, Math.PI * 2); ctx.arc(tx + 5, ty + 8, 5, 0, Math.PI * 2); ctx.fill();
+      };
+      palm(50, 230, 30);
+      palm(w - 70, 250, -36);
+      palm(w * 0.62, 180, 20);
+      // бунгало-коворкинг
+      const bx = w * 0.18, bw = 130;
+      ctx.fillStyle = '#c69a5a';
+      ctx.fillRect(bx, h - 90, bw, 90);
+      ctx.fillStyle = '#e0c070';
+      ctx.beginPath();
+      ctx.moveTo(bx - 20, h - 90); ctx.lineTo(bx + bw / 2, h - 150); ctx.lineTo(bx + bw + 20, h - 90);
+      ctx.fill();
+      ctx.fillStyle = '#5a3a1a';
+      ctx.fillRect(bx + 20, h - 70, 30, 40);
+      sign(ctx, 'КОВОРКИНГ', bx + bw / 2, h - 105, { bg: '#ffffff', fg: '#1e90b8', size: 12 });
+      // доска для сёрфа
+      ctx.fillStyle = '#ff5fb8';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.48, h - 50, 10, 50, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+    },
+    ground(ctx, w, h) {
+      ctx.fillStyle = '#f1d6a0';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.fillRect(0, 0, w, 4);
+      ctx.fillStyle = '#d9b97a';
+      for (let i = 0; i < 60; i++) ctx.fillRect(rnd(0, w), rnd(8, h), 2, 2);
+      ctx.fillStyle = '#ffb4c8';
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath(); ctx.arc(rnd(0, w), rnd(20, h - 10), 4, 0, Math.PI); ctx.fill();
+      }
+    },
+  },
+
+  metaverse: {
+    sky(ctx, w, h) {
+      gradient(ctx, w, h, [[0, '#120030'], [0.6, '#6a1b9a'], [1, '#ff6ec7']]);
+      stars(ctx, w, h * 0.4, 50);
+      // полосатое солнце
+      const cx = w / 2, cy = h * 0.62, r = 110;
+      const g = ctx.createLinearGradient(0, cy - r, 0, cy + r);
+      g.addColorStop(0, '#ffe600');
+      g.addColorStop(1, '#ff3fa4');
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = g;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      ctx.restore();
+      ctx.fillStyle = '#b8338f';
+      for (let i = 0, y = cy + 10; y < cy + r; i++, y += 14 + i) ctx.fillRect(cx - r, y, r * 2, 3 + i);
+    },
+    far(ctx, w, h) {
+      ctx.save();
+      ctx.strokeStyle = '#2de2ff';
+      ctx.shadowColor = '#2de2ff';
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = '#1a0033';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      let x = 0;
+      while (x < w) {
+        x += rnd(40, 90);
+        ctx.lineTo(x - rnd(15, 35), h - rnd(80, 220));
+        ctx.lineTo(Math.min(x, w), h - rnd(10, 40));
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    },
+    near(ctx, w, h) {
+      // античные колонны и парящие кубы
+      for (const cx of [40, w - 60]) {
+        ctx.fillStyle = '#f3d9ff';
+        ctx.fillRect(cx, h - 170, 28, 170);
+        ctx.fillRect(cx - 8, h - 180, 44, 12);
+        ctx.fillStyle = '#d4a8f0';
+        for (let k = 4; k < 28; k += 7) ctx.fillRect(cx + k, h - 168, 2, 168);
+      }
+      ctx.save();
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 7; i++) {
+        const s = rnd(16, 34), x = rnd(80, w - 100), y = rnd(20, h - 120);
+        const c = any(['#ff3fa4', '#2de2ff', '#ffe600']);
+        ctx.strokeStyle = c;
+        ctx.shadowColor = c;
+        ctx.shadowBlur = 10;
+        ctx.strokeRect(x, y, s, s);
+        ctx.strokeRect(x + s / 3, y - s / 3, s, s);
+        [[0, 0], [s, 0], [0, s], [s, s]].forEach(([dx, dy]) => {
+          ctx.beginPath(); ctx.moveTo(x + dx, y + dy); ctx.lineTo(x + dx + s / 3, y + dy - s / 3); ctx.stroke();
+        });
+      }
+      ctx.restore();
+      sign(ctx, 'ЗАГРУЗКА ВАЙБА 99%', w / 2, h - 30, { bg: 'rgba(18,0,48,0.85)', fg: '#2de2ff', glow: '#2de2ff', size: 14 });
+    },
+    ground(ctx, w, h) {
+      ctx.fillStyle = '#14002a';
+      ctx.fillRect(0, 0, w, h);
+      ctx.save();
+      ctx.strokeStyle = '#ff3fa4';
+      ctx.shadowColor = '#ff3fa4';
+      ctx.shadowBlur = 6;
+      ctx.lineWidth = 2;
+      for (let y = 2, k = 4; y < h; y += k, k += 3) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      for (let x = -w; x < w * 2; x += 40) {
+        ctx.beginPath(); ctx.moveTo(w / 2 + (x - w / 2) * 0.35, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      ctx.restore();
+    },
+  },
+
+  mars: {
+    sky(ctx, w, h) {
+      gradient(ctx, w, h, [[0, '#1a0806'], [0.5, '#7a3018'], [1, '#e07a3e']]);
+      stars(ctx, w, h * 0.35, 40, 0.5);
+      glowCircle(ctx, w * 0.2, h * 0.12, 10, '#d8c8b8', 10);
+      glowCircle(ctx, w * 0.32, h * 0.2, 6, '#bfae9c', 8);
+      // Земля — маленькая голубая точка
+      glowCircle(ctx, w * 0.8, h * 0.08, 5, '#5fb8ff', 18);
+      sign(ctx, 'Земля', w * 0.8, h * 0.08 + 16, { fg: 'rgba(255,255,255,0.6)', size: 10 });
+    },
+    far(ctx, w, h) {
+      ctx.fillStyle = '#7a2e1a';
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 30) ctx.lineTo(x, h - 80 - Math.abs(Math.sin(x / 70)) * rnd(60, 150));
+      ctx.lineTo(w, h);
+      ctx.fill();
+      ctx.fillStyle = '#5e2214';
+      for (let i = 0; i < 5; i++) {
+        ctx.beginPath(); ctx.ellipse(rnd(0, w), h - rnd(10, 60), rnd(14, 30), 5, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    },
+    near(ctx, w, h) {
+      // купола колонии
+      const dome = (cx, r) => {
+        ctx.fillStyle = '#3a2a3a';
+        ctx.fillRect(cx - r * 0.5, h - r * 0.45, r * 0.3, r * 0.45);
+        ctx.fillRect(cx + r * 0.15, h - r * 0.6, r * 0.25, r * 0.6);
+        windows(ctx, cx + r * 0.15, h - r * 0.6, r * 0.25, r * 0.6, { cw: 4, ch: 5, gx: 8, gy: 10, lit: 0.6, on: ['#ffe08a'], off: '#2a1a2a' });
+        ctx.fillStyle = 'rgba(191,233,255,0.28)';
+        ctx.strokeStyle = 'rgba(220,245,255,0.8)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, h, r, Math.PI, 0);
+        ctx.fill();
+        ctx.stroke();
+      };
+      dome(w * 0.2, 90);
+      dome(w * 0.62, 70);
+      // переход между куполами
+      ctx.fillStyle = '#c0c0c8';
+      ctx.fillRect(w * 0.2 + 88, h - 22, w * 0.42 - 160, 14);
+      // ракета
+      const rx = w * 0.86;
+      ctx.fillStyle = '#f0f0f0';
+      ctx.fillRect(rx - 12, h - 200, 24, 190);
+      ctx.fillStyle = '#d62828';
+      ctx.beginPath(); ctx.moveTo(rx - 12, h - 200); ctx.lineTo(rx, h - 236); ctx.lineTo(rx + 12, h - 200); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(rx - 12, h - 50); ctx.lineTo(rx - 28, h - 10); ctx.lineTo(rx - 12, h - 10); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(rx + 12, h - 50); ctx.lineTo(rx + 28, h - 10); ctx.lineTo(rx + 12, h - 10); ctx.fill();
+      glowCircle(ctx, rx, h - 160, 6, '#5fb8ff', 8);
+      // антенна
+      ctx.strokeStyle = '#888';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(w * 0.42, h); ctx.lineTo(w * 0.42, h - 110); ctx.stroke();
+      ctx.fillStyle = '#ddd';
+      ctx.beginPath(); ctx.ellipse(w * 0.42, h - 118, 18, 8, -0.4, 0, Math.PI * 2); ctx.fill();
+      sign(ctx, 'МАРС-СИТИ', w * 0.62, h - 120, { bg: 'rgba(20,8,6,0.8)', fg: '#ff9a1f', glow: '#ff9a1f', size: 16 });
+    },
+    ground(ctx, w, h) {
+      ctx.fillStyle = '#a5482a';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#7a3018';
+      for (let i = 0; i < 12; i++) {
+        ctx.beginPath(); ctx.ellipse(rnd(0, w), rnd(10, h - 5), rnd(4, 12), rnd(3, 6), 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(60,20,10,0.5)';
+      ctx.lineWidth = 3;
+      [24, 40].forEach((y) => { ctx.beginPath(); ctx.setLineDash([6, 4]); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); });
+      ctx.setLineDash([]);
+    },
+  },
 };
 
 function canvasTexture(scene, key, w, h, draw) {
