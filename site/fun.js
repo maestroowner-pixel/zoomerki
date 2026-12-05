@@ -29,14 +29,15 @@
   const GROUND = 26; // высота «земли» (как .hero::after)
 
   function spawn(W) {
-    if (!pool.length) return;
+    if (!pool.length || items.length >= 40) return;
     const p = pool[(Math.random() * pool.length) | 0];
     const el = document.createElement('img');
     el.className = 'drop ' + (p.k === 'c' ? 'cringe' : 'vibe');
     el.src = S + p.s + '.png';
     el.alt = '';
     rain.appendChild(el);
-    const it = { el, vibe: p.k !== 'c', x: 20 + Math.random() * (W - 40), y: -60, vy: 70 + Math.random() * 70, rot: 0, spin: (Math.random() - 0.5) * (p.k === 'c' ? 220 : 40), ph: Math.random() * 6, gone: false };
+    const fall = 70 + Math.random() * 70;
+    const it = { el, vibe: p.k !== 'c', x: 20 + Math.random() * (W - 40), y: -60, vy: fall, fall, age: 0, rot: 0, spin: (Math.random() - 0.5) * (p.k === 'c' ? 220 : 40), ph: Math.random() * 6, gone: false };
     el.addEventListener('pointerdown', () => pop(it, it.vibe ? '+10' : '💥'));
     items.push(it);
   }
@@ -120,7 +121,10 @@
           }
         }
       }
-      if (it.vy < 0) it.vy += 400 * dt; // отскок — потом снова вниз
+      // после отскока — снова разгоняется вниз до своей скорости (раньше зависал в верхней точке)
+      if (it.vy < it.fall) it.vy = Math.min(it.fall, it.vy + 400 * dt);
+      it.age += dt;
+      if (it.age > 30) pop(it, null); // страховка: ничто не живёт вечно
       if (it.y > floor - 8 && !it.gone) pop(it, null);
     }
     requestAnimationFrame(tick);
