@@ -7,6 +7,7 @@
 ## Ссылки
 | Поле | Значение |
 |---|---|
+| Страница в App Store | https://apps.apple.com/app/zummerki/id6843353688 (Apple ID 6843353688) |
 | Privacy Policy URL | https://zoomerki.kuka-soft.com/privacy.html |
 | Support URL | https://zoomerki.kuka-soft.com/support.html |
 | Marketing URL (необязательно) | https://zoomerki.kuka-soft.com/ — лендинг |
