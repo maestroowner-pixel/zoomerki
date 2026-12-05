@@ -28,10 +28,6 @@
     "speed": 340,
     "lives": 4,
     "perk": "Не спешит\n4 жизни",
-    "accessory": {
-      "type": "beanie",
-      "color": "#ff5fb8"
-    },
     "tagline": "Не спешит, зато живучий",
     "favorite": "can",
     "card": [

@@ -88,7 +88,7 @@ export default class HeroSelect extends Phaser.Scene {
         emitZone: { type: 'random', source: new Phaser.Geom.Rectangle(-88, -170, 176, 190) },
         frequency: 240, lifespan: 1200, speedY: { min: -35, max: -10 },
         scale: { start: 0.5, end: 0 }, alpha: { start: 0.9, end: 0 },
-        tint: [hair, hex(h.accessory.color), 0xffffff],
+        tint: [hair, h.accessory ? hex(h.accessory.color) : hex(h.pants), 0xffffff],
       });
       const shadow = this.add.image(0, 24, 'shadow').setScale(2.3, 1.6);
       const sprite = this.add.sprite(0, 26, `hero-${h.id}`).setOrigin(0.5, 1).setScale(2.6).play(`idle-${h.id}`);

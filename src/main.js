@@ -56,3 +56,24 @@ window.addEventListener('resize', () => {
   timer = setTimeout(() => { pending = fitSize(); applySize(); }, 150);
 });
 game.events.on('step', () => { if (pending) applySize(); });
+
+// Отладочная панель (только при сборке с VITE_DEBUG=1): ошибки, тапы, сцены, размеры
+if (import.meta.env.VITE_DEBUG) {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:6px;bottom:6px;right:6px;z-index:99;background:rgba(0,0,0,.8);color:#0f0;font:13px monospace;padding:6px;pointer-events:none;white-space:pre-wrap';
+  document.body.appendChild(box);
+  const st = { win: 0, canvas: 0, phaser: 0, resize: 0, errs: [] };
+  window.addEventListener('pointerdown', () => st.win++, true);
+  window.addEventListener('touchstart', () => st.win++, true);
+  window.addEventListener('resize', () => st.resize++);
+  window.addEventListener('error', (e) => st.errs.push(String(e.message).slice(0, 160)));
+  window.addEventListener('unhandledrejection', (e) => st.errs.push('rej ' + String(e.reason).slice(0, 160)));
+  setInterval(() => {
+    const c = game.canvas;
+    const r = c?.getBoundingClientRect();
+    box.textContent = `win ${innerWidth}x${innerHeight} game ${game.scale.width}x${game.scale.height} resizes ${st.resize}
+canvas css ${r ? Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) : '-'}
+taps ${st.win} pointer ${game.input?.activePointer ? Math.round(game.input.activePointer.x) + ',' + Math.round(game.input.activePointer.y) + (game.input.activePointer.isDown ? ' DOWN' : '') : '-'} scenes ${game.scene.getScenes(true).map((s) => s.sys.settings.key).join(',')}
+${st.errs.slice(-4).join('\n')}`;
+  }, 300);
+}
