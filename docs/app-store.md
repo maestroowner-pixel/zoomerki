@@ -102,10 +102,11 @@ Pause: ⏸ button in the top right. Language: 🌐 button in the main menu (Engl
 
 | Устройство | Размер | English (основная карточка) | Русский | 한국어 (черновик) |
 |---|---|---|---|---|
-| iPhone 6.9" | 1320×2868 | `docs/screenshots/iphone/en/` | `docs/screenshots/iphone/ru/` | `docs/screenshots/iphone/ko/` |
-| iPad 13" | 2064×2752 | `docs/screenshots/ipad/en/` | `docs/screenshots/ipad/ru/` | `docs/screenshots/ipad/ko/` |
+| iPhone 6.3" — «iPhone с Dynamic Island (средний дисплей)» | 1206×2622 | `docs/screenshots/iphone-6.3/en/` | `docs/screenshots/iphone-6.3/ru/` | `docs/screenshots/iphone-6.3/ko/` |
+| iPhone 6.9" — большой дисплей, если App Store Connect его просит | 1320×2868 | `docs/screenshots/iphone-6.9/en/` | `docs/screenshots/iphone-6.9/ru/` | `docs/screenshots/iphone-6.9/ko/` |
+| iPad 13" — «iPad, дисплей 13 дюймов» | 2064×2752 | `docs/screenshots/ipad/en/` | `docs/screenshots/ipad/ru/` | `docs/screenshots/ipad/ko/` |
 
-Остальные размеры App Store делает сам из этих двух.
+Каждый набор — в свой слот на вкладке устройства. Остальные размеры App Store делает сам.
 
 ## Чек-лист отправки
 1. Apple Developer Program — оформлен.
