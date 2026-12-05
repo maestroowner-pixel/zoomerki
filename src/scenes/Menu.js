@@ -56,8 +56,15 @@ export default class Menu extends Phaser.Scene {
     });
 
     this.add
-      .text(W / 2, H - 22, '← → / A D или веди пальцем · M — звук', { fontFamily: FONT, fontSize: '14px', color: '#c8c0e8' })
+      .text(W / 2, H - 42, '← → / A D или веди пальцем · M — звук', { fontFamily: FONT, fontSize: '14px', color: '#c8c0e8' })
       .setOrigin(0.5);
+
+    this.add
+      .text(W / 2, H - 18, 'Kuka Soft 2026', {
+        fontFamily: FONT, fontSize: '15px', fontStyle: 'bold', color: '#ffffff', stroke: '#000000', strokeThickness: 3,
+      })
+      .setOrigin(0.5)
+      .setAlpha(0.85);
 
     let started = false;
     const go = () => {
