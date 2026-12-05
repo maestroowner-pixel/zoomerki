@@ -1,8 +1,7 @@
 import Phaser from 'phaser';
-import heroes from '../data/heroes.json';
 import { sound } from '../audio.js';
-import levels from '../data/levels.json';
 import { loadSave } from '../storage.js';
+import { heroes, levels, t } from '../i18n.js';
 import { uiTap, levelIndex, addBackground, addMuteButton } from '../ui.js';
 import { FONT, TEST_MODE, hex } from '../util.js';
 
@@ -66,7 +65,7 @@ export default class HeroSelect extends Phaser.Scene {
     addMuteButton(this, W - 12, 12);
     sound.startMusic('menu');
     this.add
-      .text(W / 2, H * 0.47 - CARD_H / 2 - 118, 'Выбери героя', {
+      .text(W / 2, H * 0.47 - CARD_H / 2 - 118, t('chooseHero'), {
         fontFamily: FONT, fontSize: '36px', fontStyle: 'bold', color: '#ffffff', stroke: '#000000', strokeThickness: 5,
       })
       .setOrigin(0.5);
@@ -108,14 +107,14 @@ export default class HeroSelect extends Phaser.Scene {
       bar.fillStyle(hair).fillRoundedRect(-8, 122, 92 * (h.speed / maxSpeed), 10, 5);
       const hearts = this.add.text(-8, 152, '❤️'.repeat(h.lives), { fontSize: '14px' }).setOrigin(0, 0.5);
 
-      c.add([glow, bg, spot, sparks, shadow, sprite, fav, name, tag, label(127, 'Скорость'), bar, label(152, 'Жизни'), hearts]);
+      c.add([glow, bg, spot, sparks, shadow, sprite, fav, name, tag, label(127, t('speed')), bar, label(152, t('lives')), hearts]);
       bg.on('pointerover', () => this.select(i));
       bg.on('pointerdown', () => this.start(i));
       return { c, glow, sprite, sparks, id: h.id, hop: null };
     });
 
     this.add
-      .text(W / 2, H * 0.47 + CARD_H / 2 + 44, 'Тапни по герою\n(или ← → и Enter)', {
+      .text(W / 2, H * 0.47 + CARD_H / 2 + 44, t('tapHero'), {
         fontFamily: FONT, fontSize: '18px', color: '#c8c0e8', align: 'center', stroke: '#000000', strokeThickness: 3,
       })
       .setOrigin(0.5);
@@ -152,7 +151,7 @@ export default class HeroSelect extends Phaser.Scene {
       this.levelPicked = true;
       this.startLevel = i;
       btns.forEach((b, j) => b.setStrokeStyle(3, j === i ? 0xffe600 : 0x444466));
-      label.setText(`ТЕСТ · старт: ${i + 1}. ${levels[i].name}`);
+      label.setText(t('testStart', { n: i + 1, name: levels[i].name }));
     };
     pickLevel(0);
   }

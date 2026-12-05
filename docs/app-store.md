@@ -100,3 +100,100 @@
 ## iPad
 Приложение универсальное (iPhone + iPad), на iPad — портрет в обе стороны, поле игры расширяется по ширине.
 Для App Store нужны скриншоты iPad 13" (2064×2752) — `docs/screenshots/ipad/`.
+
+# Локализации карточки (App Store Connect → добавить язык)
+Игра сама выбирает язык по языку телефона (ru / en / ko, остальные — en); в меню есть кнопка 🌐.
+
+## English (U.S.)
+| Поле | Значение | Символов |
+|---|---|---|
+| Название | Zoomerki | 8/30 |
+| Подзаголовок | Dodge the cringe, catch vibes | 29/30 |
+
+Промотекст (129/170)
+```
+From a tiny farm town to Mars! Grab energy drinks, gather your squad for a party and dodge calls, deadlines and “back in my day”.
+```
+Ключевые слова (92/100)
+```
+arcade,genz,zoomer,meme,slang,cringe,vibe,pixel,retro,casual,funny,dodge,endless,party,squad
+```
+Описание (1343/4000)
+```
+Zoomerki is a pixel arcade game that roasts Gen Z life.
+
+Cringe is falling from the sky: surprise phone calls, 8 AM alarms, tax bills, 5 AM roosters, 9 AM stand-ups and 30-year mortgages. Dodge it, catch the good stuff — cup noodles, chips, bubble tea, a 3 AM kebab — and keep the vibe alive as long as you can.
+
+FROM A FARM TOWN TO THE STARS
+9 locations, each with its own cringe and its own vibe: Tiny Farm Town, Small Town, Big City, Megacity, Subway Rush Hour, Festival, Remote Life in Bali, the Metaverse and a Mars Colony.
+
+ENERGY DRINKS ARE A RISK
+Every 5 cans — a boost that slows down time. But four cans in a row without food and you get the jitters: your controls go wobbly.
+
+HOMIES AND PARTIES
+Catch your homies — they run next to you, grab food and take the cringe for you. Get three and it's a PARTY: disco lights and double points.
+
+POWER-UPS
+A kebab makes you immune to cringe, fire noodles give x2 points, and a ring light makes you go viral — all the good stuff flies straight to you.
+
+THE VERDICT
+At the end of each run the game tells you who you are: from “Boomer Intern” to “Zoomer Astronaut”. Share it with your friends.
+
+• 2 heroes: Pinky and Minty
+• 40+ items and 100+ jokes
+• One-finger controls
+• Pixel art and a synth beat that speeds up with every location
+• Plays offline
+• No ads, no purchases, no data collection
+```
+Что нового
+```
+First release! 9 locations, homies, parties and a mountain of cringe.
+```
+
+## 한국어 (Korean) — ЧЕРНОВИК, проверить у носителя
+| Поле | Значение | Символов |
+|---|---|---|
+| Название | Zoomerki | 8/30 |
+| Подзаголовок | 오글거림 피하고 바이브 잡기 | 15/30 |
+
+Промотекст (67/170)
+```
+시골 마을에서 메가시티, 그리고 화성까지! 에너지 드링크 마시고, 찐친 모아 파티하고, 갑자기 전화·마감·꼰대를 피해라.
+```
+Ключевые слова (50/100)
+```
+아케이드,MZ,밈,신조어,오글,바이브,픽셀,레트로,캐주얼,꼰대,갓생,찐친,피하기,무한,웃긴
+```
+Описание (677/4000)
+```
+Zoomerki는 MZ세대의 일상을 유쾌하게 비트는 픽셀 아케이드 게임입니다.
+
+하늘에서 오글거림이 쏟아진다: 갑자기 걸려오는 전화, 아침 8시 알람, 세금 고지서, 새벽 5시 닭, 아침 9시 화상회의, 영끌 대출 30년. 피하고, 좋은 것만 잡아라 — 컵라면, 과자, 버블티, 새벽 3시 야식 — 그리고 바이브를 최대한 오래 지켜라.
+
+시골에서 우주까지
+9개 장소, 장소마다 다른 오글거림과 바이브: 시골 마을, 읍내, 대도시, 메가시티, 출근길 지옥철, 페스티벌, 발리 한달살기, 메타버스, 그리고 화성 식민지.
+
+에너지 드링크는 양날의 검
+5캔마다 부스트 — 시간이 느려진다. 하지만 밥 없이 4캔 연속이면 손떨림: 조작이 흔들린다.
+
+찐친과 파티
+찐친을 잡으면 옆에서 같이 뛰고, 음식을 대신 잡고, 오글거림을 대신 맞아준다. 세 명이 모이면 파티 타임: 디스코 조명에 점수 2배.
+
+아이템
+야식은 오글 면역, 매운 라면은 점수 2배, 링라이트는 알고리즘 떡상 — 좋은 건 다 너한테 날아온다.
+
+판정
+게임이 끝나면 네가 누군지 알려준다: '꼰대 인턴'부터 '우주 MZ'까지. 친구들에게 공유해 보자.
+
+• 캐릭터 2명: 핑키와 민트
+• 아이템 40개 이상, 드립 100개 이상
+• 한 손가락 조작
+• 픽셀 아트와 장소마다 빨라지는 비트
+• 오프라인 플레이
+• 광고 없음, 결제 없음, 데이터 수집 없음
+```
+Что нового
+```
+첫 출시! 9개 장소, 찐친, 파티, 그리고 산더미 같은 오글거림.
+```

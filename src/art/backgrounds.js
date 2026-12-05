@@ -1,6 +1,7 @@
 // Фоны уровней рисуются Canvas 2D: градиенты, вывески с текстом, неоновое свечение.
 // Каждый уровень = 4 слоя: sky (весь экран), far и near (дома, параллакс), ground (дорога).
 import Phaser from 'phaser';
+import { sign as S } from '../i18n.js';
 
 export const FAR_H = 420;
 export const NEAR_H = 280;
@@ -177,7 +178,7 @@ const LEVELS = {
         }
         return { x, w: bw, top };
       });
-      placeSigns(ctx, houses, ['СЕЛЬПО'], { bg: '#ffffff', fg: '#1f5fbf', size: 13 });
+      placeSigns(ctx, houses, [S('selpo')], { bg: '#ffffff', fg: '#1f5fbf', size: 13 });
       // столбы и провода
       ctx.strokeStyle = '#5a3d22';
       ctx.lineWidth = 4;
@@ -274,7 +275,7 @@ const LEVELS = {
         return { x, w: bw, top };
       });
       // вывески на первых этажах
-      const shops = [['ПРОДУКТЫ 24', '#1f5fbf', '#ffffff'], ['ШАУРМА', '#ffd400', '#c41e1e'], ['ДК', '#7a2e2e', '#ffe08a']];
+      const shops = [[S('shop24'), '#1f5fbf', '#ffffff'], [S('shawarma'), '#ffd400', '#c41e1e'], [S('dk'), '#7a2e2e', '#ffe08a']];
       blocks.slice(0, shops.length).forEach((b, i) => {
         const [t, bg, fg] = shops[i];
         sign(ctx, t, b.x + b.w / 2, h - 18, { bg, fg, size: 13 });
@@ -325,7 +326,7 @@ const LEVELS = {
         windows(ctx, x, h - bh, bw, bh, { lit: 0.3, on: ['#ffd76b', '#ffd76b', '#ff5fb8', '#5ff3ff'] });
         return { x, w: bw, top: h - bh };
       });
-      placeSigns(ctx, bs, ['КОФЕ ₽400', 'САМОКАТЫ'], { bg: '#2b1a10', fg: '#ffe08a', size: 12 });
+      placeSigns(ctx, bs, [S('coffee'), S('scooters')], { bg: '#2b1a10', fg: '#ffe08a', size: 12 });
     },
     ground(ctx, w, h) {
       ctx.fillStyle = '#3a3150';
@@ -396,7 +397,7 @@ const LEVELS = {
         ctx.restore();
         return { x, w: bw, top };
       });
-      const signs = ['ВАЙБ', 'ИМБА', 'БАЗА', '24/7'];
+      const signs = [S('vibe'), S('imba'), S('baza'), '24/7'];
       bs.filter((b) => b.w > 70)
         .slice(0, signs.length)
         .forEach((b, i) => {
@@ -443,9 +444,9 @@ const LEVELS = {
       // мозаичная полоса и название станции
       ctx.fillStyle = '#8a2b2b';
       ctx.fillRect(0, h - 250, w, 10);
-      sign(ctx, 'СТ. КРИНЖЕВСКАЯ', w / 2, h - 205, { bg: '#1f2a5a', fg: '#ffffff', size: 17, pad: 7 });
+      sign(ctx, S('station'), w / 2, h - 205, { bg: '#1f2a5a', fg: '#ffffff', size: 17, pad: 7 });
       glowCircle(ctx, w / 2 - 120, h - 205, 14, '#d62828', 10);
-      sign(ctx, 'М', w / 2 - 120, h - 205, { fg: '#ffffff', size: 16 });
+      sign(ctx, S('metroM'), w / 2 - 120, h - 205, { fg: '#ffffff', size: 16 });
     },
     near(ctx, w, h) {
       // вагоны поезда
@@ -474,7 +475,7 @@ const LEVELS = {
         ctx.fillStyle = '#1b1b22';
         ctx.fillRect(x + cw / 2 - 1, h - 140, 2, 118);
       }
-      sign(ctx, 'ВЫХОД В ГОРОД →', w * 0.7, 30, { bg: '#1f2a5a', fg: '#ffffff', size: 13 });
+      sign(ctx, S('exit'), w * 0.7, 30, { bg: '#1f2a5a', fg: '#ffffff', size: 13 });
     },
     ground(ctx, w, h) {
       ctx.fillStyle = '#6b6670';
@@ -521,7 +522,7 @@ const LEVELS = {
       }
       ctx.fillStyle = '#0d0a1a';
       ctx.fillRect(sx + 40, top + 40, sw - 80, 120);
-      sign(ctx, 'ТУСА FEST', w / 2, top + 100, { fg: '#ff3fa4', glow: '#ff3fa4', size: 34 });
+      sign(ctx, S('fest'), w / 2, top + 100, { fg: '#ff3fa4', glow: '#ff3fa4', size: 34 });
       ctx.fillStyle = '#111';
       [sx + 6, sx + sw - 46].forEach((x) => ctx.fillRect(x, h - 160, 40, 160));
       for (let x = sx + 20; x < sx + sw; x += 30) glowCircle(ctx, x, top + 8, 4, any(['#ff3fa4', '#2de2ff', '#ffe600']), 12);
@@ -632,7 +633,7 @@ const LEVELS = {
       ctx.fill();
       ctx.fillStyle = '#5a3a1a';
       ctx.fillRect(bx + 20, h - 70, 30, 40);
-      sign(ctx, 'КОВОРКИНГ', bx + bw / 2, h - 105, { bg: '#ffffff', fg: '#1e90b8', size: 12 });
+      sign(ctx, S('cowork'), bx + bw / 2, h - 105, { bg: '#ffffff', fg: '#1e90b8', size: 12 });
       // доска для сёрфа
       ctx.fillStyle = '#ff5fb8';
       ctx.beginPath();
@@ -717,7 +718,7 @@ const LEVELS = {
         });
       }
       ctx.restore();
-      sign(ctx, 'ЗАГРУЗКА ВАЙБА 99%', w / 2, h - 30, { bg: 'rgba(18,0,48,0.85)', fg: '#2de2ff', glow: '#2de2ff', size: 14 });
+      sign(ctx, S('loading'), w / 2, h - 30, { bg: 'rgba(18,0,48,0.85)', fg: '#2de2ff', glow: '#2de2ff', size: 14 });
     },
     ground(ctx, w, h) {
       ctx.fillStyle = '#14002a';
@@ -745,7 +746,7 @@ const LEVELS = {
       glowCircle(ctx, w * 0.32, h * 0.2, 6, '#bfae9c', 8);
       // Земля — маленькая голубая точка
       glowCircle(ctx, w * 0.8, h * 0.08, 5, '#5fb8ff', 18);
-      sign(ctx, 'Земля', w * 0.8, h * 0.08 + 16, { fg: 'rgba(255,255,255,0.6)', size: 10 });
+      sign(ctx, S('earth'), w * 0.8, h * 0.08 + 16, { fg: 'rgba(255,255,255,0.6)', size: 10 });
     },
     far(ctx, w, h) {
       ctx.fillStyle = '#7a2e1a';
@@ -794,7 +795,7 @@ const LEVELS = {
       ctx.beginPath(); ctx.moveTo(w * 0.42, h); ctx.lineTo(w * 0.42, h - 110); ctx.stroke();
       ctx.fillStyle = '#ddd';
       ctx.beginPath(); ctx.ellipse(w * 0.42, h - 118, 18, 8, -0.4, 0, Math.PI * 2); ctx.fill();
-      sign(ctx, 'МАРС-СИТИ', w * 0.62, h - 120, { bg: 'rgba(20,8,6,0.8)', fg: '#ff9a1f', glow: '#ff9a1f', size: 16 });
+      sign(ctx, S('mars'), w * 0.62, h - 120, { bg: 'rgba(20,8,6,0.8)', fg: '#ff9a1f', glow: '#ff9a1f', size: 16 });
     },
     ground(ctx, w, h) {
       ctx.fillStyle = '#a5482a';

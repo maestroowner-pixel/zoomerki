@@ -1,9 +1,5 @@
 import Phaser from 'phaser';
-import heroes from '../data/heroes.json';
-import items from '../data/items.json';
-import slang from '../data/slang.json';
-import levels from '../data/levels.json';
-import friendsData from '../data/friends.json';
+import { heroes, items, slang, levels, friends as friendsData, t } from '../i18n.js';
 import { sound } from '../audio.js';
 import { buzz } from '../native.js';
 import { addBackground, addMuteButton, safeTop, uiTap, GROUND_H } from '../ui.js';
@@ -75,7 +71,7 @@ export default class Game extends Phaser.Scene {
     this.add.rectangle(W / 2, H - PAD_H / 2, W, PAD_H, 0x000000, 0.35).setDepth(-6);
     this.add.rectangle(W / 2, H - PAD_H, W, 2, 0xffffff, 0.25).setDepth(-6);
     this.padHint = this.add
-      .text(W / 2, H - PAD_H / 2, '←  веди пальцем здесь  →', {
+      .text(W / 2, H - PAD_H / 2, t('padHint'), {
         fontFamily: FONT, fontSize: '16px', color: '#ffffff', stroke: '#000000', strokeThickness: 3,
       })
       .setOrigin(0.5)
@@ -274,12 +270,12 @@ export default class Game extends Phaser.Scene {
     this.overlays.boost.setVisible(boost);
     this.statusText.setText(
       [
-        boost && '⚡ БУСТ',
-        this.active('jitter') && '😵 ТРЯСКА',
-        this.active('invuln') && '🛡 ИММУНИТЕТ',
-        this.active('double') && '🌶 x2',
-        magnet && '💡 РЕКИ',
-        party && '🪩 ТУСА x2',
+        boost && t('stBoost'),
+        this.active('jitter') && t('stJitter'),
+        this.active('invuln') && t('stInvuln'),
+        this.active('double') && t('stDouble'),
+        magnet && t('stMagnet'),
+        party && t('stParty'),
       ]
         .filter(Boolean)
         .join('   '),
@@ -680,7 +676,7 @@ export default class Game extends Phaser.Scene {
     if (this.over) return;
     this.say(pick(slang.partyEnd), this.W / 2, this.H * 0.45, '#ffe600');
     this.time.delayedCall(400, () => {
-      while (this.friends.length) this.friendLeaves('пока!');
+      while (this.friends.length) this.friendLeaves(t('bye'));
     });
   }
 
@@ -701,7 +697,7 @@ export default class Game extends Phaser.Scene {
     });
     const c = this.add.container(W / 2, H * 0.36).setDepth(25);
     c.add([
-      this.add.text(0, -58, `УРОВЕНЬ ${this.levelIdx + 1}`, style('20px', '#ffe600')).setOrigin(0.5),
+      this.add.text(0, -58, t('level', { n: this.levelIdx + 1 }), style('20px', '#ffe600')).setOrigin(0.5),
       this.add.text(0, -18, this.level.name, style('34px', '#ffffff')).setOrigin(0.5),
       this.add.text(0, 22, this.level.subtitle, style('18px', '#c8c0e8')).setOrigin(0.5),
     ]);
@@ -722,13 +718,13 @@ export default class Game extends Phaser.Scene {
   }
 
   updateHud() {
-    this.scoreText.setText(`Очки: ${Math.floor(this.score)}`);
+    this.scoreText.setText(t('score', { n: Math.floor(this.score) }));
     const l = Math.max(0, this.lives);
     this.livesText.setText('❤️'.repeat(l) + '🖤'.repeat(this.hero.lives - l));
     const toBoost = BOOST_EVERY - (this.cans % BOOST_EVERY);
-    const warn = this.canStreak >= JITTER_STREAK - 1 ? '  ⚠️ ещё банка — тряска!' : '';
-    this.levelText.setText(`📍 ${this.level.name}`);
-    this.canText.setText(`⚡ ${this.cans}  · до буста: ${toBoost}${warn}`);
+    const warn = this.canStreak >= JITTER_STREAK - 1 ? t('jitterWarn') : '';
+    this.levelText.setText(t('location', { name: this.level.name }));
+    this.canText.setText(t('cans', { n: this.cans, left: toBoost }) + warn);
   }
 
   say(text, x, y, color, small = false) {

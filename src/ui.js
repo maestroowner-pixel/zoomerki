@@ -2,7 +2,7 @@ import { sound } from './audio.js';
 import { isNative, buzz } from './native.js';
 import { FONT } from './util.js';
 
-import levels from './data/levels.json';
+import { levels } from './i18n.js';
 import { FAR_H, NEAR_H, GROUND_H } from './art/backgrounds.js';
 
 export { GROUND_H };

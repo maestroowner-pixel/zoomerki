@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import slang from '../data/slang.json';
+import { slang, t } from '../i18n.js';
 import { FONT, pick } from '../util.js';
 import { makeButton, uiTap } from '../ui.js';
 
@@ -15,9 +15,9 @@ export default class Pause extends Phaser.Scene {
 
     const txt = (y, s, style) =>
       this.add.text(W / 2, y, s, { fontFamily: FONT, align: 'center', stroke: '#000000', strokeThickness: 5, ...style }).setOrigin(0.5);
-    txt(H * 0.24, 'ПАУЗА', { fontSize: '56px', fontStyle: 'bold', color: '#ff5fb8' });
+    txt(H * 0.24, t('pause'), { fontSize: '56px', fontStyle: 'bold', color: '#ff5fb8' });
     txt(H * 0.24 + 52, pick(slang.pause), { fontSize: '20px', color: '#ffffff' });
-    txt(H * 0.36, `Очки: ${Math.floor(score)}\n📍 ${levelName}`, { fontSize: '20px', color: '#c8c0e8' });
+    txt(H * 0.36, t('pauseInfo', { n: Math.floor(score), name: levelName }), { fontSize: '20px', color: '#c8c0e8' });
 
     let leaving = false;
     const once = (fn) => () => {
@@ -35,9 +35,9 @@ export default class Pause extends Phaser.Scene {
       this.scene.start('Menu');
     });
 
-    makeButton(this, H * 0.5, '▶  Продолжить', 0x3ddc84, resume, { sfx: 'confirm' });
-    makeButton(this, H * 0.6, '↻  Заново', 0x6a5acd, restart, { sfx: 'confirm', haptic: 'press' });
-    makeButton(this, H * 0.7, '⌂  В меню', 0xff5fb8, toMenu, { sfx: 'back' });
+    makeButton(this, H * 0.5, t('resume'), 0x3ddc84, resume, { sfx: 'confirm' });
+    makeButton(this, H * 0.6, t('restart'), 0x6a5acd, restart, { sfx: 'confirm', haptic: 'press' });
+    makeButton(this, H * 0.7, t('toMenu'), 0xff5fb8, toMenu, { sfx: 'back' });
 
     const keyResume = () => {
       if (leaving) return;

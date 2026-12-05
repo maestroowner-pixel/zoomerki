@@ -1,10 +1,9 @@
 import Phaser from 'phaser';
-import slang from '../data/slang.json';
 import { loadSave, writeSave } from '../storage.js';
 import { FONT } from '../util.js';
 import { sound } from '../audio.js';
 import { shareText } from '../native.js';
-import levels from '../data/levels.json';
+import { slang, levels, t } from '../i18n.js';
 import { levelIndex, addBackground, addMuteButton, safeTop, makeButton, uiTap } from '../ui.js';
 
 export default class GameOver extends Phaser.Scene {
@@ -35,13 +34,13 @@ export default class GameOver extends Phaser.Scene {
     const txt = (y, s, style) =>
       this.add.text(W / 2, y, s, { fontFamily: FONT, align: 'center', wordWrap: { width: W - 60 }, ...style }).setOrigin(0.5);
 
-    if (test) txt(H * 0.05 + safeTop(this), 'ТЕСТОВЫЙ ЗАБЕГ — рекорд не сохраняется', { fontSize: '14px', color: '#ffe600' });
-    txt(H * 0.12, 'Вайб закончился', { fontSize: '36px', fontStyle: 'bold', color: '#ff5fb8' });
+    if (test) txt(H * 0.05 + safeTop(this), t('testRun'), { fontSize: '14px', color: '#ffe600' });
+    txt(H * 0.12, t('gameOver'), { fontSize: '36px', fontStyle: 'bold', color: '#ff5fb8' });
     txt(H * 0.22, `${score}`, { fontSize: '64px', fontStyle: 'bold', color: '#ffffff' });
-    txt(H * 0.29, isRecord ? '🏆 Новый рекорд!' : `Рекорд: ${save.best}`, { fontSize: '20px', color: '#ffe600' });
-    txt(H * 0.35, `Банок выпито: ${cans}`, { fontSize: '18px', color: '#39ff88' });
-    txt(H * 0.39, `Дошёл до: ${lvl.name}`, { fontSize: '18px', color: '#c8c0e8' });
-    txt(H * 0.46, 'Вердикт:', { fontSize: '18px', color: '#8888aa' });
+    txt(H * 0.29, isRecord ? t('newRecord') : t('record', { n: save.best }), { fontSize: '20px', color: '#ffe600' });
+    txt(H * 0.35, t('cansDrunk', { n: cans }), { fontSize: '18px', color: '#39ff88' });
+    txt(H * 0.39, t('reached', { name: lvl.name }), { fontSize: '18px', color: '#c8c0e8' });
+    txt(H * 0.46, t('verdict'), { fontSize: '18px', color: '#8888aa' });
     txt(H * 0.51, verdict.title, { fontSize: '32px', fontStyle: 'bold', color: '#3ddc84' });
     txt(H * 0.57, verdict.text, { fontSize: '18px', color: '#dddddd' });
 
@@ -52,10 +51,10 @@ export default class GameOver extends Phaser.Scene {
       this.scene.start(key, data);
     };
     const restart = () => go('Game', { heroId, startLevel, test });
-    makeButton(this, H * 0.7, '↻  Ещё раз', 0x3ddc84, restart, { sfx: 'confirm', haptic: 'press' });
-    makeButton(this, H * 0.79, 'Сменить героя', 0x6a5acd, () => go('HeroSelect'));
-    makeButton(this, H * 0.88, 'Поделиться', 0xff5fb8, () =>
-      this.share(`Я «${verdict.title}» в Зуммерках: ${score} очков, ${cans} банок энергоса. Сможешь лучше?`),
+    makeButton(this, H * 0.7, t('again'), 0x3ddc84, restart, { sfx: 'confirm', haptic: 'press' });
+    makeButton(this, H * 0.79, t('changeHero'), 0x6a5acd, () => go('HeroSelect'));
+    makeButton(this, H * 0.88, t('share'), 0xff5fb8, () =>
+      this.share(t('shareText', { title: verdict.title, score, cans })),
     );
 
     const keyRestart = () => {
@@ -68,7 +67,7 @@ export default class GameOver extends Phaser.Scene {
 
   async share(text) {
     try {
-      if ((await shareText(text)) === 'copied') this.toast('Скопировано — кидай в чат');
+      if ((await shareText(text)) === 'copied') this.toast(t('copied'));
     } catch {
       /* отмена шаринга — ок */
     }

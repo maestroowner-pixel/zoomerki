@@ -1,0 +1,519 @@
+{
+  "ui": {
+    "title": "ZOOMERKI",
+    "tapToStart": "Tap to start",
+    "menuStats": "Best: {best}\nCans all-time: {cans}",
+    "menuHint": "Finger — bottom of screen · ← → / A D · M — sound",
+    "chooseHero": "Choose your hero",
+    "speed": "Speed",
+    "lives": "Lives",
+    "tapHero": "Tap a hero\n(or ← → and Enter)",
+    "testStart": "TEST · start: {n}. {name}",
+    "score": "Score: {n}",
+    "cans": "⚡ {n}  · to boost: {left}",
+    "jitterWarn": "  ⚠️ one more can — jitters!",
+    "location": "📍 {name}",
+    "stBoost": "⚡ BOOST",
+    "stJitter": "😵 JITTERS",
+    "stInvuln": "🛡 IMMUNE",
+    "stDouble": "🌶 x2",
+    "stMagnet": "💡 VIRAL",
+    "stParty": "🪩 PARTY x2",
+    "level": "LEVEL {n}",
+    "padHint": "←  slide your finger here  →",
+    "bye": "bye!",
+    "pause": "PAUSED",
+    "pauseInfo": "Score: {n}\n📍 {name}",
+    "resume": "▶  Resume",
+    "restart": "↻  Restart",
+    "toMenu": "⌂  Menu",
+    "testRun": "TEST RUN — score not saved",
+    "gameOver": "Vibe's over",
+    "newRecord": "🏆 New record!",
+    "record": "Best: {n}",
+    "cansDrunk": "Cans: {n}",
+    "reached": "Reached: {name}",
+    "verdict": "Verdict:",
+    "again": "↻  Again",
+    "changeHero": "Change hero",
+    "share": "Share",
+    "shareText": "I'm a “{title}” in Zoomerki: {score} points, {cans} energy cans. Can you beat that?",
+    "copied": "Copied — drop it in the chat",
+    "lang": "🌐 EN"
+  },
+  "signs": {
+    "selpo": "STORE",
+    "shop24": "24/7 MART",
+    "shawarma": "KEBAB",
+    "dk": "TOWN HALL",
+    "coffee": "COFFEE $8",
+    "scooters": "SCOOTERS",
+    "vibe": "VIBE",
+    "imba": "OP",
+    "baza": "BASED",
+    "exit": "EXIT TO CITY →",
+    "station": "CRINGE ST.",
+    "metroM": "M",
+    "fest": "SQUAD FEST",
+    "cowork": "COWORKING",
+    "loading": "LOADING VIBE 99%",
+    "mars": "MARS CITY",
+    "earth": "Earth"
+  },
+  "slang": {
+    "taglines": [
+      "Gen Z survival simulator",
+      "Dodge the cringe, catch the vibes",
+      "No calls. Voice notes only."
+    ],
+    "start": [
+      "Let's go!",
+      "Go!",
+      "Vibing"
+    ],
+    "goodCatch": [
+      "Based",
+      "Vibe caught",
+      "Ez",
+      "Slay",
+      "Goated",
+      "No cap"
+    ],
+    "hitCringe": [
+      "Cringe detected",
+      "Secondhand embarrassment",
+      "OK boomer",
+      "Minus vibe"
+    ],
+    "invulnHit": [
+      "Cringe immunity",
+      "Post-kebab invincible"
+    ],
+    "boost": [
+      "BOOST!",
+      "Energy hit",
+      "Sigma mode"
+    ],
+    "jitter": [
+      "Heart, you okay?",
+      "That can was one too many",
+      "THE JITTERS"
+    ],
+    "heal": [
+      "Student lunch",
+      "+1 life"
+    ],
+    "invuln": [
+      "Iron stomach"
+    ],
+    "magnet": [
+      "You're on the FYP!",
+      "Going viral",
+      "The algorithm loves you"
+    ],
+    "levelUp": [
+      "New vibe unlocked",
+      "Moving out!",
+      "Location upgrade"
+    ],
+    "friendJoin": [
+      "joined",
+      "is in",
+      "pulled up"
+    ],
+    "friendLeave": [
+      "“Mom's calling”",
+      "“I'm going to sleep”",
+      "“Got class tomorrow”",
+      "dipped"
+    ],
+    "party": [
+      "PARTY!",
+      "Squad's here",
+      "Max vibes"
+    ],
+    "partyEnd": [
+      "Party's over, go home",
+      "Everyone's dipping"
+    ],
+    "pause": [
+      "Vibe paused",
+      "Chilling",
+      "Grabbing an energy drink",
+      "Mom says dinner's ready"
+    ],
+    "double": [
+      "Challenge accepted! x2",
+      "SPICY!"
+    ],
+    "verdicts": [
+      {
+        "min": 0,
+        "title": "Boomer Intern",
+        "text": "You call instead of texting, huh?"
+      },
+      {
+        "min": 150,
+        "title": "Budget Millennial",
+        "text": "Not cringe. Not based yet either."
+      },
+      {
+        "min": 400,
+        "title": "Average Zoomer",
+        "text": "Vibes: yes. Discipline: no."
+      },
+      {
+        "min": 800,
+        "title": "Vibe Master",
+        "text": "The group chat respects you."
+      },
+      {
+        "min": 1500,
+        "title": "Sigma Zoomer",
+        "text": "Absolutely based. No comment."
+      },
+      {
+        "min": 3000,
+        "title": "Digital Nomad",
+        "text": "Laptop, coconut, deadline — all under control."
+      },
+      {
+        "min": 5000,
+        "title": "FYP Legend",
+        "text": "The algorithm worships you."
+      },
+      {
+        "min": 7000,
+        "title": "Zoomer Astronaut",
+        "text": "Your vibe is visible from Mars."
+      }
+    ]
+  },
+  "levels": {
+    "kolkhoz": {
+      "name": "Tiny Farm Town",
+      "subtitle": "Wi-Fi only at the general store"
+    },
+    "raicentr": {
+      "name": "Small Town",
+      "subtitle": "One mall, one kebab stand"
+    },
+    "city": {
+      "name": "Big City",
+      "subtitle": "Scooters and $8 coffee"
+    },
+    "megapolis": {
+      "name": "Megacity",
+      "subtitle": "Vibes: overpowered"
+    },
+    "metro": {
+      "name": "Subway Rush Hour",
+      "subtitle": "Stand clear of the closing doors"
+    },
+    "festival": {
+      "name": "Festival",
+      "subtitle": "Headliner on in 3 hours"
+    },
+    "bali": {
+      "name": "Remote Life: Bali",
+      "subtitle": "Working from the beach"
+    },
+    "metaverse": {
+      "name": "Metaverse",
+      "subtitle": "Loading vibe: 99%"
+    },
+    "mars": {
+      "name": "Mars Colony",
+      "subtitle": "Vibes beyond Earth"
+    }
+  },
+  "heroes": {
+    "pinky": {
+      "name": "Pinky",
+      "tagline": "Runs faster than a deadline"
+    },
+    "mint": {
+      "name": "Minty",
+      "tagline": "Slow, but hard to kill"
+    }
+  },
+  "friends": [
+    "Tommy",
+    "Liz",
+    "Gus"
+  ],
+  "items": {
+    "call": {
+      "name": "Surprise phone call",
+      "phrases": [
+        "Who even calls?!",
+        "Could've been a text..."
+      ]
+    },
+    "alarm": {
+      "name": "8 AM alarm",
+      "phrases": [
+        "8 AM should be illegal",
+        "8 AM class. Cringe."
+      ]
+    },
+    "tax": {
+      "name": "Tax bill",
+      "phrases": [
+        "Adulthood attacks",
+        "The bill has arrived"
+      ]
+    },
+    "boomer": {
+      "name": "“Back in my day”",
+      "phrases": [
+        "OK boomer",
+        "Back in my day..."
+      ]
+    },
+    "email": {
+      "name": "“Per my last email”",
+      "phrases": [
+        "Per my last email, regards"
+      ]
+    },
+    "postcard": {
+      "name": "“Good morning” pic",
+      "phrases": [
+        "Aunt's 6 AM good-morning pic",
+        "Have a blessed day!!!"
+      ]
+    },
+    "can": {
+      "name": "Vibe Energy"
+    },
+    "chips": {
+      "name": "Crunchies"
+    },
+    "noodles": {
+      "name": "Cup noodles"
+    },
+    "bubble": {
+      "name": "Bubble tea",
+      "phrases": [
+        "Tapioca!",
+        "Bubble tea is based"
+      ]
+    },
+    "shawa": {
+      "name": "3 AM kebab"
+    },
+    "spicy": {
+      "name": "Fire noodles"
+    },
+    "ringlight": {
+      "name": "Ring light"
+    },
+    "friend": {
+      "name": "Homie"
+    },
+    "seedlings": {
+      "name": "Grandma's seedlings",
+      "phrases": [
+        "Grandma: “Help me plant these!”",
+        "The garden won't dig itself"
+      ]
+    },
+    "rooster": {
+      "name": "5 AM rooster",
+      "phrases": [
+        "Rooster at 5 AM",
+        "COCK-A-DOODLE-CRINGE"
+      ]
+    },
+    "nosignal": {
+      "name": "No signal",
+      "phrases": [
+        "No service",
+        "Signal only on the roof"
+      ]
+    },
+    "seeds": {
+      "name": "Sunflower seeds",
+      "phrases": [
+        "Seeds are based",
+        "Crack, crack"
+      ]
+    },
+    "pancakes": {
+      "name": "Grandma's pancakes",
+      "phrases": [
+        "Grandma's pancakes",
+        "Eat, you're too skinny"
+      ]
+    },
+    "marshrutka": {
+      "name": "Rural bus",
+      "phrases": [
+        "Pass the fare forward",
+        "Last stop, everybody off"
+      ]
+    },
+    "gopnik": {
+      "name": "Local tough guy",
+      "phrases": [
+        "Got any change?",
+        "What part of town you from?"
+      ]
+    },
+    "cheburek": {
+      "name": "Gas station pasty",
+      "phrases": [
+        "Gas station pasty",
+        "Risky, but tasty"
+      ]
+    },
+    "scooter": {
+      "name": "Sidewalk scooter",
+      "phrases": [
+        "Scooter on the sidewalk",
+        "Beep beep, move"
+      ]
+    },
+    "deadline": {
+      "name": "Deadline",
+      "phrases": [
+        "The deadline was yesterday",
+        "This is URGENT!!!"
+      ]
+    },
+    "coffee": {
+      "name": "Oat latte",
+      "phrases": [
+        "Oat milk latte",
+        "Not human before coffee"
+      ]
+    },
+    "zoomcall": {
+      "name": "9 AM video call",
+      "phrases": [
+        "9 AM stand-up",
+        "You're on mute"
+      ]
+    },
+    "mortgage": {
+      "name": "30-year mortgage",
+      "phrases": [
+        "30-year mortgage",
+        "Tiny studio, but central"
+      ]
+    },
+    "sneakers": {
+      "name": "Limited drop sneakers",
+      "phrases": [
+        "Copped the drop",
+        "Limited edition!"
+      ]
+    },
+    "crowd": {
+      "name": "Rush hour crowd",
+      "phrases": [
+        "Packed like sardines",
+        "Getting off at the next stop?"
+      ]
+    },
+    "inspector": {
+      "name": "Ticket inspector",
+      "phrases": [
+        "Ticket, please",
+        "Young man, come with me"
+      ]
+    },
+    "headphones": {
+      "name": "Headphones",
+      "phrases": [
+        "Noise cancelling ON",
+        "The playlist saved me"
+      ]
+    },
+    "raincloud": {
+      "name": "Festival downpour",
+      "phrases": [
+        "Rain at an open-air fest",
+        "$15 poncho"
+      ]
+    },
+    "toilet": {
+      "name": "Porta-potty line",
+      "phrases": [
+        "An hour-long line for the toilet",
+        "Occupied!!!"
+      ]
+    },
+    "glowstick": {
+      "name": "Glow stick",
+      "phrases": [
+        "Glow up!",
+        "Jump!"
+      ]
+    },
+    "mosquito": {
+      "name": "Mosquito",
+      "phrases": [
+        "Bzzzz... bitten",
+        "The net didn't help"
+      ]
+    },
+    "badwifi": {
+      "name": "Bad Wi-Fi",
+      "phrases": [
+        "2 Mbps Wi-Fi",
+        "Call dropped"
+      ]
+    },
+    "coconut": {
+      "name": "Coconut",
+      "phrases": [
+        "Coconut is based",
+        "Downshifting"
+      ]
+    },
+    "glitch": {
+      "name": "Glitch",
+      "phrases": [
+        "Texture glitch",
+        "Error 404: vibe not found"
+      ]
+    },
+    "robot": {
+      "name": "AI replacement",
+      "phrases": [
+        "An AI took your job",
+        "I can do memes too"
+      ]
+    },
+    "like": {
+      "name": "Like",
+      "phrases": [
+        "+1 like",
+        "It's blowing up!"
+      ]
+    },
+    "meteor": {
+      "name": "Meteor",
+      "phrases": [
+        "Meteor!",
+        "Cosmic cringe"
+      ]
+    },
+    "hourglass": {
+      "name": "Earth ping",
+      "phrases": [
+        "Ping to Earth: 20 min",
+        "Message delivered... next year"
+      ]
+    },
+    "spacefood": {
+      "name": "Tube noodles",
+      "phrases": [
+        "Noodles in a tube",
+        "Space food"
+      ]
+    }
+  }
+}

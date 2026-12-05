@@ -1,9 +1,8 @@
 import Phaser from 'phaser';
-import slang from '../data/slang.json';
 import { loadSave } from '../storage.js';
 import { sound } from '../audio.js';
-import levels from '../data/levels.json';
-import { uiTap, levelIndex, addBackground, addMuteButton, GROUND_H } from '../ui.js';
+import { slang, levels, t, nextLang, setLang } from '../i18n.js';
+import { uiTap, safeTop, levelIndex, addBackground, addMuteButton, GROUND_H } from '../ui.js';
 import { FONT, pick } from '../util.js';
 
 export default class Menu extends Phaser.Scene {
@@ -16,10 +15,22 @@ export default class Menu extends Phaser.Scene {
     const save = loadSave();
     addBackground(this, levels[levelIndex(loadSave().maxLevel)].id);
     addMuteButton(this, W - 12, 12);
+    // переключатель языка (RU → EN → KO)
+    const langBtn = this.add
+      .text(12, 12 + safeTop(this), t('lang'), {
+        fontFamily: FONT, fontSize: '18px', fontStyle: 'bold', color: '#ffffff', stroke: '#000000', strokeThickness: 4, padding: { x: 6, y: 4 },
+      })
+      .setDepth(30)
+      .setInteractive({ useHandCursor: true });
+    langBtn.on('pointerdown', (p, lx, ly, e) => {
+      e.stopPropagation();
+      uiTap('button');
+      this.time.delayedCall(120, () => setLang(nextLang()));
+    });
     sound.startMusic('menu'); // заиграет с первым касанием, если звук ещё не разблокирован
 
     const title = this.add
-      .text(W / 2, H * 0.2, 'ЗУММЕРКИ', {
+      .text(W / 2, H * 0.2, t('title'), {
         fontFamily: FONT, fontSize: '64px', fontStyle: 'bold',
         color: '#ff5fb8', stroke: '#3ddc84', strokeThickness: 6,
       })
@@ -34,13 +45,13 @@ export default class Menu extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(W / 2, H * 0.42, `Рекорд: ${save.best}\nБанок за всё время: ${save.totalCans}`, {
+      .text(W / 2, H * 0.42, t('menuStats', { best: save.best, cans: save.totalCans }), {
         fontFamily: FONT, fontSize: '20px', color: '#ffffff', align: 'center', stroke: '#000000', strokeThickness: 4,
       })
       .setOrigin(0.5);
 
     const start = this.add
-      .text(W / 2, H * 0.56, 'Тапни, чтобы начать', {
+      .text(W / 2, H * 0.56, t('tapToStart'), {
         fontFamily: FONT, fontSize: '28px', fontStyle: 'bold', color: '#3ddc84', stroke: '#000000', strokeThickness: 5,
       })
       .setOrigin(0.5);
@@ -59,7 +70,7 @@ export default class Menu extends Phaser.Scene {
     });
 
     this.add
-      .text(W / 2, H - 42, 'Палец — внизу экрана · ← → / A D · M — звук', { fontFamily: FONT, fontSize: '14px', color: '#c8c0e8' })
+      .text(W / 2, H - 42, t('menuHint'), { fontFamily: FONT, fontSize: '14px', color: '#c8c0e8' })
       .setOrigin(0.5);
 
     this.add
