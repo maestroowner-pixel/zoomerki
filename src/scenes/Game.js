@@ -159,7 +159,7 @@ export default class Game extends Phaser.Scene {
     });
 
     sound.setBpm(this.level.bpm);
-    sound.startMusic();
+    sound.startMusic('game');
     this.events.once('shutdown', () => sound.stopMusic());
 
     this.updateHud();

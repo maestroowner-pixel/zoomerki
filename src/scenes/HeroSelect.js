@@ -15,6 +15,7 @@ export default class HeroSelect extends Phaser.Scene {
     const { width: W, height: H } = this.scale;
     addBackground(this, levels[levelIndex(loadSave().maxLevel)].id);
     addMuteButton(this, W - 12, 12);
+    sound.startMusic('menu');
     this.add
       .text(W / 2, H * 0.12, 'Выбери героя', {
         fontFamily: FONT, fontSize: '36px', fontStyle: 'bold', color: '#ffffff', stroke: '#000000', strokeThickness: 5,

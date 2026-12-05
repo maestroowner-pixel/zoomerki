@@ -16,6 +16,7 @@ export default class Menu extends Phaser.Scene {
     const save = loadSave();
     addBackground(this, levels[levelIndex(loadSave().maxLevel)].id);
     addMuteButton(this, W - 12, 12);
+    sound.startMusic('menu'); // заиграет с первым касанием, если звук ещё не разблокирован
 
     const title = this.add
       .text(W / 2, H * 0.2, 'ЗУММЕРКИ', {

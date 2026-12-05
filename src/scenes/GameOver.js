@@ -29,6 +29,7 @@ export default class GameOver extends Phaser.Scene {
     addMuteButton(this, W - 12, 12);
     this.add.rectangle(W / 2, H * 0.36, W - 40, H * 0.56, 0x0d0624, 0.75);
     if (isRecord) this.time.delayedCall(900, () => sound.play('record'));
+    this.time.delayedCall(isRecord ? 2200 : 1500, () => sound.startMusic('menu')); // после джингла — музыка меню
 
     const verdict = [...slang.verdicts].sort((a, b) => b.min - a.min).find((v) => score >= v.min);
     const txt = (y, s, style) =>

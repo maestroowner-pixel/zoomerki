@@ -9,6 +9,16 @@ const CHORDS = [
   [196.0, 246.94, 293.66],
 ];
 
+// Музыка меню: лоу-фай, 84 BPM, Fmaj7 – Em7 – Dm7 – Cmaj7
+const MENU_BPM = 84;
+const MENU_CHORDS = [
+  [174.61, 220.0, 261.63, 329.63],
+  [164.81, 196.0, 246.94, 293.66],
+  [146.83, 174.61, 220.0, 261.63],
+  [130.81, 164.81, 196.0, 246.94],
+];
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0];
+
 class Sound {
   constructor() {
     this.ctx = null;
@@ -47,6 +57,8 @@ class Sound {
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     }
     if (this.ctx.state === 'suspended') this.ctx.resume();
+    // музыку просили включить ещё до первого касания — включаем сейчас
+    if (this.wantTrack && !this.musicOn) this.startMusic(this.wantTrack);
   }
 
   toggleMute() {
@@ -173,8 +185,19 @@ class Sound {
   }
 
   // --- музыка: простой секвенсор с упреждающим планированием ---
-  startMusic() {
-    if (!this.ctx || this.musicOn) return;
+  // track: 'game' — бит забега, 'menu' — спокойный лоу-фай для меню
+  startMusic(track = 'game') {
+    this.wantTrack = track;
+    if (!this.ctx) return;
+    this.musicBus.gain.setTargetAtTime(track === 'menu' ? 0.28 : 0.32, this.ctx.currentTime, 0.05);
+    if (this.musicOn) {
+      if (this.track !== track) {
+        this.track = track;
+        this.step = 0;
+      }
+      return;
+    }
+    this.track = track;
     this.musicOn = true;
     this.step = 0;
     this.nextTime = this.ctx.currentTime + 0.05;
@@ -183,6 +206,7 @@ class Sound {
 
   stopMusic() {
     this.musicOn = false;
+    this.wantTrack = null;
     clearInterval(this.timer);
     this.setSlowmo(false);
     this.setParty(false);
@@ -205,10 +229,31 @@ class Sound {
     const ctx = this.ctx;
     if (ctx.currentTime - this.nextTime > 0.5) this.nextTime = ctx.currentTime + 0.05; // вкладка была в фоне
     while (this.nextTime < ctx.currentTime + 0.12) {
-      this.playStep(this.step, this.nextTime);
-      this.nextTime += 60 / this.bpm / 4 / (this.slowMul * this.partyMul);
+      const menu = this.track === 'menu';
+      if (menu) this.playMenuStep(this.step, this.nextTime);
+      else this.playStep(this.step, this.nextTime);
+      const sixteenth = 60 / (menu ? MENU_BPM : this.bpm) / 4;
+      // в меню — свинг: чётные доли длиннее, нечётные короче
+      this.nextTime += menu ? sixteenth * (this.step % 2 === 0 ? 1.2 : 0.8) : sixteenth / (this.slowMul * this.partyMul);
       this.step = (this.step + 1) % 64;
     }
+  }
+
+  playMenuStep(step, at) {
+    const bus = this.musicBus;
+    const s = step % 16;
+    const chord = MENU_CHORDS[Math.floor(step / 16)];
+    if (s === 0 || s === 10) this.tone({ type: 'sine', freq: 110, to: 45, dur: 0.25, vol: 0.7, at, bus }); // мягкая бочка
+    if (s === 4 || s === 12) this.noise({ dur: 0.18, vol: 0.16, type: 'bandpass', freq: 1400, at, bus }); // щелчок-снейр
+    if (s % 2 === 0) this.noise({ dur: 0.02, vol: s % 4 === 2 ? 0.07 : 0.04, type: 'highpass', freq: 9000, at, bus }); // хэт
+    if (s === 0) chord.forEach((f) => this.tone({ type: 'triangle', freq: f, dur: 2.2, vol: 0.07, at, bus })); // аккорд-«родес»
+    if (s === 8) chord.forEach((f) => this.tone({ type: 'triangle', freq: f, dur: 1.3, vol: 0.045, at, bus }));
+    if (s === 0) this.tone({ type: 'sine', freq: chord[0] / 2, dur: 0.9, vol: 0.35, at, bus }); // бас
+    if (s === 7) this.tone({ type: 'sine', freq: (chord[0] / 2) * 1.5, dur: 0.4, vol: 0.22, at, bus });
+    if ([2, 6, 11, 14].includes(s) && Math.random() < 0.35) {
+      this.tone({ type: 'sine', freq: PENTA[Math.floor(Math.random() * PENTA.length)], dur: 0.4, vol: 0.08, at, bus }); // мелодия
+    }
+    if (Math.random() < 0.3) this.noise({ dur: 0.006, vol: 0.03, type: 'highpass', freq: 6000, at: at + Math.random() * 0.05, bus }); // винил
   }
 
   playStep(step, at) {
