@@ -69,6 +69,10 @@ export default class Menu extends Phaser.Scene {
       .setOrigin(0.5)
       .setAlpha(0.85);
 
+    if (import.meta.env.VITE_SCREEN) {
+      this.scene.start(import.meta.env.VITE_SCREEN); // только для скриншотов
+      return;
+    }
     if (import.meta.env.VITE_AUTOPLAY) {
       this.scene.start('Game', { heroId: 'pinky', startLevel: Number(import.meta.env.VITE_AUTOPLAY) - 1, test: true });
       return;

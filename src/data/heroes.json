@@ -11,7 +11,13 @@
     "accessory": {
       "type": "headphones",
       "color": "#2de2ff"
-    }
+    },
+    "tagline": "Бежит быстрее, чем дедлайн",
+    "favorite": "bubble",
+    "card": [
+      "#ff8fd0",
+      "#6b2bd9"
+    ]
   },
   {
     "id": "mint",
@@ -25,6 +31,12 @@
     "accessory": {
       "type": "beanie",
       "color": "#ff5fb8"
-    }
+    },
+    "tagline": "Не спешит, зато живучий",
+    "favorite": "can",
+    "card": [
+      "#5ff0a8",
+      "#1f5f7a"
+    ]
   }
 ]

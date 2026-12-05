@@ -96,3 +96,7 @@
 4. Product → Archive → Distribute App → App Store Connect → Upload.
 5. В App Store Connect: TestFlight — поставить на свой iPhone и поиграть.
 6. Заполнить карточку (этот файл), загрузить скриншоты, выбрать сборку → «Отправить на проверку».
+
+## iPad
+Приложение универсальное (iPhone + iPad), на iPad — портрет в обе стороны, поле игры расширяется по ширине.
+Для App Store нужны скриншоты iPad 13" (2064×2752) — `docs/screenshots/ipad/`.
