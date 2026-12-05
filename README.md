@@ -10,7 +10,7 @@ npm run site     # сайт для GitHub Pages в _site/: лендинг + priv
 ```
 
 ## Сайт
-`site/` — лендинг, `privacy.html`, `support.html` (EN / RU / KO, переключатель вверху). На GitHub Pages: лендинг — https://maestroowner-pixel.github.io/zoomerki/, игра в браузере — `…/zoomerki/play/`. Картинки в `site/img/` — уменьшенные скриншоты из `docs/screenshots/iphone-6.3/`.
+`site/` — лендинг, `privacy.html`, `support.html` (EN / RU / KO, переключатель вверху). На GitHub Pages: лендинг — https://zoomerki.kuka-soft.com/, игра в браузере — https://zoomerki.kuka-soft.com/play/ (старый адрес maestroowner-pixel.github.io/zoomerki/ перенаправляет сюда). Домен: DNS на Cloudflare, CNAME `zoomerki` → `maestroowner-pixel.github.io`, без проксирования. Картинки в `site/img/` — уменьшенные скриншоты из `docs/screenshots/iphone-6.3/`.
 
 ## Где что менять
 - `src/data/slang.json` — все фразы, слоганы и вердикты.
