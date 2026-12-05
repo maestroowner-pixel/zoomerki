@@ -213,3 +213,10 @@ footer .sp { margin-left: auto; }
 .cta-more { margin-top: 18px; }
 .btn.ghost { background: var(--card); color: var(--fg); border-color: var(--fg); box-shadow: 0 5px 0 var(--fg); }
 @media (max-width: 480px) { .brand span { display: none; } .top nav { gap: 10px; } }
+
+/* спрайты предметов в списках «Кринж или вайб?» — мельче и сглаженные, чтобы не рябило пикселями */
+.vs ul { list-style: none; padding-left: 0; }
+.vs li { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.vs li .it { flex: 0 0 auto; width: 30px; height: 36px; object-fit: contain; image-rendering: auto; }
+.vs .vibe .it { filter: drop-shadow(0 0 4px rgba(255, 230, 140, 0.8)); }
+.vs .cringe .it { filter: drop-shadow(0 0 4px rgba(255, 60, 90, 0.6)); }
