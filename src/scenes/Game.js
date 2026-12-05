@@ -72,6 +72,9 @@ export default class Game extends Phaser.Scene {
     this.moveMul = wide ** 0.8;
     this.spawnMul = wide ** 0.6;
     this.touchSens = TOUCH_SENS * Math.sqrt(wide);
+    // Скорость падения — от высоты поля: предмет летит до героя столько же времени, сколько на iPhone
+    // (там поле ~1040 по высоте). Иначе на компьютере и iPad (854) всё падает заметно быстрее.
+    this.fallMul = Phaser.Math.Clamp(H / 1040, 0.75, 1.06);
 
     this.FLOOR = H - PAD_H - GROUND_H; // верх дороги, по которой бегает герой
     this.bg = addBackground(this, this.level.id, PAD_H);
@@ -453,7 +456,7 @@ export default class Game extends Phaser.Scene {
       baseX: x,
       phase: Math.random() * Math.PI * 2,
       tw: 0,
-      vy: base * Phaser.Math.FloatBetween(0.85, 1.2),
+      vy: base * this.fallMul * Phaser.Math.FloatBetween(0.85, 1.2),
       spin: good ? 0 : Phaser.Math.Between(-90, 90),
     });
   }
