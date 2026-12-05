@@ -27,6 +27,11 @@ function detect() {
 }
 
 export const lang = detect();
+try {
+  document.documentElement.lang = lang;
+} catch {
+  /* ок */
+}
 const pack = { ru, en, ko }[lang];
 const merge = (arr, map) => arr.map((x) => ({ ...x, ...(map?.[x.id] ?? {}) }));
 
