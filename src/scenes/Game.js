@@ -29,6 +29,7 @@ export default class Game extends Phaser.Scene {
   }
 
   init(data) {
+    this.startData = data; // для «Заново» из паузы
     this.hero = heroes.find((h) => h.id === data.heroId) ?? heroes[0];
     this.score = 0;
     this.lives = this.hero.lives;
@@ -111,7 +112,7 @@ export default class Game extends Phaser.Scene {
     const hud = { fontFamily: FONT, fontSize: '22px', color: '#ffffff', stroke: '#000000', strokeThickness: 4 };
     const T = safeTop(this); // под вырезом iPhone
     this.scoreText = this.add.text(16, 14 + T, '', hud).setDepth(10);
-    this.livesText = this.add.text(W - 52, 16 + T, '', { ...hud, fontSize: '20px' }).setOrigin(1, 0).setDepth(10);
+    this.livesText = this.add.text(W - 96, 16 + T, '', { ...hud, fontSize: '20px' }).setOrigin(1, 0).setDepth(10);
     this.canText = this.add.text(16, 48 + T, '', { ...hud, fontSize: '17px', color: '#39ff88' }).setDepth(10);
     this.statusText = this.add
       .text(W / 2, 96 + T, '', { ...hud, fontSize: '18px', color: '#ffe600' })
@@ -119,6 +120,24 @@ export default class Game extends Phaser.Scene {
       .setDepth(10);
     this.levelText = this.add.text(16, 74 + T, '', { ...hud, fontSize: '15px', color: '#c8c0e8' }).setDepth(10);
     addMuteButton(this, W - 10, 12);
+
+    // пауза: кнопка, Esc/P, и сама — если свернули приложение или ушли со вкладки
+    const pauseBtn = this.add
+      .text(W - 52, 12 + T, '⏸', { fontFamily: FONT, fontSize: '26px', padding: { x: 6, y: 2 } })
+      .setOrigin(1, 0)
+      .setDepth(30)
+      .setInteractive({ useHandCursor: true });
+    pauseBtn.on('pointerdown', (p, lx, ly, e) => {
+      e.stopPropagation();
+      this.pauseGame();
+    });
+    this.input.keyboard.on('keydown-ESC', () => this.pauseGame());
+    this.input.keyboard.on('keydown-P', () => this.pauseGame());
+    const onHide = () => document.hidden && this.pauseGame();
+    document.addEventListener('visibilitychange', onHide);
+    this.events.once('shutdown', () => document.removeEventListener('visibilitychange', onHide));
+    this.events.on('resume', () => this.onResume());
+    if (import.meta.env.VITE_AUTOPAUSE) this.time.delayedCall(2500, () => this.pauseGame()); // только для скриншотов
 
     this.keys = this.input.keyboard.addKeys('LEFT,RIGHT,A,D');
     // управление «как трекпад»: палец где угодно, герой повторяет сдвиг пальца
@@ -149,7 +168,7 @@ export default class Game extends Phaser.Scene {
   }
 
   update(_, delta) {
-    if (this.over) return;
+    if (this.over || this.sys.isPaused()) return; // после нажатия паузы кадр не доигрываем
     if (this.stunLeft > 0) {
       this.updateStun(delta);
       return;
@@ -301,6 +320,23 @@ export default class Game extends Phaser.Scene {
       this.dust.emitParticleAt(this.player.x - Math.sign(dir) * 14, this.FEET_Y - 6);
     }
     this.playerShadow.x = this.player.x;
+  }
+
+  pauseGame() {
+    if (this.over || !this.scene.isActive()) return;
+    sound.stopMusic();
+    this.scene.launch('Pause', { score: this.score, levelName: this.level.name, restartData: this.startData });
+    this.scene.pause();
+  }
+
+  onResume() {
+    // палец могли отпустить, пока игра стояла
+    this.drag = null;
+    this.targetX = null;
+    sound.setBpm(this.level.bpm);
+    sound.startMusic();
+    sound.setSlowmo(this.stunLeft > 0 || this.active('boost'));
+    sound.setParty(this.active('party'));
   }
 
   // радостный прыжок после вайба

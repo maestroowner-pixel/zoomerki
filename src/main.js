@@ -5,6 +5,7 @@ import Menu from './scenes/Menu.js';
 import HeroSelect from './scenes/HeroSelect.js';
 import Game from './scenes/Game.js';
 import GameOver from './scenes/GameOver.js';
+import Pause from './scenes/Pause.js';
 
 // Ширина игры фиксированная (480), высота — под пропорции экрана: на вытянутых
 // iPhone игра занимает весь экран без чёрных полос сверху и снизу.
@@ -18,7 +19,7 @@ new Phaser.Game({
   height: HEIGHT,
   backgroundColor: '#1a1033',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [Boot, Menu, HeroSelect, Game, GameOver],
+  scene: [Boot, Menu, HeroSelect, Game, GameOver, Pause],
 });
 
 // Разблокировать звук на первом же жесте пользователя.
