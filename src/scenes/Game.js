@@ -4,6 +4,7 @@ import { sound } from '../audio.js';
 import { buzz } from '../native.js';
 import { addBackground, addMuteButton, safeTop, uiTap, GROUND_H } from '../ui.js';
 import { FONT, pick, weightedPick } from '../util.js';
+import { MEDALS, tiers, medalCount, recordChain, markSeen } from '../challenges.js';
 
 const BOOST_EVERY = 5; // каждые N банок — буст
 const JITTER_STREAK = 4; // N банок подряд без еды — тряска
@@ -32,6 +33,8 @@ export default class Game extends Phaser.Scene {
     this.lives = this.hero.lives;
     this.cans = 0;
     this.canStreak = 0;
+    this.chain = { id: null, n: 0 }; // челлендж: один и тот же вайб подряд
+    this.bestChain = { id: null, n: 0 };
     this.elapsed = 0;
     this.spawnIn = 600;
     this.until = { boost: 0, jitter: 0, invuln: 0, double: 0, magnet: 0, party: 0, grace: 0 };
@@ -122,6 +125,7 @@ export default class Game extends Phaser.Scene {
       .setOrigin(0.5, 0)
       .setDepth(10);
     this.levelText = this.add.text(16, 74 + T, '', { ...hud, fontSize: '15px', color: '#c8c0e8' }).setDepth(10);
+    this.chainText = this.add.text(W - 16, 54 + T, '', { ...hud, fontSize: '16px', color: '#ffe680' }).setOrigin(1, 0).setDepth(10);
     addMuteButton(this, W - 10, 12);
 
     // пауза: кнопка, Esc/P, и сама — если свернули приложение или ушли со вкладки
@@ -431,6 +435,7 @@ export default class Game extends Phaser.Scene {
       .filter((d) => d.kind !== 'friend' || canFriend)
       .map((d) => ({ d, w: d.kind === 'cringe' ? d.weight * (1 + t / 45) : d.weight }));
     const def = weightedPick(pool).d;
+    if (!this.test) markSeen(def.id);
     const x = Phaser.Math.Between(30, this.W - 30);
     const good = def.kind !== 'cringe';
     const rare = good && def.weight <= 3;
@@ -511,9 +516,11 @@ export default class Game extends Phaser.Scene {
         this.cameras.main.shake(120, 0.006);
         this.say(phrase(slang.hitCringe), x, y, '#ff4d4d');
         this.friendLeaves(pick(slang.friendLeave));
+        this.breakChain();
         return;
       }
       this.lives--;
+      this.breakChain();
       sound.play('cringe');
       buzz('hit');
       this.hurt(x);
@@ -528,6 +535,7 @@ export default class Game extends Phaser.Scene {
     }
 
     this.squash();
+    this.bumpChain(def, x, y);
 
     if (def.kind === 'friend') {
       this.addFriend(x, y);
@@ -587,6 +595,36 @@ export default class Game extends Phaser.Scene {
       default:
         this.say(phrase(slang.goodCatch), x, y, '#ffffff');
     }
+  }
+
+  // ---------- челленджи: цепочки одного предмета ----------
+
+  bumpChain(def, x, y) {
+    const c = this.chain;
+    if (c.id === def.id) c.n++;
+    else Object.assign(c, { id: def.id, n: 1 });
+    if (c.n > this.bestChain.n) this.bestChain = { id: c.id, n: c.n };
+    if (c.n < 2) {
+      this.chainText.setText('');
+      return;
+    }
+    this.chainText.setText(t('chain', { name: def.name, n: c.n }));
+    this.pop(this.chainText);
+    if (c.n >= 3) this.addScore(5 * (c.n - 2)); // бонус за длинную цепочку
+    // новая медаль (в тестовом забеге — без сохранения)
+    const medal = this.test ? (tiers(def).includes(c.n) ? medalCount(def, c.n) : 0) : recordChain(def, c.n);
+    if (medal) {
+      this.time.delayedCall(250, () => {
+        sound.play('levelup');
+        buzz('success');
+        this.say(t('chainMedal', { medal: MEDALS[medal - 1], name: def.name, n: c.n }), this.W / 2, y - 60, '#ffe680');
+      });
+    }
+  }
+
+  breakChain() {
+    this.chain = { id: null, n: 0 };
+    this.chainText.setText('');
   }
 
   // ---------- кореша и туса ----------
@@ -772,7 +810,7 @@ export default class Game extends Phaser.Scene {
     this.player.stop().setTexture(`hero-${this.hero.id}-hurt`).setAlpha(1).setTint(0x9a9aaa);
     this.tweens.add({ targets: this.player, angle: this.player.flipX ? -90 : 90, duration: 450, ease: 'Bounce.easeOut' });
     this.time.delayedCall(1000, () =>
-      this.scene.start('GameOver', { score: Math.floor(this.score), cans: this.cans, heroId: this.hero.id, level: this.levelIdx, startLevel: this.startLevelIdx, test: this.test }),
+      this.scene.start('GameOver', { score: Math.floor(this.score), cans: this.cans, heroId: this.hero.id, level: this.levelIdx, startLevel: this.startLevelIdx, test: this.test, chain: this.bestChain }),
     );
   }
 }

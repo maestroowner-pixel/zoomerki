@@ -3,7 +3,7 @@ import { loadSave, writeSave } from '../storage.js';
 import { FONT } from '../util.js';
 import { sound } from '../audio.js';
 import { shareText } from '../native.js';
-import { slang, levels, t } from '../i18n.js';
+import { slang, levels, items, t } from '../i18n.js';
 import { levelIndex, addBackground, addMuteButton, safeTop, makeButton, uiTap } from '../ui.js';
 
 export default class GameOver extends Phaser.Scene {
@@ -11,7 +11,7 @@ export default class GameOver extends Phaser.Scene {
     super('GameOver');
   }
 
-  create({ score, cans, heroId, level = 0, startLevel = 0, test = false }) {
+  create({ score, cans, heroId, level = 0, startLevel = 0, test = false, chain = null }) {
     const { width: W, height: H } = this.scale;
     const save = loadSave();
     // тестовые забеги не портят рекорды
@@ -40,9 +40,11 @@ export default class GameOver extends Phaser.Scene {
     txt(H * 0.29, isRecord ? t('newRecord') : t('record', { n: save.best }), { fontSize: '20px', color: '#ffe600' });
     txt(H * 0.35, t('cansDrunk', { n: cans }), { fontSize: '18px', color: '#39ff88' });
     txt(H * 0.39, t('reached', { name: lvl.name }), { fontSize: '18px', color: '#c8c0e8' });
-    txt(H * 0.46, t('verdict'), { fontSize: '18px', color: '#8888aa' });
-    txt(H * 0.51, verdict.title, { fontSize: '32px', fontStyle: 'bold', color: '#3ddc84' });
-    txt(H * 0.57, verdict.text, { fontSize: '18px', color: '#dddddd' });
+    const chainDef = chain?.n >= 2 && items.find((d) => d.id === chain.id);
+    if (chainDef) txt(H * 0.43, t('bestChain', { name: chainDef.name, n: chain.n }), { fontSize: '17px', color: '#ffe680' });
+    txt(H * 0.475, t('verdict'), { fontSize: '18px', color: '#8888aa' });
+    txt(H * 0.525, verdict.title, { fontSize: '32px', fontStyle: 'bold', color: '#3ddc84' });
+    txt(H * 0.585, verdict.text, { fontSize: '18px', color: '#dddddd' });
 
     let leaving = false;
     const go = (key, data) => {

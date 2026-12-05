@@ -1,11 +1,12 @@
 const KEY = 'zoomerki-save-v1';
-const DEFAULTS = { best: 0, totalCans: 0, maxLevel: 0 };
+const DEFAULTS = { best: 0, totalCans: 0, maxLevel: 0, chains: {}, seen: {} };
 
 export function loadSave() {
   try {
-    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)) };
+    const s = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)) };
+    return { ...s, chains: { ...s.chains }, seen: { ...s.seen } };
   } catch {
-    return { ...DEFAULTS };
+    return { ...DEFAULTS, chains: {}, seen: {} };
   }
 }
 

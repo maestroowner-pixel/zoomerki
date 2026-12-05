@@ -39,7 +39,26 @@
     "share": "Share",
     "shareText": "I'm a “{title}” in Zoomerki: {score} points, {cans} energy cans. Can you beat that?",
     "copied": "Copied — drop it in the chat",
-    "lang": "🌐 EN"
+    "lang": "🌐 EN",
+    "chain": "🔗 {name} ×{n}",
+    "chainMedal": "{medal} Challenge!\n{name} ×{n}",
+    "bestChain": "🔗 Best chain: {name} ×{n}",
+    "codex": "📖 Vibepedia",
+    "codexTitle": "Vibepedia",
+    "tabItems": "Items",
+    "tabChallenges": "Challenges",
+    "secVibe": "✨ VIBES — catch",
+    "secCringe": "💀 CRINGE — dodge",
+    "unknown": "???",
+    "unknownDesc": "Not seen yet. Keep running and you'll find out.",
+    "everywhere": "everywhere",
+    "where": "📍 {places}",
+    "chIntro": "Catch the same vibe again and again, dodge everything else. Any other vibe or a cringe hit breaks the chain.",
+    "chRecord": "best ×{n}",
+    "chNone": "not tried yet",
+    "chTiers": "🥉{a} 🥈{b} 🥇{c}",
+    "chTotal": "Medals: 🥇{g}  🥈{s}  🥉{b}  of {all}",
+    "back": "←  Back"
   },
   "signs": {
     "selpo": "STORE",
@@ -248,272 +267,315 @@
       "phrases": [
         "Who even calls?!",
         "Could've been a text..."
-      ]
+      ],
+      "desc": "If they call, something happened. Or it's Mom. Same thing."
     },
     "alarm": {
       "name": "8 AM alarm",
       "phrases": [
         "8 AM should be illegal",
         "8 AM class. Cringe."
-      ]
+      ],
+      "desc": "Invented by people who hate people."
     },
     "tax": {
       "name": "Tax bill",
       "phrases": [
         "Adulthood attacks",
         "The bill has arrived"
-      ]
+      ],
+      "desc": "The one letter that never lands in spam."
     },
     "boomer": {
       "name": "“Back in my day”",
       "phrases": [
         "OK boomer",
         "Back in my day..."
-      ]
+      ],
+      "desc": "Incoming: a story about walking to school uphill both ways."
     },
     "email": {
       "name": "“Per my last email”",
       "phrases": [
         "Per my last email, regards"
-      ]
+      ],
+      "desc": "A polite way to say “can you not read?”"
     },
     "postcard": {
       "name": "“Good morning” pic",
       "phrases": [
         "Aunt's 6 AM good-morning pic",
         "Have a blessed day!!!"
-      ]
+      ],
+      "desc": "Glitter, roses and a kitten. Sent to the family chat at 6:02."
     },
     "can": {
-      "name": "Vibe Energy"
+      "name": "Vibe Energy",
+      "desc": "Food pyramid base. Every 5th gives a boost; 4 in a row = jitters."
     },
     "chips": {
-      "name": "Crunchies"
+      "name": "Crunchies",
+      "desc": "Louder than your thoughts in a lecture."
     },
     "noodles": {
-      "name": "Cup noodles"
+      "name": "Cup noodles",
+      "desc": "Three minutes and you're alive again. +1 life."
     },
     "bubble": {
       "name": "Bubble tea",
       "phrases": [
         "Tapioca!",
         "Bubble tea is based"
-      ]
+      ],
+      "desc": "Costs like lunch, feels like a vacation. Big points."
     },
     "shawa": {
-      "name": "3 AM kebab"
+      "name": "3 AM kebab",
+      "desc": "At 3 AM it's not food, it's armor. Invincible."
     },
     "spicy": {
-      "name": "Fire noodles"
+      "name": "Fire noodles",
+      "desc": "Tears, snot and double points. Challenge accepted."
     },
     "ringlight": {
-      "name": "Ring light"
+      "name": "Ring light",
+      "desc": "You went viral: all the good stuff flies to you."
     },
     "friend": {
-      "name": "Homie"
+      "name": "Homie",
+      "desc": "Catches vibes with you and takes the cringe for you."
     },
     "seedlings": {
       "name": "Grandma's seedlings",
       "phrases": [
         "Grandma: “Help me plant these!”",
         "The garden won't dig itself"
-      ]
+      ],
+      "desc": "You came to relax. Grandma has other plans."
     },
     "rooster": {
       "name": "5 AM rooster",
       "phrases": [
         "Rooster at 5 AM",
         "COCK-A-DOODLE-CRINGE"
-      ]
+      ],
+      "desc": "A living alarm with no snooze button."
     },
     "nosignal": {
       "name": "No signal",
       "phrases": [
         "No service",
         "Signal only on the roof"
-      ]
+      ],
+      "desc": "One bar — by the fence, if you hold your arm up."
     },
     "seeds": {
       "name": "Sunflower seeds",
       "phrases": [
         "Seeds are based",
         "Crack, crack"
-      ]
+      ],
+      "desc": "Village meditation. Shells go in the bag."
     },
     "pancakes": {
       "name": "Grandma's pancakes",
       "phrases": [
         "Grandma's pancakes",
         "Eat, you're too skinny"
-      ]
+      ],
+      "desc": "Grandma is sure you've lost weight. +1 life."
     },
     "marshrutka": {
       "name": "Rural bus",
       "phrases": [
         "Pass the fare forward",
         "Last stop, everybody off"
-      ]
+      ],
+      "desc": "Pass the fare up. And another. And another."
     },
     "gopnik": {
       "name": "Local tough guy",
       "phrases": [
         "Got any change?",
         "What part of town you from?"
-      ]
+      ],
+      "desc": "“Which block you from?” There's no right answer."
     },
     "cheburek": {
       "name": "Gas station pasty",
       "phrases": [
         "Gas station pasty",
         "Risky, but tasty"
-      ]
+      ],
+      "desc": "Dangerous, questionable, divine."
     },
     "scooter": {
       "name": "Sidewalk scooter",
       "phrases": [
         "Scooter on the sidewalk",
         "Beep beep, move"
-      ]
+      ],
+      "desc": "Sneaks up silently at 15 mph."
     },
     "deadline": {
       "name": "Deadline",
       "phrases": [
         "The deadline was yesterday",
         "This is URGENT!!!"
-      ]
+      ],
+      "desc": "It was next week. Then suddenly today."
     },
     "coffee": {
       "name": "Oat latte",
       "phrases": [
         "Oat milk latte",
         "Not human before coffee"
-      ]
+      ],
+      "desc": "Your personality is 40% this cup."
     },
     "zoomcall": {
       "name": "9 AM video call",
       "phrases": [
         "9 AM stand-up",
         "You're on mute"
-      ]
+      ],
+      "desc": "Camera off. Pants also off."
     },
     "mortgage": {
       "name": "30-year mortgage",
       "phrases": [
         "30-year mortgage",
         "Tiny studio, but central"
-      ]
+      ],
+      "desc": "The flat is yours. Almost. In 30 years."
     },
     "sneakers": {
       "name": "Limited drop sneakers",
       "phrases": [
         "Copped the drop",
         "Limited edition!"
-      ]
+      ],
+      "desc": "Won the raffle! Obviously you can't wear them."
     },
     "crowd": {
       "name": "Rush hour crowd",
       "phrases": [
         "Packed like sardines",
         "Getting off at the next stop?"
-      ]
+      ],
+      "desc": "Your feet haven't touched the floor for three stops."
     },
     "inspector": {
       "name": "Ticket inspector",
       "phrases": [
         "Ticket, please",
         "Young man, come with me"
-      ]
+      ],
+      "desc": "You had a ticket. Somewhere. In the other jacket."
     },
     "headphones": {
       "name": "Headphones",
       "phrases": [
         "Noise cancelling ON",
         "The playlist saved me"
-      ]
+      ],
+      "desc": "Noise cancelling: world off, vibe on."
     },
     "raincloud": {
       "name": "Festival downpour",
       "phrases": [
         "Rain at an open-air fest",
         "$15 poncho"
-      ]
+      ],
+      "desc": "The headliner came on. So did the cloud."
     },
     "toilet": {
       "name": "Porta-potty line",
       "phrases": [
         "An hour-long line for the toilet",
         "Occupied!!!"
-      ]
+      ],
+      "desc": "Forty minutes, and you missed your favorite song."
     },
     "glowstick": {
       "name": "Glow stick",
       "phrases": [
         "Glow up!",
         "Jump!"
-      ]
+      ],
+      "desc": "If it glows, you're at the party."
     },
     "mosquito": {
       "name": "Mosquito",
       "phrases": [
         "Bzzzz... bitten",
         "The net didn't help"
-      ]
+      ],
+      "desc": "Flew all the way to Bali just for you."
     },
     "badwifi": {
       "name": "Bad Wi-Fi",
       "phrases": [
         "2 Mbps Wi-Fi",
         "Call dropped"
-      ]
+      ],
+      "desc": "A digital nomad without Wi-Fi is just a nomad."
     },
     "coconut": {
       "name": "Coconut",
       "phrases": [
         "Coconut is based",
         "Downshifting"
-      ]
+      ],
+      "desc": "Drinking from a nut, feeling like an ad. +1 life."
     },
     "glitch": {
       "name": "Glitch",
       "phrases": [
         "Texture glitch",
         "Error 404: vibe not found"
-      ]
+      ],
+      "desc": "Textures didn't load. Neither did your self-esteem."
     },
     "robot": {
       "name": "AI replacement",
       "phrases": [
         "An AI took your job",
         "I can do memes too"
-      ]
+      ],
+      "desc": "Works 24/7, never asks for time off. Rude."
     },
     "like": {
       "name": "Like",
       "phrases": [
         "+1 like",
         "It's blowing up!"
-      ]
+      ],
+      "desc": "Dopamine shaped like a heart. More. More!"
     },
     "meteor": {
       "name": "Meteor",
       "phrases": [
         "Meteor!",
         "Cosmic cringe"
-      ]
+      ],
+      "desc": "Heading straight for your colony. Classic."
     },
     "hourglass": {
       "name": "Earth ping",
       "phrases": [
         "Ping to Earth: 20 min",
         "Message delivered... next year"
-      ]
+      ],
+      "desc": "Sent a meme. Reply arrives in 20 minutes."
     },
     "spacefood": {
       "name": "Tube noodles",
       "phrases": [
         "Noodles in a tube",
         "Space food"
-      ]
+      ],
+      "desc": "Space is when even noodles come in a tube. +1 life."
     }
   }
 }

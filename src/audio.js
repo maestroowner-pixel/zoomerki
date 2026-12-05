@@ -9,15 +9,20 @@ const CHORDS = [
   [196.0, 246.94, 293.66],
 ];
 
-// Музыка меню: лоу-фай, 84 BPM, Fmaj7 – Em7 – Dm7 – Cmaj7
-const MENU_BPM = 84;
-const MENU_CHORDS = [
-  [174.61, 220.0, 261.63, 329.63],
-  [164.81, 196.0, 246.94, 293.66],
-  [146.83, 174.61, 220.0, 261.63],
-  [130.81, 164.81, 196.0, 246.94],
+// Музыка меню — чиптюн-тема в тех же квадратных/треугольных волнах, что и звуки игры.
+// Am – F – C – G, как в забеге, но со своей мелодией. Ноты — MIDI: [шаг, нота, длина в шестнадцатых]
+const MENU_BPM = 104;
+const MENU_BASS = [45, 41, 48, 43]; // A2 F2 C3 G2
+const MENU_ARP = [
+  [57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62],
 ];
-const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0];
+const MENU_LEAD = [
+  [[0, 69, 2], [2, 72, 2], [4, 76, 2], [6, 81, 4], [10, 79, 2], [12, 76, 4]],
+  [[0, 77, 2], [2, 76, 2], [4, 72, 2], [6, 69, 4], [10, 72, 2], [12, 77, 4]],
+  [[0, 76, 2], [2, 79, 2], [4, 84, 4], [8, 83, 2], [10, 79, 2], [12, 76, 4]],
+  [[0, 74, 2], [2, 79, 2], [4, 83, 2], [6, 86, 4], [10, 83, 2], [12, 79, 2], [14, 81, 2]],
+];
+const midi = (n) => 440 * 2 ** ((n - 69) / 12);
 
 class Sound {
   constructor() {
@@ -185,7 +190,7 @@ class Sound {
   }
 
   // --- музыка: простой секвенсор с упреждающим планированием ---
-  // track: 'game' — бит забега, 'menu' — спокойный лоу-фай для меню
+  // track: 'game' — бит забега, 'menu' — чиптюн-тема для меню
   startMusic(track = 'game') {
     this.wantTrack = track;
     if (!this.ctx) return;
@@ -233,8 +238,7 @@ class Sound {
       if (menu) this.playMenuStep(this.step, this.nextTime);
       else this.playStep(this.step, this.nextTime);
       const sixteenth = 60 / (menu ? MENU_BPM : this.bpm) / 4;
-      // в меню — свинг: чётные доли длиннее, нечётные короче
-      this.nextTime += menu ? sixteenth * (this.step % 2 === 0 ? 1.2 : 0.8) : sixteenth / (this.slowMul * this.partyMul);
+      this.nextTime += menu ? sixteenth : sixteenth / (this.slowMul * this.partyMul);
       this.step = (this.step + 1) % 64;
     }
   }
@@ -242,18 +246,27 @@ class Sound {
   playMenuStep(step, at) {
     const bus = this.musicBus;
     const s = step % 16;
-    const chord = MENU_CHORDS[Math.floor(step / 16)];
-    if (s === 0 || s === 10) this.tone({ type: 'sine', freq: 110, to: 45, dur: 0.25, vol: 0.7, at, bus }); // мягкая бочка
-    if (s === 4 || s === 12) this.noise({ dur: 0.18, vol: 0.16, type: 'bandpass', freq: 1400, at, bus }); // щелчок-снейр
-    if (s % 2 === 0) this.noise({ dur: 0.02, vol: s % 4 === 2 ? 0.07 : 0.04, type: 'highpass', freq: 9000, at, bus }); // хэт
-    if (s === 0) chord.forEach((f) => this.tone({ type: 'triangle', freq: f, dur: 2.2, vol: 0.07, at, bus })); // аккорд-«родес»
-    if (s === 8) chord.forEach((f) => this.tone({ type: 'triangle', freq: f, dur: 1.3, vol: 0.045, at, bus }));
-    if (s === 0) this.tone({ type: 'sine', freq: chord[0] / 2, dur: 0.9, vol: 0.35, at, bus }); // бас
-    if (s === 7) this.tone({ type: 'sine', freq: (chord[0] / 2) * 1.5, dur: 0.4, vol: 0.22, at, bus });
-    if ([2, 6, 11, 14].includes(s) && Math.random() < 0.35) {
-      this.tone({ type: 'sine', freq: PENTA[Math.floor(Math.random() * PENTA.length)], dur: 0.4, vol: 0.08, at, bus }); // мелодия
+    const bar = Math.floor(step / 16);
+    const six = 60 / MENU_BPM / 4;
+    if (step === 0) this.menuLoop = (this.menuLoop ?? -1) + 1;
+    const alt = this.menuLoop % 2 === 1; // каждый второй круг — тема октавой ниже, с эхом и «тусой» в хэтах
+    // ударные — как в забеге, только мягче
+    if (s === 0 || s === 8 || (alt && s === 11)) this.tone({ type: 'sine', freq: 130, to: 42, dur: 0.16, vol: 0.6, at, bus });
+    if (s === 4 || s === 12) this.noise({ dur: 0.1, vol: 0.22, type: 'bandpass', freq: 1800, at, bus });
+    if (s % 2 === 1 || (alt && s % 4 === 2)) this.noise({ dur: 0.025, vol: 0.07, type: 'highpass', freq: 8000, at, bus });
+    // бас: корень и октава, «прыгающий»
+    if (s % 4 === 0) this.tone({ type: 'triangle', freq: midi(MENU_BASS[bar]), dur: six * 1.6, vol: 0.42, at, bus });
+    if (s % 4 === 2) this.tone({ type: 'triangle', freq: midi(MENU_BASS[bar] + 12), dur: six * 0.9, vol: 0.28, at, bus });
+    // тихое арпеджио, как бренчание банок
+    this.tone({ type: 'square', freq: midi(MENU_ARP[bar][s % 3] + 12), dur: six * 0.5, vol: 0.022, at, bus });
+    // мелодия
+    for (const [st, n, len] of MENU_LEAD[bar]) {
+      if (st !== s) continue;
+      const f = midi(alt ? n - 12 : n);
+      this.tone({ type: 'square', freq: f, dur: six * len * 0.92, vol: 0.075, at, bus });
+      if (alt) this.tone({ type: 'square', freq: f * 2, dur: six * len * 0.6, vol: 0.025, at: at + six * 3, bus }); // эхо
+      else this.tone({ type: 'triangle', freq: f / 2, dur: six * len * 0.9, vol: 0.06, at, bus }); // подклад
     }
-    if (Math.random() < 0.3) this.noise({ dur: 0.006, vol: 0.03, type: 'highpass', freq: 6000, at: at + Math.random() * 0.05, bus }); // винил
   }
 
   playStep(step, at) {

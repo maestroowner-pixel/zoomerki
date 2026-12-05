@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { loadSave } from '../storage.js';
 import { sound } from '../audio.js';
 import { slang, levels, t, nextLang, setLang } from '../i18n.js';
-import { uiTap, safeTop, levelIndex, addBackground, addMuteButton, GROUND_H } from '../ui.js';
+import { uiTap, safeTop, levelIndex, addBackground, addMuteButton, makeButton, GROUND_H } from '../ui.js';
 import { FONT, pick } from '../util.js';
 
 export default class Menu extends Phaser.Scene {
@@ -57,6 +57,13 @@ export default class Menu extends Phaser.Scene {
       .setOrigin(0.5);
     this.tweens.add({ targets: start, alpha: 0.3, duration: 600, yoyo: true, repeat: -1 });
 
+    // Вайбпедия: предметы и челленджи
+    let started = false;
+    makeButton(this, H * 0.56 + 74, t('codex'), 0xffe066, () => {
+      started = true;
+      this.scene.start('Codex');
+    }, { w: 240, h: 52 });
+
     // герои бегают по тротуару
     const y = H - GROUND_H + 6;
     [['pinky', 1], ['mint', -1]].forEach(([id, dir], i) => {
@@ -89,7 +96,6 @@ export default class Menu extends Phaser.Scene {
       return;
     }
 
-    let started = false;
     const go = () => {
       if (started) return;
       started = true;

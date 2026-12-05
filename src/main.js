@@ -6,6 +6,7 @@ import HeroSelect from './scenes/HeroSelect.js';
 import Game from './scenes/Game.js';
 import GameOver from './scenes/GameOver.js';
 import Pause from './scenes/Pause.js';
+import Codex from './scenes/Codex.js';
 
 // Базово игра 480×854. На вытянутых экранах растёт высота — без чёрных полос сверху и снизу.
 // На широких (iPad, окно в Stage Manager) — высота 854, а поле расширяется в ширину.
@@ -26,7 +27,7 @@ const game = new Phaser.Game({
   height: HEIGHT,
   backgroundColor: '#1a1033',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [Boot, Menu, HeroSelect, Game, GameOver, Pause],
+  scene: [Boot, Menu, HeroSelect, Game, GameOver, Pause, Codex],
 });
 
 // Разблокировать звук на первом же жесте пользователя.
@@ -37,7 +38,7 @@ const game = new Phaser.Game({
 // Окно поменяло размер (iPad: растянули окно, Split View, Stage Manager).
 // Меню и выбор героя перестраиваются сразу; забег и экран итогов остаются в старом размере,
 // новый применяется при возврате в меню.
-const LIVE = ['Menu', 'HeroSelect'];
+const LIVE = ['Menu', 'HeroSelect', 'Codex'];
 let pending = null;
 function applySize() {
   if (!pending) return;
