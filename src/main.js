@@ -59,6 +59,7 @@ game.events.on('step', () => { if (pending) applySize(); });
 
 // Отладочная панель (только при сборке с VITE_DEBUG=1): ошибки, тапы, сцены, размеры
 if (import.meta.env.VITE_DEBUG) {
+  window.__game = game; // для выгрузки спрайтов на сайт
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;left:6px;bottom:6px;right:6px;z-index:99;background:rgba(0,0,0,.8);color:#0f0;font:13px monospace;padding:6px;pointer-events:none;white-space:pre-wrap';
   document.body.appendChild(box);

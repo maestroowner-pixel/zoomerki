@@ -153,3 +153,34 @@ footer .sp { margin-left: auto; }
 .doc .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 6px 24px 18px; margin-top: 22px; }
 .doc h2 { font-size: 20px; margin: 24px 0 6px; }
 .doc .tldr { border-left: 4px solid var(--green); padding-left: 14px; font-weight: 600; }
+
+/* живой первый экран: падающие предметы и бегущие герои (site/fun.js) */
+.hero::after { z-index: 0; }
+.rain { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hero .wrap { position: relative; z-index: 2; pointer-events: none; }
+.hero .wrap a, .hero .phone { pointer-events: auto; }
+.drop, .runner { position: absolute; left: 0; top: 0; image-rendering: pixelated; will-change: transform; user-select: none; -webkit-user-drag: none; }
+.drop { pointer-events: auto; cursor: pointer; transition: opacity 0.25s, scale 0.25s; }
+.drop.vibe { filter: drop-shadow(0 0 6px rgba(255, 240, 160, 0.9)); }
+.drop.cringe { filter: drop-shadow(0 0 6px rgba(255, 50, 80, 0.75)); }
+.drop.pop { opacity: 0; scale: 1.8; }
+.runner { filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.18)); }
+.plus {
+  position: absolute; z-index: 3; font: 900 20px/1 system-ui, sans-serif; color: #3ddc84;
+  -webkit-text-stroke: 1px #14102a; paint-order: stroke fill; text-shadow: 0 2px 0 #14102a;
+  transform: translate(-50%, -50%); animation: plus 0.9s ease-out forwards; pointer-events: none;
+}
+.plus.bad { color: #ff4d6d; }
+@keyframes plus { to { transform: translate(-50%, -160%); opacity: 0; } }
+
+.music {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 10;
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px;
+  border: 3px solid #14102a; background: #ffe066; color: #14102a; font: 800 15px/1 inherit; cursor: pointer;
+  box-shadow: 0 4px 0 #14102a;
+}
+.music:active { transform: translateY(3px); box-shadow: 0 1px 0 #14102a; }
+.music .on { display: none; }
+.music[aria-pressed='true'] { background: #3ddc84; }
+.music[aria-pressed='true'] .on { display: inline; }
+.music[aria-pressed='true'] .off { display: none; }
