@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Зуммерки — поддержка</title>
+  <link rel="icon" href="./icon-192.png" />
+  <style>
+    :root { --bg: #f7f5fc; --fg: #1d1630; --muted: #5d5575; --accent: #c2338a; --card: #ffffff; --line: #e4ddf2; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #140d26; --fg: #f1ecff; --muted: #b4aacf; --accent: #ff7cc8; --card: #1e1636; --line: #2f2550; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+    header { display: flex; align-items: center; gap: 14px; }
+    header img { width: 56px; height: 56px; border-radius: 13px; image-rendering: pixelated; }
+    h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+    h2 { font-size: 18px; margin: 22px 0 4px; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px 16px; margin-top: 20px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="./icon-192.png" alt="" />
+    <div><h1>Зуммерки — поддержка</h1><div class="muted">Kuka Soft</div></div>
+  </header>
+  <section>
+    <h2>Как управлять?</h2>
+    <p>Ведите пальцем по тёмной полосе внизу экрана — герой повторяет движение. Палец не обязательно держать на герое.</p>
+    <h2>Нет звука</h2>
+    <p>Проверьте переключатель «Без звука» сбоку iPhone и кнопку 🔊 в углу экрана игры.</p>
+    <h2>Как поставить на паузу?</h2>
+    <p>Кнопка ⏸ справа вверху. Если свернуть игру, пауза включится сама.</p>
+    <h2>Сбросить рекорд</h2>
+    <p>Прогресс хранится только на устройстве — удалите и заново установите игру.</p>
+    <h2>Нашли баг или есть идея?</h2>
+    <p>Напишите на <a href="https://github.com/maestroowner-pixel/zoomerki/issues">странице проекта на GitHub</a>.</p>
+    <p class="muted"><a href="./privacy.html">Политика конфиденциальности</a></p>
+  </section>
+</main>
+</body>
+</html>
