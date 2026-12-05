@@ -5,7 +5,6 @@ import levels from '../data/levels.json';
 import { loadSave } from '../storage.js';
 import { levelIndex, addBackground, addMuteButton } from '../ui.js';
 import { FONT, TEST_MODE } from '../util.js';
-import levels from '../data/levels.json';
 
 export default class HeroSelect extends Phaser.Scene {
   constructor() {
