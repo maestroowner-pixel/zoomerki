@@ -58,7 +58,7 @@ export default class Menu extends Phaser.Scene {
     });
 
     this.add
-      .text(W / 2, H - 42, '← → / A D или веди пальцем · M — звук', { fontFamily: FONT, fontSize: '14px', color: '#c8c0e8' })
+      .text(W / 2, H - 42, 'Палец — внизу экрана · ← → / A D · M — звук', { fontFamily: FONT, fontSize: '14px', color: '#c8c0e8' })
       .setOrigin(0.5);
 
     this.add

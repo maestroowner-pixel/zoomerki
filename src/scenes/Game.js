@@ -15,6 +15,8 @@ const FRIEND_SLOTS = [-52, 52, -100]; // где кореша стоят отно
 const PARTY_COLORS = [0xff3fa4, 0x2de2ff, 0xffe600, 0x39ff88, 0xb18cff];
 const SLOWMO = 0.35;
 const BODY_H = 45; // от ступней до «центра» героя — для столкновений
+const PAD_H = 120; // полоса управления внизу: палец там, герой выше и его видно
+const TOUCH_SENS = 1.4; // палец сдвинулся на 10px — герой на 14px
 const FOOD_SOUND = { chips: 'crunch' };
 const EFFECT_SOUND = { heal: 'heal', invuln: 'invuln', double: 'double', magnet: 'magnet' };
 
@@ -36,7 +38,9 @@ export default class Game extends Phaser.Scene {
     this.wasParty = false;
     this.items = [];
     this.over = false;
-    this.pointerX = null;
+    this.targetX = null;
+    this.drag = null;
+    this.saySlot = 0;
     this.wasBoost = false;
     this.running = false;
     this.hurtUntil = 0;
@@ -56,9 +60,21 @@ export default class Game extends Phaser.Scene {
     this.W = W;
     this.H = H;
 
-    this.bg = addBackground(this, this.level.id);
-    this.FEET_Y = H - GROUND_H + 6;
-    this.playerShadow = this.add.image(W / 2, H - GROUND_H + 2, 'shadow').setDepth(2.5);
+    this.FLOOR = H - PAD_H - GROUND_H; // верх дороги, по которой бегает герой
+    this.bg = addBackground(this, this.level.id, PAD_H);
+
+    // полоса управления
+    this.add.rectangle(W / 2, H - PAD_H / 2, W, PAD_H, 0x000000, 0.35).setDepth(-6);
+    this.add.rectangle(W / 2, H - PAD_H, W, 2, 0xffffff, 0.25).setDepth(-6);
+    this.padHint = this.add
+      .text(W / 2, H - PAD_H / 2, '←  веди пальцем здесь  →', {
+        fontFamily: FONT, fontSize: '16px', color: '#ffffff', stroke: '#000000', strokeThickness: 3,
+      })
+      .setOrigin(0.5)
+      .setAlpha(0.55)
+      .setDepth(-5);
+    this.FEET_Y = this.FLOOR + 6;
+    this.playerShadow = this.add.image(W / 2, this.FLOOR + 2, 'shadow').setDepth(2.5);
     this.player = this.add
       .sprite(W / 2, this.FEET_Y, `hero-${this.hero.id}`)
       .setOrigin(0.5, 1)
@@ -98,9 +114,20 @@ export default class Game extends Phaser.Scene {
     addMuteButton(this, W - 10, 12);
 
     this.keys = this.input.keyboard.addKeys('LEFT,RIGHT,A,D');
-    this.input.on('pointerdown', (p) => (this.pointerX = p.x));
-    this.input.on('pointermove', (p) => p.isDown && (this.pointerX = p.x));
-    this.input.on('pointerup', () => (this.pointerX = null));
+    // управление «как трекпад»: палец где угодно, герой повторяет сдвиг пальца
+    this.input.on('pointerdown', (p) => {
+      this.drag = { startX: p.x, fromX: this.player.x };
+      this.targetX = this.player.x;
+      if (this.padHint.alpha > 0.2) this.tweens.add({ targets: this.padHint, alpha: 0.18, duration: 600 });
+    });
+    this.input.on('pointermove', (p) => {
+      if (!p.isDown || !this.drag) return;
+      this.targetX = Phaser.Math.Clamp(this.drag.fromX + (p.x - this.drag.startX) * TOUCH_SENS, 30, this.W - 30);
+    });
+    this.input.on('pointerup', () => {
+      this.drag = null;
+      this.targetX = null;
+    });
 
     sound.setBpm(this.level.bpm);
     sound.startMusic();
@@ -187,7 +214,7 @@ export default class Game extends Phaser.Scene {
         it.obj.destroy();
         it.glow.destroy();
         if (this.over) return;
-      } else if (it.obj.y > this.H - GROUND_H + 4) {
+      } else if (it.obj.y > this.FLOOR + 4) {
         // упал на землю: подпрыгнул и растаял
         this.items.splice(i, 1);
         this.tweens.add({ targets: it.glow, alpha: 0, duration: 200, onComplete: () => it.glow.destroy() });
@@ -229,8 +256,8 @@ export default class Game extends Phaser.Scene {
     let dir = 0;
     if (this.keys.LEFT.isDown || this.keys.A.isDown) dir -= 1;
     if (this.keys.RIGHT.isDown || this.keys.D.isDown) dir += 1;
-    if (dir === 0 && this.pointerX !== null) {
-      const diff = this.pointerX - this.player.x;
+    if (dir === 0 && this.targetX !== null) {
+      const diff = this.targetX - this.player.x;
       dir = Math.abs(diff) < 6 ? 0 : Math.sign(diff) * Math.min(1, Math.abs(diff) / 40);
     }
     if (this.active('jitter')) {
@@ -449,7 +476,7 @@ export default class Game extends Phaser.Scene {
     const idx = friendsData.findIndex((_, i) => !usedIdx.includes(i));
     const side = FRIEND_SLOTS[slot] < 0 ? -1 : 1;
     const sx = side < 0 ? -30 : this.W + 30;
-    const shadow = this.add.image(sx, this.H - GROUND_H + 2, 'shadow').setScale(0.8).setDepth(2.4);
+    const shadow = this.add.image(sx, this.FLOOR + 2, 'shadow').setScale(0.8).setDepth(2.4);
     const sprite = this.add
       .sprite(sx, this.FEET_Y, `hero-friend${idx}`)
       .setOrigin(0.5, 1)
@@ -579,8 +606,16 @@ export default class Game extends Phaser.Scene {
   }
 
   say(text, x, y, color, small = false) {
+    // маленькие «+10» — прямо над головой; шутки — выше, на одной из трёх «полок»
+    let ty;
+    if (small) {
+      ty = this.FEET_Y - 115;
+    } else {
+      ty = this.FLOOR - 190 - this.saySlot * 46;
+      this.saySlot = (this.saySlot + 1) % 3;
+    }
     const t = this.add
-      .text(x, Math.min(y, this.H - 170), text, {
+      .text(x, ty, text, {
         fontFamily: FONT, fontSize: small ? '20px' : '26px', fontStyle: 'bold',
         color, stroke: '#000000', strokeThickness: 5, align: 'center', wordWrap: { width: 300 },
       })

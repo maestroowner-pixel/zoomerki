@@ -9,14 +9,20 @@ export { GROUND_H };
 export const levelIndex = (i) => Math.max(0, Math.min(levels.length - 1, i | 0));
 
 // Фон уровня: небо + два слоя домов с параллаксом + дорога. switchTo — плавная смена локации.
-export function addBackground(scene, levelId = levels[0].id) {
+// bottom — высота полосы управления под миром (в игре на неё кладут палец)
+export function addBackground(scene, levelId = levels[0].id, bottom = 0) {
   const { width: W, height: H } = scene.scale;
-  const make = (id) => [
-    scene.add.image(W / 2, H / 2, `bg-${id}-sky`).setDepth(-10),
-    scene.add.tileSprite(W / 2, H - GROUND_H - FAR_H / 2 + 4, W, FAR_H, `bg-${id}-far`).setDepth(-9),
-    scene.add.tileSprite(W / 2, H - GROUND_H - NEAR_H / 2 + 2, W, NEAR_H, `bg-${id}-near`).setDepth(-8),
-    scene.add.image(W / 2, H - GROUND_H / 2, `bg-${id}-ground`).setDepth(-7),
-  ];
+  const B = H - bottom;
+  const make = (id) => {
+    const layers = [
+      scene.add.image(W / 2, H / 2 - bottom, `bg-${id}-sky`).setDepth(-10),
+      scene.add.tileSprite(W / 2, B - GROUND_H - FAR_H / 2 + 4, W, FAR_H, `bg-${id}-far`).setDepth(-9),
+      scene.add.tileSprite(W / 2, B - GROUND_H - NEAR_H / 2 + 2, W, NEAR_H, `bg-${id}-near`).setDepth(-8),
+      scene.add.image(W / 2, B - GROUND_H / 2, `bg-${id}-ground`).setDepth(-7),
+    ];
+    if (bottom > 0) layers.push(scene.add.tileSprite(W / 2, H - bottom / 2, W, bottom, `bg-${id}-ground`).setDepth(-7));
+    return layers;
+  };
   let cur = make(levelId);
   let off = 0;
   return {
