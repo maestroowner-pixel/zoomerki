@@ -11,14 +11,17 @@ export default class GameOver extends Phaser.Scene {
     super('GameOver');
   }
 
-  create({ score, cans, heroId, level = 0 }) {
+  create({ score, cans, heroId, level = 0, startLevel = 0, test = false }) {
     const { width: W, height: H } = this.scale;
     const save = loadSave();
-    const isRecord = score > save.best;
-    save.best = Math.max(save.best, score);
-    save.totalCans += cans;
-    save.maxLevel = Math.max(save.maxLevel, level);
-    writeSave(save);
+    // тестовые забеги не портят рекорды
+    const isRecord = !test && score > save.best;
+    if (!test) {
+      save.best = Math.max(save.best, score);
+      save.totalCans += cans;
+      save.maxLevel = Math.max(save.maxLevel, level);
+      writeSave(save);
+    }
 
     const lvl = levels[levelIndex(level)];
     addBackground(this, lvl.id);
@@ -30,6 +33,7 @@ export default class GameOver extends Phaser.Scene {
     const txt = (y, s, style) =>
       this.add.text(W / 2, y, s, { fontFamily: FONT, align: 'center', wordWrap: { width: W - 60 }, ...style }).setOrigin(0.5);
 
+    if (test) txt(H * 0.05, 'ТЕСТОВЫЙ ЗАБЕГ — рекорд не сохраняется', { fontSize: '14px', color: '#ffe600' });
     txt(H * 0.12, 'Вайб закончился', { fontSize: '36px', fontStyle: 'bold', color: '#ff5fb8' });
     txt(H * 0.22, `${score}`, { fontSize: '64px', fontStyle: 'bold', color: '#ffffff' });
     txt(H * 0.29, isRecord ? '🏆 Новый рекорд!' : `Рекорд: ${save.best}`, { fontSize: '20px', color: '#ffe600' });
@@ -46,7 +50,7 @@ export default class GameOver extends Phaser.Scene {
       sound.play('click');
       this.scene.start(key, data);
     };
-    const restart = () => go('Game', { heroId });
+    const restart = () => go('Game', { heroId, startLevel, test });
     this.button(H * 0.7, 'Ещё раз', 0x3ddc84, restart);
     this.button(H * 0.79, 'Сменить героя', 0x6a5acd, () => go('HeroSelect'));
     this.button(H * 0.88, 'Поделиться', 0xff5fb8, () =>

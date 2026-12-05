@@ -38,7 +38,10 @@ export default class Game extends Phaser.Scene {
     this.pointerX = null;
     this.wasBoost = false;
     this.running = false;
-    this.levelIdx = 0;
+    this.test = !!data.test;
+    this.startLevelIdx = data.startLevel | 0;
+    this.levelIdx = Math.max(0, Math.min(levels.length - 1, data.startLevel | 0));
+    this.score = levels[this.levelIdx].minScore; // чтобы следующий уровень наступал как обычно
   }
 
   get level() {
@@ -464,7 +467,7 @@ export default class Game extends Phaser.Scene {
     this.player.stop().setTexture(`hero-${this.hero.id}`).setAlpha(1).setTint(0x888888);
     this.tweens.add({ targets: this.player, angle: 90, y: this.player.y + 14, duration: 400, ease: 'Bounce.easeOut' });
     this.time.delayedCall(1000, () =>
-      this.scene.start('GameOver', { score: Math.floor(this.score), cans: this.cans, heroId: this.hero.id, level: this.levelIdx }),
+      this.scene.start('GameOver', { score: Math.floor(this.score), cans: this.cans, heroId: this.hero.id, level: this.levelIdx, startLevel: this.startLevelIdx, test: this.test }),
     );
   }
 }

@@ -1,5 +1,14 @@
 export const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
+// Тестовый режим: открыть игру с ?test в адресе — появится выбор стартового уровня
+export const TEST_MODE = (() => {
+  try {
+    return new URLSearchParams(window.location.search).has('test');
+  } catch {
+    return false;
+  }
+})();
+
 export const hex = (s) => parseInt(s.replace('#', ''), 16);
 
 export const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
