@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Комментарий под постом канала Zoomerki — ответ в чате-обсуждении «Zoomerki — чат» от бота @kukasoft_bot (админ чата).
+# Комментарий под постом канала Zoomerki — ответ в чате-обсуждении «Zoomerki — чат» от бота @Zoomerki_Bot (админ чата и канала).
 #   zsh scripts/tg-comment.sh "текст"            — под последним постом канала (его копия закреплена в чате)
 #   zsh scripts/tg-comment.sh --to 34 "текст"     — ответ на сообщение чата с этим номером
 #   zsh scripts/tg-comment.sh --chat "текст"      — просто сообщение в чат (не под постом)
 # Разметка HTML. Claude пишет только после согласия пользователя; пользователь в чате не светится.
 set -e
 CHAT=${CHAT:--1005808096539}
-TOK=$(<"$HOME/Library/Application Support/CCShell/telegram-token")
+TOK=$(tr -d " \n\r" < "$HOME/Keys/zoomerki/tg-bot-token")
 API="https://api.telegram.org/bot$TOK"
 REPLY=""
 if [[ $1 == --to ]]; then REPLY=$2; shift 2
