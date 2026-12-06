@@ -114,7 +114,7 @@ const S = [
   ['voice-call', '📵', item('call', 17, 256, 195, -10), 'КТО ЗВОНИТ\nГОЛОСОМ?!', '#ff5f6d'],
   ['viral', '💡', item('ringlight', 16, 256, 195) + sparkle(110, 100, 12, '#ffe600') + sparkle(410, 110, 12, '#ffe600'), 'ЗАЛЕТЕЛ\nВ РЕКИ', '#ffe600'],
   ['shawa', '🌯', item('shawa', 17, 256, 195, -12), 'ЭТО\nБРОНЯ', '#ffc23b'],
-  ['party', '🥳', place(pajamaRows(0), PALETTE, 8, 140, 210, -8) + place(pajamaRows(1), PALETTE, 8, 256, 190) + place(pajamaRows(2), PALETTE, 8, 372, 210, 8), 'ТУСА!', '#ff5fb8'],
+  ['party', '🥳', place(pajamaRows(0), PALETTE, 8, 140, 210, -8) + place(pajamaRows(1), PALETTE, 8, 256, 190) + place(pajamaRows(2), PALETTE, 8, 372, 210, 8), 'ГО ТУСА!', '#ff5fb8'],
   ['back-in-my-day', '👴', item('boomer', 17, 256, 195), 'А ВОТ В НАШЕ\nВРЕМЯ…', '#ffffff'],
   ['deadline', '📅', item('deadline', 17, 256, 195, 8), 'ДЕДЛАЙН\nВЧЕРА', '#ff5f6d'],
   ['noodles', '🍜', item('noodles', 17, 256, 195), 'ЛАПША\nЛЕЧИТ', '#7dffb0'],
