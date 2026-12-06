@@ -25,3 +25,7 @@
   // картинки и кнопки появляются в разметке после скрипта — повторим, когда страница готова
   document.addEventListener('DOMContentLoaded', () => set(document.documentElement.dataset.lang, false));
 })();
+
+// список частей в шапке закрывается кликом мимо или Esc
+document.addEventListener('click', (e) => document.querySelectorAll('details.parts[open]').forEach((d) => !d.contains(e.target) && d.removeAttribute('open')));
+document.addEventListener('keydown', (e) => e.key === 'Escape' && document.querySelectorAll('details.parts[open]').forEach((d) => d.removeAttribute('open')));
