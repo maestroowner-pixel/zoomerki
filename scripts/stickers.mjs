@@ -72,6 +72,9 @@ function skater(id, pose, px, cx, cy, rot = 0, boardRot = 0) {
   const by = hy + 25 * px - 1.2 * px;
   return `<g transform="rotate(${rot} ${cx} ${cy})">${pix(fr, hp(id), px, hx, hy).svg}<g transform="rotate(${boardRot} ${cx} ${by + 2 * px})">${pix(BOARD, BOARD_PAL(HEROES[id].deck), px, bx, by).svg}</g></g>`;
 }
+// пиксельное сердечко
+const HEART = ['.rr...rr.', 'rRRr.rRRr', 'rRRRrRRRr', 'rRRRRRRRr', '.rRRRRRr.', '..rRRRr..', '...rRr...', '....r....'];
+const heart = (px, cx, cy, rot = 0) => place(HEART, { r: 0xc81e4a, R: 0xff3b6b }, px, cx, cy, rot);
 const sparkle = (x, y, s, c) => `<g fill="${c}"><rect x="${x - s / 2}" y="${y - s * 2}" width="${s}" height="${s * 4}"/><rect x="${x - s * 2}" y="${y - s / 2}" width="${s * 4}" height="${s}"/></g>`;
 
 // подпись: белые буквы с толстой тёмной обводкой; длинные — в две строки и мельче
@@ -108,6 +111,7 @@ const S = [
   ['deadline', '📅', item('deadline', 17, 256, 195, 8), 'ДЕДЛАЙН\nВЧЕРА', '#ff5f6d'],
   ['noodles', '🍜', item('noodles', 17, 256, 195), 'ЛАПША\nЛЕЧИТ', '#7dffb0'],
   ['no-signal', '📶', item('nosignal', 17, 256, 195), 'НЕТ СЕТИ.\nПАНИКА', '#8ec5ff'],
+  ['love', '❤️', place(standing('pinky', 'cheer'), hp('pinky'), 9, 150, 215, -6) + place(standing('mint', 'cheer'), hp('mint'), 9, 362, 215, 6) + heart(11, 256, 95) + heart(5, 120, 70, -15) + heart(5, 395, 60, 15), 'LOVE', '#ff5fb8'],
   ['bubble', '🧋', item('bubble', 17, 256, 195, -6), 'ЭТО БАЗА', '#ffe600'],
 ];
 
