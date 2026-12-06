@@ -1,5 +1,6 @@
 // Стикеры Telegram «Zoomerki»: пиксель-арт трёх частей + подписи на сленге игр.
-// node scripts/stickers.mjs → docs/telegram/stickers/NN-id.png (512×512, прозрачный фон, белая обводка) + stickers.json (эмодзи)
+// node scripts/stickers.mjs [ru|en|clean] → docs/telegram/stickers[-en|-clean]/NN-id.png (512×512, прозрачный фон, белая обводка) + stickers.json (эмодзи)
+// ru — подписи на русском (набор «Zoomerki»), en — на английском, clean — без подписей (картинка крупнее и по центру)
 // Арт берётся прямо из проектов: ../ZoomerkiSkate (герои сбоку, доска), ../ZoomerkiBed (кровать, лёжа, кореши в пижамах).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -10,7 +11,14 @@ import { overlay, shade } from '../../ZoomerkiSkate/src/art/pixel.js';
 import { BOARD, BOARD_PAL, HEROES, heroPalette, heroFrames } from '../../ZoomerkiSkate/src/art/skate.js';
 import { BED, BED_PAL, LYING, LYING_PAL, FACES, pajamaRows, EXTRA_ITEMS } from '../../ZoomerkiBed/src/art/bed.js';
 
-const OUT = new URL('../docs/telegram/stickers/', import.meta.url).pathname;
+const MODE = process.argv[2] || 'ru';
+const OUT = new URL(`../docs/telegram/stickers${MODE === 'ru' ? '' : '-' + MODE}/`, import.meta.url).pathname;
+// английские подписи (сленг зумеров)
+const EN = {
+  vibe: 'VIBE!', cringe: 'CRINGE', baza: 'BASED', imba: 'OP', lol: 'LOL', 'five-min': '5 MORE\nMINUTES', 'not-getting-up': 'NOT GETTING\nUP', mom: "OK MOM,\nI'M UP!",
+  'holding-on': 'HOLDING ON', ollie: 'OLLIE!', slam: 'BAIL', energos: 'ENERGY', snooze: 'SNOOZE', 'voice-call': 'WHO CALLS\nWITH VOICE?!', viral: 'WENT\nVIRAL',
+  shawa: 'KEBAB\nARMOR', party: 'PARTY!', 'back-in-my-day': 'BACK IN\nMY DAY…', deadline: 'DEADLINE WAS\nYESTERDAY', noodles: 'NOODLES\nHEAL', 'no-signal': 'NO SIGNAL.\nPANIC', love: 'LOVE', bubble: 'NO CAP',
+};
 const hex = (n) => '#' + n.toString(16).padStart(6, '0');
 
 // пиксельная карта → SVG-прямоугольники с тёмным контуром
@@ -134,10 +142,13 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 const meta = [];
 for (const [i, [id, emoji, art, text, color]] of S.entries()) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">${art}<g shape-rendering="geometricPrecision">${caption(text, color)}</g></svg>`;
+  const body = MODE === 'clean'
+    ? `<g transform="translate(256 256) scale(1.3) translate(-256 -205)">${art}</g>` // без подписи — крупнее, по центру
+    : `${art}<g shape-rendering="geometricPrecision">${caption(MODE === 'en' ? EN[id] : text, color)}</g>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">${body}</svg>`;
   const file = `${String(i + 1).padStart(2, '0')}-${id}.png`;
   fs.writeFileSync(OUT + file, await withBorder(svg));
   meta.push({ file, emoji });
 }
 fs.writeFileSync(OUT + 'stickers.json', JSON.stringify(meta, null, 1));
-console.log(`ok: ${meta.length} стикеров → docs/telegram/stickers/`);
+console.log(`ok: ${meta.length} стикеров → ${OUT}`);

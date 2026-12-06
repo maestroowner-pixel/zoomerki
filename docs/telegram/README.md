@@ -109,6 +109,9 @@ Claude публикует **только после согласия польз�
 
 ## 6. Стикеры
 
-Набор **«Zoomerki»**: https://t.me/addstickers/zoomerki_by_Zoomerki_Bot — 23 стикера (герои трёх частей, предметы, подписи на сленге игр, «LOVE» с Пинки и Минти).
-Рисуются из пиксель-арта проектов: `node scripts/stickers.mjs` → `docs/telegram/stickers/` (512×512, прозрачный фон, белая обводка, эмодзи в `stickers.json`).
-Загрузка — бот @Zoomerki_Bot (`~/Keys/zoomerki/tg-bot-token`): `node scripts/tg-stickers.mjs <id владельца> --add файл.png 😀` — добавить стикер. Владелец набора — пользователь (id берётся как создатель «Zoomerki — чат»).
+Три набора по 23 стикера (герои трёх частей, предметы, «LOVE» с Пинки и Минти):
+- **«Zoomerki»** (русские подписи): https://t.me/addstickers/zoomerki_by_Zoomerki_Bot
+- **«Zoomerki (English)»**: https://t.me/addstickers/zoomerki_en_by_Zoomerki_Bot
+- **«Zoomerki — без слов / no words»**: https://t.me/addstickers/zoomerki_clean_by_Zoomerki_Bot
+Рисуются из пиксель-арта проектов: `node scripts/stickers.mjs ru|en|clean` → `docs/telegram/stickers[-en|-clean]/` (512×512, прозрачный фон, белая обводка, эмодзи в `stickers.json`).
+Загрузка — бот @Zoomerki_Bot (`~/Keys/zoomerki/tg-bot-token`): `[SET=en|clean] node scripts/tg-stickers.mjs <id владельца> --add файл.png 😀` — добавить стикер. Владелец набора — пользователь (id берётся как создатель «Zoomerki — чат»).
