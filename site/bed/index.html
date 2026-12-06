@@ -3,75 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Zoomerki: Stay in Bed</title>
+  <title>Zoomerki: Stay in Bed — roll through life lying down</title>
+  <meta name="description" content="Zoomerki: Stay in Bed — a pixel arcade about not getting up. Roll your bed from the bedroom to the beach, dodge the cringe, keep your phone alive. No ads, no tracking." />
+  <meta property="og:title" content="Zoomerki: Stay in Bed — roll through life lying down" />
+  <meta property="og:description" content="Zoomerki: Stay in Bed — a pixel arcade about not getting up. Roll your bed from the bedroom to the beach, dodge the cringe, keep your phone alive. No ads, no tracking." />
+  <meta property="og:image" content="https://zoomerki.kuka-soft.com/bed/img/en-07-beach.jpg" />
   <link rel="icon" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/icon-192.png" />
   <link rel="stylesheet" href="../style.css" />
   <script src="../lang.js"></script>
+  <style>
+    .hero.bed h1 { font-size: clamp(40px, 6.5vw, 72px); }
+    .hero.bed { background: linear-gradient(135deg, #b48cff 0%, #7fe7ff 100%); }
+    .soon { background: #14102a; color: #fff; opacity: .9; cursor: default; }
+    .soon:active { transform: none; }
+    .feature .ico img { height: 44px; image-rendering: pixelated; margin-right: 4px; vertical-align: bottom; }
+    .feature .ico img.tall { height: 64px; }
+    .vs li img.it { height: 24px; image-rendering: pixelated; vertical-align: middle; margin-right: 8px; }
+    .levels span b { font-weight: 800; }
+  </style>
 </head>
 <body>
-  <i hidden data-title-en="Zoomerki: Stay in Bed" data-title-ru="«Зуммерки: Не вставая с кровати»" data-title-ko="Zoomerki: 침대에서 안 일어나"></i>
+  <i hidden data-title-en="Zoomerki: Stay in Bed — roll through life lying down" data-title-ru="Зуммерки: Не вставая с кровати" data-title-ko="Zoomerki: 침대에서 안 일어나"></i>
   <header class="top">
     <div class="wrap">
       <a class="brand" href="./"><img src="img/icon-192.png" alt="" /><span data-l="en">Stay in Bed</span><span data-l="ru">Не вставая с кровати</span><span data-l="ko">침대에서 안 일어나</span></a>
       <nav>
-        <a class="hide-sm" href="../"><span data-l="en">Zoomerki</span><span data-l="ru">Зуммерки</span><span data-l="ko">Zoomerki</span></a>
-        <a href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+        <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
+        <a class="hide-sm" href="../"><span data-l="en">Part 1: Just Chillin'</span><span data-l="ru">Часть 1: На чилле</span><span data-l="ko">1편: 칠링 중</span></a>
+        <a class="hide-sm" href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
         <div class="langs" role="group" aria-label="Language"><button data-set="en">EN</button><button data-set="ru">RU</button><button data-set="ko">KO</button></div>
       </nav>
     </div>
   </header>
 
-  <main class="doc">
-    <div data-l="en">
-      <h1>Zoomerki: Stay in Bed</h1>
-      <div class="muted">The second Zoomerki game · Kuka Soft</div>
-      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px 0">
-        <img data-shot="02-bedroom" src="img/en-02-bedroom.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
-        <img data-shot="05-party" src="img/en-05-party.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
-        <img data-shot="07-beach" src="img/en-07-beach.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
+  <section class="hero bed">
+    <div class="wrap">
+      <div>
+        <span class="part"><span data-l="en">ZOOMERKI · PART 2</span><span data-l="ru">ЗУММЕРКИ · ЧАСТЬ 2</span><span data-l="ko">ZOOMERKI · 2편</span></span>
+        <h1><span data-l="en">STAY IN BED</span><span data-l="ru">НЕ ВСТАВАЯ С КРОВАТИ</span><span data-l="ko">침대에서 안 일어나</span></h1>
+        <p class="tag"><span data-l="en">Why get up when the bed has wheels?</span><span data-l="ru">Зачем вставать, если у кровати есть колёсики?</span><span data-l="ko">침대에 바퀴가 있는데 왜 일어나?</span></p>
+        <p class="sub"><span data-l="en">Roll from your bedroom down the stairwell, across the yard and the street all the way to the beach — lying down, phone in hand. Dodge alarms, moms and spam calls, catch snacks and power banks, and never, ever get up.</span><span data-l="ru">Катись из спальни по подъезду, через двор и улицу до самого пляжа — лёжа и с телефоном в руках. Уворачивайся от будильников, мам и спам-звонков, лови снеки и пауэрбанки — и ни в коем случае не вставай.</span><span data-l="ko">누운 채 휴대폰을 들고 침실에서 계단, 단지, 거리를 지나 해변까지 굴러가자. 알람, 엄마, 스팸 전화를 피하고 간식과 보조배터리를 잡아라. 절대 일어나지 마.</span></p>
+        <div class="cta">
+          <span class="btn store soon"><span><small><span data-l="en">Coming soon</span><span data-l="ru">Скоро</span><span data-l="ko">곧 출시</span></small>App Store · Google Play</span></span>
+          <a class="btn play" href="vibepedia.html">📖 <span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
+        </div>
       </div>
-      <div class="card">
-        <p class="tldr">Why get up when the bed has wheels? Roll from your bedroom down the stairwell, across the yard and the street all the way to the beach — lying down, phone in hand.</p>
-        <p>Steer with one finger, dodge alarms, moms and spam calls, catch snacks and power banks, spin the bed to knock cringe away, gather three homies for a pajama party and buy new beds with energy drink cans. No ads, no purchases, works offline.</p>
-      </div>
+      <div class="phone"><img data-shot="07-beach" src="img/en-07-beach.jpg" alt="Stay in Bed gameplay" /></div>
     </div>
+  </section>
 
-    <div data-l="ru">
-      <h1>«Зуммерки: Не вставая с кровати»</h1>
-      <div class="muted">Вторая игра «Зуммерков» · Kuka Soft</div>
-      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px 0">
-        <img data-shot="02-bedroom" src="img/en-02-bedroom.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
-        <img data-shot="05-party" src="img/en-05-party.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
-        <img data-shot="07-beach" src="img/en-07-beach.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
+  <main class="wrap">
+    <section class="block">
+      <h2><span data-l="en">What's inside</span><span data-l="ru">Что внутри</span><span data-l="ko">게임 소개</span></h2>
+      <p class="lead"><span data-l="en">One finger, one bed, zero intention of getting up.</span><span data-l="ru">Один палец, одна кровать и ноль желания вставать.</span><span data-l="ko">손가락 하나, 침대 하나, 일어날 생각은 제로.</span></p>
+      <div class="features">
+        <div class="feature"><div class="ico"><img src="img/sprites/bed-classic-pinky.png" alt="" class="tall" style="image-rendering:pixelated" /><img src="img/sprites/bed-classic-mint.png" alt="" class="tall" style="image-rendering:pixelated" /></div>
+          <h3><span data-l="en">A bed on wheels</span><span data-l="ru">Кровать на колёсиках</span><span data-l="ko">바퀴 달린 침대</span></h3>
+          <p><span data-l="en">Pinky or Minty roll lying down with a phone. Steer with one finger on the strip at the bottom.</span><span data-l="ru">Пинки или Минти катятся лёжа с телефоном. Рулишь одним пальцем по полосе внизу.</span><span data-l="ko">핑키나 민트가 휴대폰을 들고 누운 채 굴러간다. 아래 띠에서 손가락 하나로 조종.</span></p></div>
+        <div class="feature"><div class="ico">🛏 🏢 🌳 🛴 🏖</div>
+          <h3><span data-l="en">5 locations</span><span data-l="ru">5 локаций</span><span data-l="ko">5개 장소</span></h3>
+          <p><span data-l="en">Bedroom, bumpy stairwell, yard with sandboxes, busy street — and the beach, where the bed becomes a raft.</span><span data-l="ru">Спальня, тряский подъезд, двор с песочницами, шумная улица — и пляж, где кровать становится плотом.</span><span data-l="ko">침실, 덜컹이는 계단, 모래놀이터 있는 단지, 붐비는 거리, 그리고 침대가 뗏목이 되는 해변.</span></p></div>
+        <div class="feature"><div class="ico">🔋 🛏</div>
+          <h3><span data-l="en">Two bars</span><span data-l="ru">Две шкалы</span><span data-l="ko">게이지 두 개</span></h3>
+          <p><span data-l="en">Battery drains from spam calls and no signal. “Holding on” grows when cringe rocks the bed. Either one — and you have to get up.</span><span data-l="ru">Заряд тает от спам-звонков и плохой сети. «Держусь» растёт, когда кринж раскачивает кровать. Любая из них — и придётся встать.</span><span data-l="ko">배터리는 스팸 전화와 신호 없음에 줄고, 버티기는 크린지가 침대를 흔들면 오른다. 하나라도 끝나면 일어나야 한다.</span></p></div>
+        <div class="feature"><div class="ico">🌀</div>
+          <h3><span data-l="en">Spin the bed</span><span data-l="ru">Разворот</span><span data-l="ko">침대 회전</span></h3>
+          <p><span data-l="en">Double-tap the bed for a 360° spin — nearby cringe goes flying.</span><span data-l="ru">Двойной тап по кровати — разворот на 360°, и кринж рядом отлетает.</span><span data-l="ko">침대를 두 번 탭하면 360° 회전, 근처 크린지가 날아간다.</span></p></div>
+        <div class="feature"><div class="ico"><img src="img/sprites/pj-0.png" alt="" style="image-rendering:pixelated" /><img src="img/sprites/pj-1.png" alt="" style="image-rendering:pixelated" /><img src="img/sprites/pj-2.png" alt="" style="image-rendering:pixelated" /></div>
+          <h3><span data-l="en">Homies & pajama party</span><span data-l="ru">Кореша и пижамная туса</span><span data-l="ko">찐친과 잠옷 파티</span></h3>
+          <p><span data-l="en">Homies hop on the bed and take the cringe for you — flying off spinning. Three of them — pajama party: tap to the beat.</span><span data-l="ru">Кореша запрыгивают на кровать и принимают кринж на себя — улетают кувырком. Трое — пижамная туса: тапай в такт.</span><span data-l="ko">찐친이 침대에 올라타 크린지를 대신 맞고 빙글빙글 날아간다. 셋이면 잠옷 파티: 박자에 맞춰 탭.</span></p></div>
+        <div class="feature"><div class="ico"><img src="img/sprites/bed-bunk-pinky.png" alt="" class="tall" style="image-rendering:pixelated" /><img src="img/sprites/bed-air-mint.png" alt="" class="tall" style="image-rendering:pixelated" /></div>
+          <h3><span data-l="en">Bed shop</span><span data-l="ru">Магазин кроватей</span><span data-l="ko">침대 상점</span></h3>
+          <p><span data-l="en">Spend energy drink cans on a sturdy bunk bed or a speedy air mattress that barely drifts on water.</span><span data-l="ru">Банки энергоса — на устойчивую двухъярусную или быстрый надувной матрас, который почти не сносит течением.</span><span data-l="ko">에너지 드링크 캔으로 튼튼한 이층 침대나 물살에 거의 안 밀리는 빠른 에어 매트리스를 사자.</span></p></div>
       </div>
-      <div class="card">
-        <p class="tldr">Зачем вставать, если у кровати есть колёсики? Катись из спальни по подъезду, через двор и улицу до самого пляжа — лёжа и с телефоном в руках.</p>
-        <p>Рули одним пальцем, уворачивайся от будильников, мам и спам-звонков, лови снеки и пауэрбанки, разворачивай кровать, чтобы отбить кринж, собирай троих корешей на пижамную тусу и покупай новые кровати за банки энергоса. Без рекламы и покупок, работает офлайн.</p>
+    </section>
+
+    <section class="block">
+      <h2><span data-l="en">Cringe or vibe?</span><span data-l="ru">Кринж или вайб?</span><span data-l="ko">크린지냐 바이브냐</span></h2>
+      <p class="lead"><span data-l="en">A quick field guide. All 44 items are in the Vibepedia.</span><span data-l="ru">Краткий определитель. Все 44 предмета — в Вайбпедии.</span><span data-l="ko">간단한 구별법. 44개 아이템 전부는 바이브피디아에.</span></p>
+      <div class="vs">
+        <div class="vibe">
+          <h3>✨ <span data-l="en">Vibe — catch it</span><span data-l="ru">Вайб — лови</span><span data-l="ko">바이브 — 잡아라</span></h3>
+          <ul data-l="en"><li><img class="it" src="img/sprites/can.png" alt="" />Energy drink — +10 m and a can for the bed shop</li><li><img class="it" src="img/sprites/powerbank.png" alt="" />Power bank — battery +30%</li><li><img class="it" src="img/sprites/coffee.png" alt="" />Cocoa — calms you down</li><li><img class="it" src="img/sprites/pillow.png" alt="" />Pillow shield — the next cringe misses</li><li><img class="it" src="img/sprites/bottle.png" alt="" />Message in a bottle — +30 m and a letter</li></ul><ul data-l="ru"><li><img class="it" src="img/sprites/can.png" alt="" />Энергос — +10 м и банка для магазина кроватей</li><li><img class="it" src="img/sprites/powerbank.png" alt="" />Пауэрбанк — заряд +30%</li><li><img class="it" src="img/sprites/coffee.png" alt="" />Какао — успокаивает</li><li><img class="it" src="img/sprites/pillow.png" alt="" />Подушка-щит — следующий кринж мимо</li><li><img class="it" src="img/sprites/bottle.png" alt="" />Бутылка с письмом — +30 м и письмо</li></ul><ul data-l="ko"><li><img class="it" src="img/sprites/can.png" alt="" />에너지 드링크 — +10 m, 침대 상점용 캔</li><li><img class="it" src="img/sprites/powerbank.png" alt="" />보조배터리 — 배터리 +30%</li><li><img class="it" src="img/sprites/coffee.png" alt="" />코코아 — 진정</li><li><img class="it" src="img/sprites/pillow.png" alt="" />베개 방패 — 다음 크린지는 빗나감</li><li><img class="it" src="img/sprites/bottle.png" alt="" />유리병 편지 — +30 m와 편지</li></ul>
+        </div>
+        <div class="cringe">
+          <h3>💀 <span data-l="en">Cringe — dodge it</span><span data-l="ru">Кринж — уворачивайся</span><span data-l="ko">크린지 — 피해라</span></h3>
+          <ul data-l="en"><li><img class="it" src="img/sprites/alarm.png" alt="" />Alarm — “who set this for 7 AM?!”</li><li><img class="it" src="img/sprites/boomer.png" alt="" />Mom: “Get up!”</li><li><img class="it" src="img/sprites/drill.png" alt="" />Neighbor with a drill</li><li><img class="it" src="img/sprites/call.png" alt="" />Spam call — drains the battery</li><li><img class="it" src="img/sprites/jellyfish.png" alt="" />Jellyfish — stings worse than cringe</li></ul><ul data-l="ru"><li><img class="it" src="img/sprites/alarm.png" alt="" />Будильник — «кто ставил его на 7:00?!»</li><li><img class="it" src="img/sprites/boomer.png" alt="" />Мама: «Вставай!»</li><li><img class="it" src="img/sprites/drill.png" alt="" />Сосед с перфоратором</li><li><img class="it" src="img/sprites/call.png" alt="" />Спам-звонок — сажает заряд</li><li><img class="it" src="img/sprites/jellyfish.png" alt="" />Медуза — жжётся сильнее кринжа</li></ul><ul data-l="ko"><li><img class="it" src="img/sprites/alarm.png" alt="" />알람 — "누가 7시에 맞췄어?!"</li><li><img class="it" src="img/sprites/boomer.png" alt="" />엄마: "일어나!"</li><li><img class="it" src="img/sprites/drill.png" alt="" />드릴 든 이웃</li><li><img class="it" src="img/sprites/call.png" alt="" />스팸 전화 — 배터리 소모</li><li><img class="it" src="img/sprites/jellyfish.png" alt="" />해파리 — 크린지보다 따갑다</li></ul>
+        </div>
       </div>
+      <p class="cta-more"><a class="btn ghost" href="vibepedia.html">📖 <span data-l="en">All 44 items in the Vibepedia</span><span data-l="ru">Все 44 предмета — в Вайбпедии</span><span data-l="ko">44개 아이템 전부 — 바이브피디아</span></a></p>
+    </section>
+
+    <section class="block">
+      <h2><span data-l="en">Screenshots</span><span data-l="ru">Скриншоты</span><span data-l="ko">스크린샷</span></h2>
+      <div class="shots">
+        <img data-shot="01-menu" src="img/en-01-menu.jpg" alt="" loading="lazy" />
+        <img data-shot="03-stairs" src="img/en-03-stairs.jpg" alt="" loading="lazy" />
+        <img data-shot="04-yard" src="img/en-04-yard.jpg" alt="" loading="lazy" />
+        <img data-shot="05-party" src="img/en-05-party.jpg" alt="" loading="lazy" />
+        <img data-shot="06-street" src="img/en-06-street.jpg" alt="" loading="lazy" />
+        <img data-shot="07-beach" src="img/en-07-beach.jpg" alt="" loading="lazy" />
+        <img data-shot="08-vibepedia" src="img/en-08-vibepedia.jpg" alt="" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="block">
+      <h2><span data-l="en">The route</span><span data-l="ru">Маршрут</span><span data-l="ko">여정</span></h2>
+      <div class="levels" data-l="en"><span>🛏 Bedroom</span><span>🏢 Stairwell · 300 m</span><span>🌳 Yard · 750 m</span><span>🛴 Street · 1300 m</span><span>🏖 Beach · 2000 m</span></div>
+      <div class="levels" data-l="ru"><span>🛏 Спальня</span><span>🏢 Подъезд · 300 м</span><span>🌳 Двор · 750 м</span><span>🛴 Улица · 1300 м</span><span>🏖 Пляж · 2000 м</span></div>
+      <div class="levels" data-l="ko"><span>🛏 침실</span><span>🏢 계단 · 300 m</span><span>🌳 아파트 단지 · 750 m</span><span>🛴 거리 · 1300 m</span><span>🏖 해변 · 2000 m</span></div>
+    </section>
+
+    <a class="series" href="../">
+      <img src="../img/icon-192.png" alt="" />
+      <div><strong><span data-l="en">Part 1 — Zoomerki: Just Chillin'</span><span data-l="ru">Часть 1 — «Зуммерки: На чилле»</span><span data-l="ko">1편 — Zoomerki: 칠링 중</span></strong>
+      <p><span data-l="en">Run through the streets from a farm town to Mars, dodging cringe on foot. Play it in the browser or on the App Store.</span><span data-l="ru">Бег по улицам от колхоза до Марса — уворачиваться от кринжа на своих двоих. Играть в браузере или скачать в App Store.</span><span data-l="ko">시골 마을에서 화성까지 두 발로 크린지를 피하며 달리기. 브라우저나 App Store에서.</span></p></div>
+    </a>
+
+    <div class="privacy-note">
+      <div class="ico">🔒</div>
+      <p><span data-l="en"><strong>No ads, no accounts, no tracking.</strong> The game collects nothing — your progress stays on your device. <a href="../privacy.html">Privacy policy</a></span><span data-l="ru"><strong>Без рекламы, регистрации и слежки.</strong> Игра ничего не собирает — прогресс хранится только на твоём устройстве. <a href="../privacy.html">Политика конфиденциальности</a></span><span data-l="ko"><strong>광고 없음, 가입 없음, 추적 없음.</strong> 게임은 아무것도 수집하지 않으며 기록은 기기에만 저장된다. <a href="../privacy.html">개인정보 처리방침</a></span></p>
     </div>
-
-    <div data-l="ko">
-      <h1>Zoomerki: 침대에서 안 일어나</h1>
-      <div class="muted">Zoomerki 두 번째 게임 · Kuka Soft</div>
-      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px 0">
-        <img data-shot="02-bedroom" src="img/en-02-bedroom.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
-        <img data-shot="05-party" src="img/en-05-party.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
-        <img data-shot="07-beach" src="img/en-07-beach.jpg" alt="" style="width:30%;min-width:180px;max-width:260px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)" />
-      </div>
-      <div class="card">
-        <p class="tldr">침대에 바퀴가 있는데 왜 일어나? 누운 채 휴대폰을 들고 침실에서 계단, 아파트 단지, 거리를 지나 해변까지 굴러가자.</p>
-        <p>손가락 하나로 조종하고, 알람·엄마·스팸 전화를 피하고, 간식과 보조배터리를 잡고, 침대를 회전시켜 크린지를 튕겨 내고, 찐친 셋을 모아 잠옷 파티를 열고, 에너지 드링크 캔으로 새 침대를 사자. 광고 없음, 구매 없음, 오프라인 플레이.</p>
-      </div>
-    </div>
-
   </main>
 
   <footer>
     <div class="wrap">
       <span>© 2026 Kuka Soft</span>
-      <a href="./"><span data-l="en">Stay in Bed</span><span data-l="ru">Не вставая с кровати</span><span data-l="ko">침대에서 안 일어나</span></a>
-      <a href="../privacy.html"><span data-l="en">Privacy Policy</span><span data-l="ru">Конфиденциальность</span><span data-l="ko">개인정보 처리방침</span></a>
+      <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
       <a href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+      <a href="../privacy.html"><span data-l="en">Privacy Policy</span><span data-l="ru">Конфиденциальность</span><span data-l="ko">개인정보 처리방침</span></a>
+      <a href="../"><span data-l="en">Zoomerki: Just Chillin'</span><span data-l="ru">Зуммерки: На чилле</span><span data-l="ko">Zoomerki: 칠링 중</span></a>
+      <span class="sp">🛏💤</span>
     </div>
   </footer>
 </body>
