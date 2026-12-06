@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { sound } from '../audio.js';
 import { loadSave } from '../storage.js';
 import { heroes, levels, t } from '../i18n.js';
-import { uiTap, levelIndex, addBackground, addMuteButton } from '../ui.js';
+import { uiTap, levelIndex, addBackground, addMuteButton, siteHome } from '../ui.js';
 import { FONT, TEST_MODE, hex } from '../util.js';
 
 const CARD_W = 196;
@@ -60,6 +60,7 @@ export default class HeroSelect extends Phaser.Scene {
   }
 
   create() {
+    siteHome(this);
     const { width: W, height: H } = this.scale;
     addBackground(this, levels[levelIndex(loadSave().maxLevel)].id);
     addMuteButton(this, W - 12, 12);

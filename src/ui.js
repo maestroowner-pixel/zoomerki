@@ -120,3 +120,12 @@ export function addMuteButton(scene, x, y) {
   scene.input.keyboard.on('keydown-M', toggle);
   return btn;
 }
+
+// Браузерная версия на сайте серии: кнопка «🏠» обратно на сайт (index.html, #home), только пока открыто меню.
+// В приложениях (capacitor://, https://localhost) её нет.
+export function siteHome(scene) {
+  const a = document.getElementById('home');
+  if (!a || !/kuka-soft\.com$|github\.io$/.test(location.hostname)) return;
+  a.hidden = false;
+  scene.events.once('shutdown', () => (a.hidden = true));
+}

@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { loadSave } from '../storage.js';
 import { sound } from '../audio.js';
 import { slang, levels, t, nextLang, setLang } from '../i18n.js';
-import { uiTap, safeTop, levelIndex, addBackground, addMuteButton, makeButton, GROUND_H } from '../ui.js';
+import { uiTap, safeTop, levelIndex, addBackground, addMuteButton, makeButton, GROUND_H, siteHome } from '../ui.js';
 import { FONT, pick } from '../util.js';
 
 export default class Menu extends Phaser.Scene {
@@ -11,6 +11,7 @@ export default class Menu extends Phaser.Scene {
   }
 
   create() {
+    siteHome(this);
     const { width: W, height: H } = this.scale;
     const save = loadSave();
     addBackground(this, levels[levelIndex(loadSave().maxLevel)].id);
