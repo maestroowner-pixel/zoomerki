@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zoomerki: Skate the Block — from the block to the fest</title>
+  <meta name="description" content="Zoomerki: Skate the Block — a pixel skate arcade. Ollie, kickflip, grind rails, clear stair sets and fly off the big ramp from the block to the festival. No ads, no tracking." />
+  <meta property="og:title" content="Zoomerki: Skate the Block — from the block to the fest" />
+  <meta property="og:description" content="Zoomerki: Skate the Block — a pixel skate arcade. Ollie, kickflip, grind rails, clear stair sets and fly off the big ramp from the block to the festival. No ads, no tracking." />
+  <meta property="og:image" content="https://zoomerki.kuka-soft.com/block/img/en-04-ramp.jpg" />
+  <link rel="icon" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/icon-192.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../lang.js"></script>
+  <style>
+    .hero.block h1 { font-size: clamp(40px, 6.5vw, 72px); }
+    .hero.block { background: linear-gradient(135deg, #ffb347 0%, #ff5fb8 100%); }
+    .soon { background: #14102a; color: #fff; opacity: .9; cursor: default; }
+    .soon:active { transform: none; }
+    /* третья часть — альбомная: телефон лёжа, скриншоты шире */
+    .hero.block .wrap { grid-template-columns: 1fr 1.15fr; }
+    .phone.land { width: min(540px, 92vw); aspect-ratio: 2622 / 1206; border-radius: 34px; transform: rotate(-2deg); }
+    .shots.land img { width: 420px; aspect-ratio: 2622 / 1206; border-radius: 18px; }
+    @media (max-width: 760px) { .hero.block .wrap { grid-template-columns: 1fr; } .phone.land { width: min(460px, 90vw); transform: none; } .shots.land img { width: 300px; } }
+    .feature .ico img { height: 56px; image-rendering: pixelated; margin-right: 2px; vertical-align: bottom; }
+    .vs li img.it { height: 24px; image-rendering: pixelated; vertical-align: middle; margin-right: 8px; }
+    .tricks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .tricks li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+    .tricks b { display: block; font-size: 17px; }
+    .tricks small { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <i hidden data-title-en="Zoomerki: Skate the Block — from the block to the fest" data-title-ru="Зуммерки: На районе" data-title-ko="Zoomerki: 동네 한 바퀴"></i>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/icon-192.png" alt="" /><span data-l="en">Skate the Block</span><span data-l="ru">На районе</span><span data-l="ko">동네 한 바퀴</span></a>
+      <details class="parts"><summary aria-label="Zoomerki parts">▾</summary><div class="parts-menu"><a class="part-item" href="../"><img src="../img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Just Chillin'</span><span data-l="ru">Зуммерки: На чилле</span><span data-l="ko">Zoomerki: 칠링 중</span><small><span data-l="en">Part 1 · run from the farm to Mars</span><span data-l="ru">Часть 1 · бег от колхоза до Марса</span><span data-l="ko">1편 · 시골에서 화성까지 달리기</span></small></span></a><a class="part-item" href="../bed/"><img src="../bed/img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Stay in Bed</span><span data-l="ru">Зуммерки: Не вставая с кровати</span><span data-l="ko">Zoomerki: 침대에서 안 일어나</span><small><span data-l="en">Part 2 · roll the bed to the beach</span><span data-l="ru">Часть 2 · на кровати до пляжа</span><span data-l="ko">2편 · 침대 타고 해변까지</span></small></span></a><a class="part-item on" href="../block/"><img src="../block/img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Skate the Block</span><span data-l="ru">Зуммерки: На районе</span><span data-l="ko">Zoomerki: 동네 한 바퀴</span><small><span data-l="en">Part 3 · skate from the block to the fest</span><span data-l="ru">Часть 3 · на скейте от района до фестиваля</span><span data-l="ko">3편 · 동네에서 페스티벌까지 스케이트</span></small></span></a></div></details>
+      <nav>
+        <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
+        <a class="hide-sm hide-md" href="../bed/"><span data-l="en">Part 2: Stay in Bed</span><span data-l="ru">Часть 2: Не вставая с кровати</span><span data-l="ko">2편: 침대에서 안 일어나</span></a>
+        <a class="hide-sm" href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+        <a class="hide-sm" href="https://t.me/zoomerki" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.6z"/></svg><span data-l="en">Hop on Telegram</span><span data-l="ru">Го в телегу</span><span data-l="ko">텔레그램 고</span></a>
+        <div class="langs" role="group" aria-label="Language"><button data-set="en">EN</button><button data-set="ru">RU</button><button data-set="ko">KO</button></div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero block">
+    <div class="wrap">
+      <div>
+        <span class="part"><span data-l="en">ZOOMERKI · PART 3</span><span data-l="ru">ЗУММЕРКИ · ЧАСТЬ 3</span><span data-l="ko">ZOOMERKI · 3편</span></span>
+        <h1><span data-l="en">SKATE THE BLOCK</span><span data-l="ru">НА РАЙОНЕ</span><span data-l="ko">동네 한 바퀴</span></h1>
+        <p class="tag"><span data-l="en">Kickflip over the cringe.</span><span data-l="ru">Кикфлипом через кринж.</span><span data-l="ko">킥플립으로 크린지를 넘어라.</span></p>
+        <p class="sub"><span data-l="en">Grab your board and skate from the concrete blocks through downtown, the skatepark and the waterfront all the way to the festival. Ollie over cones and gopniks, grind rails and benches, clear stair sets, fly off the big ramp — and bring three homies for a skate session.</span><span data-l="ru">Бери доску и катись от панелек через центр, скейтпарк и набережную до самого фестиваля. Олли через конусы и гопников, грайнд по перилам и скамейкам, сеты, полёт с большой рампы — и трое корешей на скейт-сессию.</span><span data-l="ko">보드를 들고 아파트 단지에서 시내, 스케이트파크, 강변을 지나 페스티벌까지 달려라. 라바콘과 트레이닝복 형을 알리로 넘고, 난간과 벤치를 그라인드하고, 계단을 넘고, 큰 램프에서 날아올라라. 찐친 셋이 모이면 스케이트 세션.</span></p>
+        <div class="cta">
+          <span class="btn store soon"><span><small><span data-l="en">Coming soon</span><span data-l="ru">Скоро</span><span data-l="ko">곧 출시</span></small>App Store · Google Play</span></span>
+          <a class="btn play" href="play/">▶ <span data-l="en">Play in browser</span><span data-l="ru">Играть в браузере</span><span data-l="ko">브라우저에서 플레이</span></a>
+          <a class="btn store" href="https://t.me/zoomerki" target="_blank" rel="noopener"><span><small><span data-l="en">News & chat</span><span data-l="ru">Новости и чат</span><span data-l="ko">소식과 채팅</span></small><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.6z"/></svg><span data-l="en">Hop on Telegram</span><span data-l="ru">Го в телегу</span><span data-l="ko">텔레그램 고</span></span></a>
+        </div>
+      </div>
+      <div class="phone land"><img data-shot="04-ramp" src="img/en-04-ramp.jpg" alt="Skate the Block gameplay" /></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="block">
+      <h2><span data-l="en">What's inside</span><span data-l="ru">Что внутри</span><span data-l="ko">게임 소개</span></h2>
+      <p class="lead"><span data-l="en">One finger, one board, a whole city of cringe.</span><span data-l="ru">Один палец, одна доска и целый город кринжа.</span><span data-l="ko">손가락 하나, 보드 하나, 크린지 가득한 도시 하나.</span></p>
+      <div class="features">
+        <div class="feature"><div class="ico"><img src="img/sprites/pinky-air.png" alt="" /><img src="img/sprites/mint-ride.png" alt="" /></div>
+          <h3><span data-l="en">Pinky & Minty on boards</span><span data-l="ru">Пинки и Минти на досках</span><span data-l="ko">보드 탄 핑키와 민트</span></h3>
+          <p><span data-l="en">The heroes of the series, now on skateboards. Tap — ollie. In the air: tap — kickflip, swipe — shove-it, tre flip or grab.</span><span data-l="ru">Герои серии — теперь на скейтах. Тап — олли. В воздухе: тап — кикфлип, свайп — шоувит, трефлип или грэб.</span><span data-l="ko">시리즈의 주인공들이 이제 스케이트보드를 탄다. 탭 — 알리. 공중에서: 탭 — 킥플립, 스와이프 — 쇼빗, 트레플립, 그랩.</span></p></div>
+
+        <div class="feature"><div class="ico"><img src="img/sprites/pinky-grind.png" alt="" /><img src="img/sprites/mint-freestyle.png" alt="" /></div>
+          <h3><span data-l="en">Grinds, sets & the big ramp</span><span data-l="ru">Грайнды, сеты и рампа</span><span data-l="ko">그라인드, 계단, 큰 램프</span></h3>
+          <p><span data-l="en">Land on a rail or bench to grind, ollie off a ledge to clear a stair set, ride the skatepark ramp and fly — no tricks means a freestyle pose.</span><span data-l="ru">Приземлись на перила или скамейку — грайнд, олли с площадки — сет, большая рампа в скейтпарке — полёт и фристайл.</span><span data-l="ko">난간이나 벤치에 착지하면 그라인드, 단에서 알리하면 계단 점프, 스케이트파크 램프에서는 비행과 프리스타일.</span></p></div>
+
+        <div class="feature"><div class="ico">🏢 🏙 🛹 🌊 🌃 🚇 🎪</div>
+          <h3><span data-l="en">7 locations</span><span data-l="ru">7 локаций</span><span data-l="ko">7개 장소</span></h3>
+          <p><span data-l="en">The block, downtown, the skatepark, the waterfront, the megacity, the subway at rush hour — and the festival.</span><span data-l="ru">Район, центр, скейтпарк, набережная, мегаполис, метро в час пик — и фестиваль.</span><span data-l="ko">우리 동네, 시내, 스케이트파크, 강변, 메가시티, 출근길 지하철, 그리고 페스티벌.</span></p></div>
+
+        <div class="feature"><div class="ico"><img src="img/sprites/homie-0.png" alt="" /><img src="img/sprites/homie-1.png" alt="" /><img src="img/sprites/homie-2.png" alt="" /></div>
+          <h3><span data-l="en">Homies & skate session</span><span data-l="ru">Кореши и скейт-сессия</span><span data-l="ko">찐친과 스케이트 세션</span></h3>
+          <p><span data-l="en">Catch a homie and they ride behind you, taking the cringe for you. Three homies — skate session: double points.</span><span data-l="ru">Поймай кореша — он едет следом и принимает кринж на себя. Трое — скейт-сессия: очки ×2.</span><span data-l="ko">찐친을 잡으면 뒤따라오며 크린지를 대신 맞는다. 셋이면 스케이트 세션: 점수 ×2.</span></p></div>
+
+        <div class="feature"><div class="ico">🎓 ✅</div>
+          <h3><span data-l="en">Trick School</span><span data-l="ru">Школа трюков</span><span data-l="ko">트릭 스쿨</span></h3>
+          <p><span data-l="en">A manual with animated demos of every move — and a Trick List of 12 combo tasks with can rewards. Plus 10 challenges with bronze, silver and gold medals.</span><span data-l="ru">Мануал с живыми демо каждого движения и Трюк-лист: 12 заданий-связок за банки. Плюс 10 челленджей с бронзой, серебром и золотом.</span><span data-l="ko">모든 동작의 애니메이션 매뉴얼과 캔을 주는 콤보 과제 12개 트릭 리스트. 동·은·금 메달 도전 과제 10개도.</span></p></div>
+
+        <div class="feature"><div class="ico"><img src="img/sprites/pinky-board-longboard.png" alt="" /><img src="img/sprites/mint-board-cruiser.png" alt="" /></div>
+          <h3><span data-l="en">Board shop</span><span data-l="ru">Магазин досок</span><span data-l="ko">보드 상점</span></h3>
+          <p><span data-l="en">Spend energy drink cans on a longboard for long grinds or a cruiser that jumps higher and spins faster.</span><span data-l="ru">Банки энергоса — на лонгборд для долгих грайндов или круизер: прыгает выше и крутит быстрее.</span><span data-l="ko">에너지 드링크 캔으로 긴 그라인드용 롱보드나 더 높이 뛰고 빨리 도는 크루저를 사자.</span></p></div>
+
+      </div>
+    </section>
+
+    <section class="block">
+      <h2><span data-l="en">Cringe or vibe?</span><span data-l="ru">Кринж или вайб?</span><span data-l="ko">크린지냐 바이브냐</span></h2>
+      <p class="lead"><span data-l="en">A quick field guide. All the items are in the Vibepedia.</span><span data-l="ru">Краткий определитель. Все предметы — в Вайбпедии.</span><span data-l="ko">간단한 구별법. 모든 아이템은 바이브피디아에.</span></p>
+      <div class="vs">
+        <div class="vibe">
+          <h3>✨ <span data-l="en">Vibe — catch it</span><span data-l="ru">Вайб — лови</span><span data-l="ko">바이브 — 잡아라</span></h3>
+          <ul data-l="en"><li><img class="it" src="img/sprites/can.png" alt="" />Energy drink — +10 points and a can for the board shop</li><li><img class="it" src="img/sprites/homie.png" alt="" />Homie — rides behind you and takes the cringe</li><li><img class="it" src="img/sprites/noodles.png" alt="" />Instant noodles — +1 life</li><li><img class="it" src="img/sprites/shawa.png" alt="" />Shawarma — armor: the next cringe can’t hurt</li><li><img class="it" src="img/sprites/ringlight.png" alt="" />Ring light — magnet: all the good stuff flies to you</li></ul><ul data-l="ru"><li><img class="it" src="img/sprites/can.png" alt="" />Энергос — +10 очков и банка для магазина досок</li><li><img class="it" src="img/sprites/homie.png" alt="" />Кореш — едет следом и принимает кринж на себя</li><li><img class="it" src="img/sprites/noodles.png" alt="" />Лапша — +1 жизнь</li><li><img class="it" src="img/sprites/shawa.png" alt="" />Шаурма — броня: следующий кринж не страшен</li><li><img class="it" src="img/sprites/ringlight.png" alt="" />Кольцевая лампа — магнит: всё хорошее летит к тебе</li></ul><ul data-l="ko"><li><img class="it" src="img/sprites/can.png" alt="" />에너지 드링크 — +10점, 보드 상점용 캔</li><li><img class="it" src="img/sprites/homie.png" alt="" />찐친 — 뒤따라오며 크린지를 대신 맞는다</li><li><img class="it" src="img/sprites/noodles.png" alt="" />컵라면 — 목숨 +1</li><li><img class="it" src="img/sprites/shawa.png" alt="" />케밥 — 갑옷: 다음 크린지는 무사</li><li><img class="it" src="img/sprites/ringlight.png" alt="" />링라이트 — 자석: 좋은 건 다 끌려온다</li></ul>
+        </div>
+        <div class="cringe">
+          <h3>💀 <span data-l="en">Cringe — dodge it</span><span data-l="ru">Кринж — уворачивайся</span><span data-l="ko">크린지 — 피해라</span></h3>
+          <ul data-l="en"><li><img class="it" src="img/sprites/cone.png" alt="" />Traffic cone — jump it</li><li><img class="it" src="img/sprites/gopnik.png" alt="" />Guy in a tracksuit — jump him too</li><li><img class="it" src="img/sprites/pigeon.png" alt="" />Pigeon — flies at head height: duck!</li><li><img class="it" src="img/sprites/call.png" alt="" />Call from mom — hangs overhead: don’t jump into it</li><li><img class="it" src="img/sprites/inspector.png" alt="" />Ticket inspector — comes right at you</li></ul><ul data-l="ru"><li><img class="it" src="img/sprites/cone.png" alt="" />Конус — перепрыгни</li><li><img class="it" src="img/sprites/gopnik.png" alt="" />Гопник — тоже перепрыгни</li><li><img class="it" src="img/sprites/pigeon.png" alt="" />Голубь — летит на уровне головы: пригнись!</li><li><img class="it" src="img/sprites/call.png" alt="" />Звонок мамы — висит над головой: не прыгай в него</li><li><img class="it" src="img/sprites/inspector.png" alt="" />Контролёр — идёт прямо навстречу</li></ul><ul data-l="ko"><li><img class="it" src="img/sprites/cone.png" alt="" />라바콘 — 뛰어넘어</li><li><img class="it" src="img/sprites/gopnik.png" alt="" />트레이닝복 형 — 역시 뛰어넘어</li><li><img class="it" src="img/sprites/pigeon.png" alt="" />비둘기 — 머리 높이: 숙여!</li><li><img class="it" src="img/sprites/call.png" alt="" />엄마 전화 — 머리 위: 뛰어들지 마</li><li><img class="it" src="img/sprites/inspector.png" alt="" />검표원 — 정면으로 다가온다</li></ul>
+        </div>
+      </div>
+      <p class="cta-more"><a class="btn play" href="play/">▶ <span data-l="en">Play in browser</span><span data-l="ru">Играть в браузере</span><span data-l="ko">브라우저에서 플레이</span></a> <a class="btn ghost" href="vibepedia.html">📖 <span data-l="en">Vibepedia & Trick School</span><span data-l="ru">Вайбпедия и Школа трюков</span><span data-l="ko">바이브피디아와 트릭 스쿨</span></a></p>
+    </section>
+
+    <section class="block">
+      <h2><span data-l="en">Screenshots</span><span data-l="ru">Скриншоты</span><span data-l="ko">스크린샷</span></h2>
+      <div class="shots land">
+        <img data-shot="02-kickflip" src="img/en-02-kickflip.jpg" alt="" loading="lazy" />
+        <img data-shot="03-grind" src="img/en-03-grind.jpg" alt="" loading="lazy" />
+        <img data-shot="04-ramp" src="img/en-04-ramp.jpg" alt="" loading="lazy" />
+        <img data-shot="05-session" src="img/en-05-session.jpg" alt="" loading="lazy" />
+        <img data-shot="06-set" src="img/en-06-set.jpg" alt="" loading="lazy" />
+        <img data-shot="07-duck" src="img/en-07-duck.jpg" alt="" loading="lazy" />
+        <img data-shot="08-school" src="img/en-08-school.jpg" alt="" loading="lazy" />
+        <img data-shot="01-menu" src="img/en-01-menu.jpg" alt="" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="block">
+      <h2><span data-l="en">The route</span><span data-l="ru">Маршрут</span><span data-l="ko">여정</span></h2>
+      <div class="levels" data-l="en"><span>🏢 The Block</span><span>🏙 Downtown · 400 m</span><span>🛹 Skatepark · 900 m</span><span>🌊 Waterfront · 1500 m</span><span>🌃 Megacity · 2200 m</span><span>🚇 Subway · 3000 m</span><span>🎪 Festival · 3800 m</span></div>
+      <div class="levels" data-l="ru"><span>🏢 Район</span><span>🏙 Центр · 400 м</span><span>🛹 Скейтпарк · 900 м</span><span>🌊 Набережная · 1500 м</span><span>🌃 Мегаполис · 2200 м</span><span>🚇 Метро · 3000 м</span><span>🎪 Фестиваль · 3800 м</span></div>
+      <div class="levels" data-l="ko"><span>🏢 우리 동네</span><span>🏙 시내 · 400 m</span><span>🛹 스케이트파크 · 900 m</span><span>🌊 강변 · 1500 m</span><span>🌃 메가시티 · 2200 m</span><span>🚇 지하철 · 3000 m</span><span>🎪 페스티벌 · 3800 m</span></div>
+    </section>
+
+    <a class="series" href="../bed/">
+      <img src="../bed/img/icon-192.png" alt="" />
+      <div><strong><span data-l="en">Part 2 — Zoomerki: Stay in Bed</span><span data-l="ru">Часть 2 — «Зуммерки: Не вставая с кровати»</span><span data-l="ko">2편 — Zoomerki: 침대에서 안 일어나</span></strong>
+      <p><span data-l="en">Roll your bed from the bedroom to the beach without ever getting up.</span><span data-l="ru">Катись на кровати из спальни до пляжа — и ни разу не вставай.</span><span data-l="ko">침실에서 해변까지 침대를 타고, 한 번도 일어나지 말자.</span></p></div>
+    </a>
+    <a class="series" href="../">
+      <img src="../img/icon-192.png" alt="" />
+      <div><strong><span data-l="en">Part 1 — Zoomerki: Just Chillin'</span><span data-l="ru">Часть 1 — «Зуммерки: На чилле»</span><span data-l="ko">1편 — Zoomerki: 칠링 중</span></strong>
+      <p><span data-l="en">Run through the streets from a farm town to Mars, dodging cringe on foot.</span><span data-l="ru">Бег по улицам от колхоза до Марса — уворачиваться от кринжа на своих двоих.</span><span data-l="ko">시골 마을에서 화성까지 두 발로 크린지를 피하며 달리기.</span></p></div>
+    </a>
+
+    <div class="privacy-note">
+      <div class="ico">🔒</div>
+      <p><span data-l="en"><strong>No ads, no accounts, no tracking.</strong> The game collects nothing — your progress stays on your device. <a href="../privacy.html">Privacy policy</a></span><span data-l="ru"><strong>Без рекламы, регистрации и слежки.</strong> Игра ничего не собирает — прогресс хранится только на твоём устройстве. <a href="../privacy.html">Политика конфиденциальности</a></span><span data-l="ko"><strong>광고 없음, 가입 없음, 추적 없음.</strong> 게임은 아무것도 수집하지 않으며 기록은 기기에만 저장된다. <a href="../privacy.html">개인정보 처리방침</a></span></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Kuka Soft</span>
+      <a href="../contact.html?game=block"><span data-l="en">Contact us</span><span data-l="ru">Написать нам</span><span data-l="ko">문의하기</span></a>
+      <a href="https://t.me/zoomerki" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.6z"/></svg><span data-l="en">Hop on Telegram</span><span data-l="ru">Го в телегу</span><span data-l="ko">텔레그램 고</span></a>
+      <a href="../terms.html"><span data-l="en">Terms of Use</span><span data-l="ru">Условия использования</span><span data-l="ko">이용 약관</span></a>
+      <a href="play/"><span data-l="en">Play in browser</span><span data-l="ru">Играть в браузере</span><span data-l="ko">브라우저에서 플레이</span></a>
+      <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
+      <a href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+      <a href="../privacy.html"><span data-l="en">Privacy Policy</span><span data-l="ru">Конфиденциальность</span><span data-l="ko">개인정보 처리방침</span></a>
+      <a href="../"><span data-l="en">Zoomerki: Just Chillin'</span><span data-l="ru">Зуммерки: На чилле</span><span data-l="ko">Zoomerki: 칠링 중</span></a>
+      <a href="../bed/"><span data-l="en">Zoomerki: Stay in Bed</span><span data-l="ru">Зуммерки: Не вставая с кровати</span><span data-l="ko">Zoomerki: 침대에서 안 일어나</span></a>
+      <span class="sp">🛹🔥</span>
+    </div>
+  </footer>
+</body>
+</html>

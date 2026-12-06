@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zoomerki: Skate the Block — Support</title>
+  <meta name="description" content="Support for Zoomerki: Skate the Block: how to play, tricks, grinds, homies, boards and contact." />
+  <meta property="og:title" content="Zoomerki: Skate the Block — Support" />
+  <meta property="og:description" content="Support for Zoomerki: Skate the Block: how to play, tricks, grinds, homies, boards and contact." />
+  <meta property="og:image" content="https://zoomerki.kuka-soft.com/block/img/en-04-ramp.jpg" />
+  <link rel="icon" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/icon-192.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../lang.js"></script>
+  <style>
+    .hero.block h1 { font-size: clamp(40px, 6.5vw, 72px); }
+    .hero.block { background: linear-gradient(135deg, #ffb347 0%, #ff5fb8 100%); }
+    .soon { background: #14102a; color: #fff; opacity: .9; cursor: default; }
+    .soon:active { transform: none; }
+    /* третья часть — альбомная: телефон лёжа, скриншоты шире */
+    .hero.block .wrap { grid-template-columns: 1fr 1.15fr; }
+    .phone.land { width: min(540px, 92vw); aspect-ratio: 2622 / 1206; border-radius: 34px; transform: rotate(-2deg); }
+    .shots.land img { width: 420px; aspect-ratio: 2622 / 1206; border-radius: 18px; }
+    @media (max-width: 760px) { .hero.block .wrap { grid-template-columns: 1fr; } .phone.land { width: min(460px, 90vw); transform: none; } .shots.land img { width: 300px; } }
+    .feature .ico img { height: 56px; image-rendering: pixelated; margin-right: 2px; vertical-align: bottom; }
+    .vs li img.it { height: 24px; image-rendering: pixelated; vertical-align: middle; margin-right: 8px; }
+    .tricks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .tricks li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+    .tricks b { display: block; font-size: 17px; }
+    .tricks small { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <i hidden data-title-en="Zoomerki: Skate the Block — Support" data-title-ru="На районе — Поддержка" data-title-ko="동네 한 바퀴 — 고객 지원"></i>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/icon-192.png" alt="" /><span data-l="en">Skate the Block</span><span data-l="ru">На районе</span><span data-l="ko">동네 한 바퀴</span></a>
+      <details class="parts"><summary aria-label="Zoomerki parts">▾</summary><div class="parts-menu"><a class="part-item" href="../"><img src="../img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Just Chillin'</span><span data-l="ru">Зуммерки: На чилле</span><span data-l="ko">Zoomerki: 칠링 중</span><small><span data-l="en">Part 1 · run from the farm to Mars</span><span data-l="ru">Часть 1 · бег от колхоза до Марса</span><span data-l="ko">1편 · 시골에서 화성까지 달리기</span></small></span></a><a class="part-item" href="../bed/"><img src="../bed/img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Stay in Bed</span><span data-l="ru">Зуммерки: Не вставая с кровати</span><span data-l="ko">Zoomerki: 침대에서 안 일어나</span><small><span data-l="en">Part 2 · roll the bed to the beach</span><span data-l="ru">Часть 2 · на кровати до пляжа</span><span data-l="ko">2편 · 침대 타고 해변까지</span></small></span></a><a class="part-item on" href="../block/"><img src="../block/img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Skate the Block</span><span data-l="ru">Зуммерки: На районе</span><span data-l="ko">Zoomerki: 동네 한 바퀴</span><small><span data-l="en">Part 3 · skate from the block to the fest</span><span data-l="ru">Часть 3 · на скейте от района до фестиваля</span><span data-l="ko">3편 · 동네에서 페스티벌까지 스케이트</span></small></span></a></div></details>
+      <nav>
+        <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
+        <a class="hide-sm hide-md" href="../bed/"><span data-l="en">Part 2: Stay in Bed</span><span data-l="ru">Часть 2: Не вставая с кровати</span><span data-l="ko">2편: 침대에서 안 일어나</span></a>
+        <a class="hide-sm" href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+        <a class="hide-sm" href="https://t.me/zoomerki" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.6z"/></svg><span data-l="en">Hop on Telegram</span><span data-l="ru">Го в телегу</span><span data-l="ko">텔레그램 고</span></a>
+        <div class="langs" role="group" aria-label="Language"><button data-set="en">EN</button><button data-set="ru">RU</button><button data-set="ko">KO</button></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <div data-l="en">
+      <h1>Support</h1>
+      <div class="muted">Zoomerki: Skate the Block · Kuka Soft</div>
+      <div class="card">
+        <h2>How do I play?</h2>
+        <p>Tap anywhere — ollie. In the air: tap — kickflip, swipe sideways — shove-it, swipe up — tre flip, swipe down — grab. On the ground, swipe down to duck under low pigeons and seagulls. Keyboard: Space / ↑ — ollie, ← → — shove-it, ↓ — duck or grab.</p>
+        <h2>Why did I bail?</h2>
+        <p>A trick that isn’t finished by landing is a bail. So is riding into the end of a bench, rolling down a stair set, or hitting cringe. You have three lives; after a bail you blink for a moment and can’t get hurt.</p>
+        <h2>Grinds, sets and ramps</h2>
+        <p>Land on top of a rail or bench to grind — points tick every second, tap to ollie off. On a stair set, ollie onto the ledge and ollie again at the edge. The big ramp is in the skatepark: just ride onto it.</p>
+        <h2>Homies and the skate session</h2>
+        <p>Catch the homie icon and a homie rides behind you, taking the next cringe for you. Three homies start a skate session: double points for a few seconds.</p>
+        <h2>Trick School and the Trick List</h2>
+        <p>The 🎓 Tricks button in the main menu: animated demos of every move and the Trick List — 12 combo tasks, each one rewards cans once.</p>
+        <h2>Boards and cans</h2>
+        <p>Caught energy drink cans and Trick List rewards go to the board shop: the longboard grinds longer, the cruiser jumps higher and spins faster.</p>
+        <h2>No sound</h2>
+        <p>Check the silent switch / Focus mode on your device and the 🔊 button in the corner of the screen.</p>
+        <h2>Change the language</h2>
+        <p>Tap the 🌐 button in the top left corner of the main menu: English → Русский → 한국어.</p>
+        <h2>Reset progress</h2>
+        <p>Progress is stored only on your device. Delete and reinstall the app to start from scratch.</p>
+        <h2>Found a bug or have an idea?</h2>
+        <p>Write to us using the <a href="../contact.html?game=block">contact form</a>. Please mention your device and system version.</p>
+      </div>
+    </div>
+
+    <div data-l="ru">
+      <h1>Поддержка</h1>
+      <div class="muted">«Зуммерки: На районе» · Kuka Soft</div>
+      <div class="card">
+        <h2>Как играть?</h2>
+        <p>Тап по экрану — олли. В воздухе: тап — кикфлип, свайп вбок — шоувит, вверх — трефлип, вниз — грэб. На земле свайп вниз — пригнуться под низко летящим голубем или чайкой. С клавиатуры: пробел / ↑ — олли, ← → — шоувит, ↓ — пригнуться или грэб.</p>
+        <h2>Почему слэм?</h2>
+        <p>Не докрутил трюк к приземлению — слэм. Ещё слэм, если въехать в торец скамейки, скатиться по ступенькам сета или задеть кринж. Жизней три; после слэма герой немного мигает и неуязвим.</p>
+        <h2>Грайнды, сеты и рампа</h2>
+        <p>Приземлись сверху на перила или скамейку — грайнд, очки капают каждую секунду, тап — олли с перил. Сет: олли на площадку и ещё олли с края. Большая рампа — в скейтпарке: просто въезжай.</p>
+        <h2>Кореши и скейт-сессия</h2>
+        <p>Поймай значок кореша — кореш поедет следом и примет следующий кринж на себя. Трое корешей — скейт-сессия: несколько секунд очки ×2.</p>
+        <h2>Школа трюков и Трюк-лист</h2>
+        <p>Кнопка «🎓 Трюки» в главном меню: живые демо всех движений и Трюк-лист — 12 заданий-связок, за каждое один раз дают банки.</p>
+        <h2>Доски и банки</h2>
+        <p>Пойманные банки энергоса и награды Трюк-листа идут в магазин досок: лонгборд дольше грайндит, круизер прыгает выше и крутит быстрее.</p>
+        <h2>Нет звука</h2>
+        <p>Проверьте переключатель «Без звука» / режим фокусирования и кнопку 🔊 в углу экрана.</p>
+        <h2>Сменить язык</h2>
+        <p>Кнопка 🌐 слева вверху в главном меню: English → Русский → 한국어.</p>
+        <h2>Сбросить прогресс</h2>
+        <p>Прогресс хранится только на устройстве — удалите и заново установите игру.</p>
+        <h2>Нашли баг или есть идея?</h2>
+        <p>Напишите через <a href="../contact.html?game=block">форму обращения</a>. Укажите, пожалуйста, устройство и версию системы.</p>
+      </div>
+    </div>
+
+    <div data-l="ko">
+      <h1>고객 지원</h1>
+      <div class="muted">Zoomerki: 동네 한 바퀴 · Kuka Soft</div>
+      <div class="card">
+        <h2>어떻게 하나요?</h2>
+        <p>화면 탭 — 알리. 공중에서: 탭 — 킥플립, 옆으로 스와이프 — 쇼빗, 위로 — 트레플립, 아래로 — 그랩. 땅에서 아래로 스와이프하면 낮게 나는 비둘기나 갈매기 밑으로 숙입니다. 키보드: 스페이스 / ↑ — 알리, ← → — 쇼빗, ↓ — 숙이기 또는 그랩.</p>
+        <h2>왜 넘어졌나요?</h2>
+        <p>착지 전에 트릭을 끝내지 못하면 넘어집니다. 벤치 끝에 부딪히거나, 계단으로 굴러 내려가거나, 크린지에 닿아도 넘어집니다. 목숨은 셋이고, 넘어진 뒤 잠시 깜빡이는 동안은 무적입니다.</p>
+        <h2>그라인드, 계단, 램프</h2>
+        <p>난간이나 벤치 위에 착지하면 그라인드 — 매초 점수가 오르고, 탭하면 난간에서 알리. 계단: 단 위로 알리, 끝에서 한 번 더 알리. 큰 램프는 스케이트파크에 있어요: 그냥 올라타세요.</p>
+        <h2>찐친과 스케이트 세션</h2>
+        <p>찐친 아이콘을 잡으면 찐친이 뒤따라오며 다음 크린지를 대신 맞습니다. 셋이 모이면 스케이트 세션: 몇 초간 점수 ×2.</p>
+        <h2>트릭 스쿨과 트릭 리스트</h2>
+        <p>메인 메뉴의 🎓 트릭 버튼: 모든 동작의 애니메이션과 트릭 리스트 — 콤보 과제 12개, 각각 한 번 캔을 줍니다.</p>
+        <h2>보드와 캔</h2>
+        <p>잡은 에너지 드링크 캔과 트릭 리스트 보상은 보드 상점에서 씁니다. 롱보드는 더 오래 그라인드하고, 크루저는 더 높이 뛰고 빨리 돕니다.</p>
+        <h2>소리가 안 나요</h2>
+        <p>기기의 무음 스위치·집중 모드와 화면 구석의 🔊 버튼을 확인하세요.</p>
+        <h2>언어 변경</h2>
+        <p>메인 메뉴 왼쪽 위의 🌐 버튼: English → Русский → 한국어.</p>
+        <h2>기록 초기화</h2>
+        <p>기록은 기기에만 저장됩니다. 앱을 삭제 후 다시 설치하면 처음부터 시작합니다.</p>
+        <h2>버그 제보·아이디어</h2>
+        <p><a href="../contact.html?game=block">문의 양식</a>에 남겨 주세요. 기기와 시스템 버전을 함께 알려 주시면 좋습니다.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Kuka Soft</span>
+      <a href="../contact.html?game=block"><span data-l="en">Contact us</span><span data-l="ru">Написать нам</span><span data-l="ko">문의하기</span></a>
+      <a href="https://t.me/zoomerki" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.6z"/></svg><span data-l="en">Hop on Telegram</span><span data-l="ru">Го в телегу</span><span data-l="ko">텔레그램 고</span></a>
+      <a href="../terms.html"><span data-l="en">Terms of Use</span><span data-l="ru">Условия использования</span><span data-l="ko">이용 약관</span></a>
+      <a href="play/"><span data-l="en">Play in browser</span><span data-l="ru">Играть в браузере</span><span data-l="ko">브라우저에서 플레이</span></a>
+      <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
+      <a href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+      <a href="../privacy.html"><span data-l="en">Privacy Policy</span><span data-l="ru">Конфиденциальность</span><span data-l="ko">개인정보 처리방침</span></a>
+      <a href="../"><span data-l="en">Zoomerki: Just Chillin'</span><span data-l="ru">Зуммерки: На чилле</span><span data-l="ko">Zoomerki: 칠링 중</span></a>
+      <a href="../bed/"><span data-l="en">Zoomerki: Stay in Bed</span><span data-l="ru">Зуммерки: Не вставая с кровати</span><span data-l="ko">Zoomerki: 침대에서 안 일어나</span></a>
+      <span class="sp">🛹🔥</span>
+    </div>
+  </footer>
+</body>
+</html>

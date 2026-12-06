@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Zoomerki: Skate the Block</title>
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0d0820; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      /* игра на весь экран (небо уходит под вырез), HUD сам отступает от выреза — см. safeTop() */
+      #game { position: fixed; inset: 0; }
+      #home { position: fixed; left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 10; padding: 6px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.45); color: #fff; font: bold 16px system-ui, sans-serif; text-decoration: none; }
+      #home[hidden] { display: none; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BePZwkY2.js"></script>
+  </head>
+  <body>
+    <div id="game"></div>
+    <a id="home" href="../" hidden title="Zoomerki — сайт">← 🏠</a>
+  </body>
+</html>

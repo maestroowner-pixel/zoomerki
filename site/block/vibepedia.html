@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zoomerki: Skate the Block — Vibepedia & Trick School</title>
+  <meta name="description" content="All items, tricks and Trick List tasks of Zoomerki: Skate the Block — what they do, where they appear and the jokes about them." />
+  <meta property="og:title" content="Zoomerki: Skate the Block — Vibepedia & Trick School" />
+  <meta property="og:description" content="All items, tricks and Trick List tasks of Zoomerki: Skate the Block — what they do, where they appear and the jokes about them." />
+  <meta property="og:image" content="https://zoomerki.kuka-soft.com/block/img/en-04-ramp.jpg" />
+  <link rel="icon" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/icon-192.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../lang.js"></script>
+  <script src="vibepedia.js" defer></script>
+  <style>
+    .hero.block h1 { font-size: clamp(40px, 6.5vw, 72px); }
+    .hero.block { background: linear-gradient(135deg, #ffb347 0%, #ff5fb8 100%); }
+    .soon { background: #14102a; color: #fff; opacity: .9; cursor: default; }
+    .soon:active { transform: none; }
+    /* третья часть — альбомная: телефон лёжа, скриншоты шире */
+    .hero.block .wrap { grid-template-columns: 1fr 1.15fr; }
+    .phone.land { width: min(540px, 92vw); aspect-ratio: 2622 / 1206; border-radius: 34px; transform: rotate(-2deg); }
+    .shots.land img { width: 420px; aspect-ratio: 2622 / 1206; border-radius: 18px; }
+    @media (max-width: 760px) { .hero.block .wrap { grid-template-columns: 1fr; } .phone.land { width: min(460px, 90vw); transform: none; } .shots.land img { width: 300px; } }
+    .feature .ico img { height: 56px; image-rendering: pixelated; margin-right: 2px; vertical-align: bottom; }
+    .vs li img.it { height: 24px; image-rendering: pixelated; vertical-align: middle; margin-right: 8px; }
+    .tricks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .tricks li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+    .tricks b { display: block; font-size: 17px; }
+    .tricks small { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <i hidden data-title-en="Zoomerki: Skate the Block — Vibepedia & Trick School" data-title-ru="На районе — Вайбпедия и Школа трюков" data-title-ko="동네 한 바퀴 — 바이브피디아와 트릭 스쿨"></i>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/icon-192.png" alt="" /><span data-l="en">Skate the Block</span><span data-l="ru">На районе</span><span data-l="ko">동네 한 바퀴</span></a>
+      <details class="parts"><summary aria-label="Zoomerki parts">▾</summary><div class="parts-menu"><a class="part-item" href="../"><img src="../img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Just Chillin'</span><span data-l="ru">Зуммерки: На чилле</span><span data-l="ko">Zoomerki: 칠링 중</span><small><span data-l="en">Part 1 · run from the farm to Mars</span><span data-l="ru">Часть 1 · бег от колхоза до Марса</span><span data-l="ko">1편 · 시골에서 화성까지 달리기</span></small></span></a><a class="part-item" href="../bed/"><img src="../bed/img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Stay in Bed</span><span data-l="ru">Зуммерки: Не вставая с кровати</span><span data-l="ko">Zoomerki: 침대에서 안 일어나</span><small><span data-l="en">Part 2 · roll the bed to the beach</span><span data-l="ru">Часть 2 · на кровати до пляжа</span><span data-l="ko">2편 · 침대 타고 해변까지</span></small></span></a><a class="part-item on" href="../block/"><img src="../block/img/icon-192.png" alt="" /><span class="pi-t"><span data-l="en">Zoomerki: Skate the Block</span><span data-l="ru">Зуммерки: На районе</span><span data-l="ko">Zoomerki: 동네 한 바퀴</span><small><span data-l="en">Part 3 · skate from the block to the fest</span><span data-l="ru">Часть 3 · на скейте от района до фестиваля</span><span data-l="ko">3편 · 동네에서 페스티벌까지 스케이트</span></small></span></a></div></details>
+      <nav>
+        <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
+        <a class="hide-sm hide-md" href="../bed/"><span data-l="en">Part 2: Stay in Bed</span><span data-l="ru">Часть 2: Не вставая с кровати</span><span data-l="ko">2편: 침대에서 안 일어나</span></a>
+        <a class="hide-sm" href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+        <a class="hide-sm" href="https://t.me/zoomerki" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.6z"/></svg><span data-l="en">Hop on Telegram</span><span data-l="ru">Го в телегу</span><span data-l="ko">텔레그램 고</span></a>
+        <div class="langs" role="group" aria-label="Language"><button data-set="en">EN</button><button data-set="ru">RU</button><button data-set="ko">KO</button></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap vp">
+    <h1><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></h1>
+    <p class="lead">
+      <span data-l="en">Everything you meet on the way in Skate the Block — what it does and where it lives. Catch the vibes, jump the cringe.</span><span data-l="ru">Всё, что встречается по дороге «На районе»: что делает и где водится. Вайб лови, через кринж прыгай.</span><span data-l="ko">동네 한 바퀴에서 만나는 모든 것 — 효과와 등장 장소. 바이브는 잡고 크린지는 넘자.</span>
+      <span class="vp-count"></span>
+    </p>
+    <div class="vp-filter" role="group">
+      <button data-f="all" aria-pressed="true"><span data-l="en">All</span><span data-l="ru">Все</span><span data-l="ko">전체</span></button>
+      <button data-f="vibe" aria-pressed="false">✨ <span data-l="en">Vibes</span><span data-l="ru">Вайб</span><span data-l="ko">바이브</span></button>
+      <button data-f="ground" aria-pressed="false">💀 <span data-l="en">On the ground</span><span data-l="ru">На асфальте</span><span data-l="ko">바닥</span></button>
+      <button data-f="air" aria-pressed="false">🕊 <span data-l="en">In the air</span><span data-l="ru">В воздухе</span><span data-l="ko">공중</span></button>
+    </div>
+    <div class="vp-grid"></div>
+
+    <h2 id="school" style="margin-top:56px">🎓 <span data-l="en">Trick School</span><span data-l="ru">Школа трюков</span><span data-l="ko">트릭 스쿨</span></h2>
+    <p class="lead"><span data-l="en">How to do every move. The same manual is in the game, with animated demos.</span><span data-l="ru">Как делать каждое движение. Тот же мануал есть в игре — с живыми демо.</span><span data-l="ko">모든 동작 하는 법. 게임 안에도 애니메이션과 함께 있다.</span></p>
+    <div class="vp-grid vp-guide"></div>
+
+    <h2 id="tricklist" style="margin-top:56px">✅ <span data-l="en">Trick List</span><span data-l="ru">Трюк-лист</span><span data-l="ko">트릭 리스트</span></h2>
+    <p class="lead"><span data-l="en">Combo tasks. Each one counts once and pays out cans for the board shop.</span><span data-l="ru">Задания-связки. Каждое засчитывается один раз и приносит банки для магазина досок.</span><span data-l="ko">콤보 과제. 각각 한 번씩, 보드 상점용 캔을 준다.</span> <span class="vp-tl-total"></span></p>
+    <ul class="tricks vp-tl"></ul>
+    <p class="vp-more"><a class="btn play" href="play/">▶ <span data-l="en">Play in browser</span><span data-l="ru">Играть в браузере</span><span data-l="ko">브라우저에서 플레이</span></a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Kuka Soft</span>
+      <a href="../contact.html?game=block"><span data-l="en">Contact us</span><span data-l="ru">Написать нам</span><span data-l="ko">문의하기</span></a>
+      <a href="https://t.me/zoomerki" target="_blank" rel="noopener"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.6z"/></svg><span data-l="en">Hop on Telegram</span><span data-l="ru">Го в телегу</span><span data-l="ko">텔레그램 고</span></a>
+      <a href="../terms.html"><span data-l="en">Terms of Use</span><span data-l="ru">Условия использования</span><span data-l="ko">이용 약관</span></a>
+      <a href="play/"><span data-l="en">Play in browser</span><span data-l="ru">Играть в браузере</span><span data-l="ko">브라우저에서 플레이</span></a>
+      <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브피디아</span></a>
+      <a href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+      <a href="../privacy.html"><span data-l="en">Privacy Policy</span><span data-l="ru">Конфиденциальность</span><span data-l="ko">개인정보 처리방침</span></a>
+      <a href="../"><span data-l="en">Zoomerki: Just Chillin'</span><span data-l="ru">Зуммерки: На чилле</span><span data-l="ko">Zoomerki: 칠링 중</span></a>
+      <a href="../bed/"><span data-l="en">Zoomerki: Stay in Bed</span><span data-l="ru">Зуммерки: Не вставая с кровати</span><span data-l="ko">Zoomerki: 침대에서 안 일어나</span></a>
+      <span class="sp">🛹🔥</span>
+    </div>
+  </footer>
+</body>
+</html>
