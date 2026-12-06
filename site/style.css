@@ -235,3 +235,10 @@ footer .sp { margin-left: auto; }
 .series { display: flex; gap: 18px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-top: 40px; text-decoration: none; color: inherit; }
 .series img { height: 72px; border-radius: 16px; }
 .series p { margin: 4px 0 0; color: var(--muted); }
+
+/* значок Telegram в ссылках «Го в телегу» */
+.tg-ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.35em; }
+.btn .tg-ico { width: 1.25em; height: 1.25em; }
+/* шапка: пункты меню в одну строку; на средних экранах лишнее прячется (оно есть в подвале) */
+.top nav a, .top .brand { white-space: nowrap; }
+@media (max-width: 1320px) { .top nav .hide-md { display: none; } }
