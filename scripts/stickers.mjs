@@ -1,0 +1,139 @@
+// Стикеры Telegram «Zoomerki»: пиксель-арт трёх частей + подписи на сленге игр.
+// node scripts/stickers.mjs → docs/telegram/stickers/NN-id.png (512×512, прозрачный фон, белая обводка) + stickers.json (эмодзи)
+// Арт берётся прямо из проектов: ../ZoomerkiSkate (герои сбоку, доска), ../ZoomerkiBed (кровать, лёжа, кореши в пижамах).
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire('/Users/pc/ZoomerkiBed/package.json');
+const sharp = require('sharp');
+import { HERO, ACCESSORIES, ITEMS, PALETTE } from '../../ZoomerkiSkate/src/art/sprites.js';
+import { overlay, shade } from '../../ZoomerkiSkate/src/art/pixel.js';
+import { BOARD, BOARD_PAL, HEROES, heroPalette, heroFrames } from '../../ZoomerkiSkate/src/art/skate.js';
+import { BED, BED_PAL, LYING, LYING_PAL, FACES, pajamaRows, EXTRA_ITEMS } from '../../ZoomerkiBed/src/art/bed.js';
+
+const OUT = new URL('../docs/telegram/stickers/', import.meta.url).pathname;
+const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+
+// пиксельная карта → SVG-прямоугольники с тёмным контуром
+function pix(rows, pal, px, ox, oy, outline = 0x14101f) {
+  const h = rows.length;
+  const w = Math.max(...rows.map((r) => r.length));
+  const at = (x, y) => (y >= 0 && y < h && x >= 0 && x < w ? rows[y][x] ?? '.' : '.');
+  const filled = (x, y) => !['.', ' '].includes(at(x, y));
+  let out = '';
+  for (let y = -1; y <= h; y++)
+    for (let x = -1; x <= w; x++) {
+      let c = null;
+      if (filled(x, y)) c = pal[at(x, y)];
+      else if (outline !== null && (filled(x - 1, y) || filled(x + 1, y) || filled(x, y - 1) || filled(x, y + 1))) c = outline;
+      if (c != null) out += `<rect x="${ox + x * px}" y="${oy + y * px}" width="${px + 0.5}" height="${px + 0.5}" fill="${hex(c)}"/>`;
+    }
+  return { svg: out, w: (w + 2) * px, h: (h + 2) * px };
+}
+// нарисовать по центру точки (cx, cy) с поворотом
+function place(rows, pal, px, cx, cy, rot = 0, outline) {
+  const probe = pix(rows, pal, px, 0, 0, outline);
+  const ox = cx - probe.w / 2 + px;
+  const oy = cy - probe.h / 2 + px;
+  return `<g transform="rotate(${rot} ${cx} ${cy})">${pix(rows, pal, px, ox, oy, outline).svg}</g>`;
+}
+
+// герои стоя (части героя первой части) — Пинки в наушниках, Минти в кепке
+function standing(id, pose = 'idle') {
+  const h = HEROES[id];
+  const head = (variant = {}, up = false) => {
+    let r = HERO.head.map((row, i) => variant[i] ?? row);
+    r = overlay(r, ACCESSORIES[h.accessory.type]);
+    return up ? overlay(r, HERO.armsUp) : r;
+  };
+  if (pose === 'cheer') return [...head(HERO.cheer, true), ...HERO.torso.up, ...HERO.legs.idle];
+  if (pose === 'hurt') return [...head(HERO.hurt, true), ...HERO.torso.up, ...HERO.legs.idle];
+  if (pose === 'blink') return [...head(HERO.blink), ...HERO.torso.neutral, ...HERO.legs.idle];
+  return [...head(), ...HERO.torso.neutral, ...HERO.legs.idle];
+}
+const hp = (id) => heroPalette(HEROES[id]);
+const lying = (face) => (face ? LYING.map((r, i) => FACES[face][i] ?? r) : LYING);
+const ITEM = { ...ITEMS, ...EXTRA_ITEMS };
+const item = (id, px, cx, cy, rot = 0) => place(ITEM[id], PALETTE, px * 1.12, cx, cy, rot);
+// кровать с героем сверху (как в игре: голова на подушке)
+function bed(id, face, px, cx, cy, rot) {
+  const hair = id === 'pinky' ? 0xff5fb8 : 0x3ddc84;
+  const blanket = id === 'pinky' ? 0x3ddc84 : 0xff5fb8;
+  const b = pix(BED, BED_PAL(blanket), px, 0, 0);
+  const bx = cx - b.w / 2 + px;
+  const by = cy - b.h / 2 + px;
+  return `<g transform="rotate(${rot} ${cx} ${cy})">${pix(BED, BED_PAL(blanket), px, bx, by).svg}${pix(lying(face), LYING_PAL(hair), px, bx + 4 * px, by + 1.6 * px, null).svg}</g>`;
+}
+function skater(id, pose, px, cx, cy, rot = 0, boardRot = 0) {
+  const fr = heroFrames(HEROES[id])[pose];
+  const hero = pix(fr, hp(id), px, 0, 0);
+  const hx = cx - hero.w / 2 + px;
+  const hy = cy - hero.h / 2 - 3 * px;
+  const bx = cx - 11 * px;
+  const by = hy + 25 * px - 1.2 * px;
+  return `<g transform="rotate(${rot} ${cx} ${cy})">${pix(fr, hp(id), px, hx, hy).svg}<g transform="rotate(${boardRot} ${cx} ${by + 2 * px})">${pix(BOARD, BOARD_PAL(HEROES[id].deck), px, bx, by).svg}</g></g>`;
+}
+const sparkle = (x, y, s, c) => `<g fill="${c}"><rect x="${x - s / 2}" y="${y - s * 2}" width="${s}" height="${s * 4}"/><rect x="${x - s * 2}" y="${y - s / 2}" width="${s * 4}" height="${s}"/></g>`;
+
+// подпись: белые буквы с толстой тёмной обводкой; длинные — в две строки и мельче
+function caption(text, color = '#ffffff', y = 452) {
+  const lines = text.split('\n');
+  const size = Math.min(84, Math.floor(450 / (0.74 * Math.max(...lines.map((l) => l.length)))));
+  const lh = size * 1.02;
+  const y0 = y - (lines.length - 1) * lh;
+  return lines
+    .map((l, i) => `<text x="256" y="${y0 + i * lh}" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Arial" font-weight="900" font-size="${size}" fill="${color}" stroke="#14101f" stroke-width="${size * 0.2}" stroke-linejoin="round" paint-order="stroke">${l}</text>`)
+    .join('');
+}
+
+// [id, эмодзи, арт, подпись, цвет подписи]
+const S = [
+  ['vibe', '😎', standing('pinky', 'cheer') && place(standing('pinky', 'cheer'), hp('pinky'), 11, 256, 195) + sparkle(110, 90, 12, '#ffe600') + sparkle(410, 120, 10, '#2de2ff'), 'ВАЙБ!', '#7dffb0'],
+  ['cringe', '😬', place(standing('pinky', 'hurt'), hp('pinky'), 11, 256, 195), 'КРИНЖ', '#ff5f6d'],
+  ['baza', '👍', place(standing('mint'), hp('mint'), 11, 256, 195), 'БАЗА', '#ffe600'],
+  ['imba', '🔥', place(standing('mint', 'cheer'), hp('mint'), 11, 256, 195) + sparkle(100, 110, 12, '#ff5fb8') + sparkle(420, 90, 12, '#ffe600'), 'ИМБА', '#ff9a1f'],
+  ['lol', '😂', place(standing('pinky', 'blink'), hp('pinky'), 11, 256, 195), 'ЛОЛ', '#ffffff'],
+  ['five-min', '😴', bed('pinky', 'blink', 8, 256, 200, -12), 'ЕЩЁ 5\nМИНУТОК', '#8ec5ff'],
+  ['not-getting-up', '🛏', bed('mint', 'happy', 8, 256, 200, 10), 'НЕ ВСТАНУ', '#ff8fd0'],
+  ['mom', '😱', bed('pinky', 'shock', 7, 220, 210, -8) + item('boomer', 8, 400, 150, 8), 'МАМ, ВСТАЮ!', '#ffffff'],
+  ['holding-on', '😰', bed('mint', 'worried', 8, 256, 200, 16), 'ДЕРЖУСЬ', '#ffc23b'],
+  ['ollie', '🛹', skater('pinky', 'air', 9, 256, 190, -10, -12) + `<rect x="70" y="300" width="70" height="8" rx="4" fill="#fff" opacity=".6"/><rect x="40" y="330" width="90" height="8" rx="4" fill="#fff" opacity=".45"/>`, 'ОЛЛИ!', '#2de2ff'],
+  ['slam', '🤕', place(heroFrames(HEROES.mint).bail, hp('mint'), 9, 230, 200, -25) + place(BOARD, BOARD_PAL(HEROES.mint.deck), 8, 380, 300, 160), 'СЛЭМ', '#ff5f6d'],
+  ['energos', '⚡', item('can', 17, 256, 195, -8) + sparkle(120, 110, 12, '#ffe600') + sparkle(400, 260, 10, '#7dffb0'), 'ЭНЕРГОС', '#7dffb0'],
+  ['snooze', '⏰', item('alarm', 17, 256, 195, 10), 'ОТЛОЖИТЬ', '#ffffff'],
+  ['voice-call', '📵', item('call', 17, 256, 195, -10), 'КТО ЗВОНИТ\nГОЛОСОМ?!', '#ff5f6d'],
+  ['viral', '💡', item('ringlight', 16, 256, 195) + sparkle(110, 100, 12, '#ffe600') + sparkle(410, 110, 12, '#ffe600'), 'ЗАЛЕТЕЛ\nВ РЕКИ', '#ffe600'],
+  ['shawa', '🌯', item('shawa', 17, 256, 195, -12), 'ЭТО\nБРОНЯ', '#ffc23b'],
+  ['party', '🥳', place(pajamaRows(0), PALETTE, 8, 140, 210, -8) + place(pajamaRows(1), PALETTE, 8, 256, 190) + place(pajamaRows(2), PALETTE, 8, 372, 210, 8), 'ТУСА!', '#ff5fb8'],
+  ['back-in-my-day', '👴', item('boomer', 17, 256, 195), 'А ВОТ В НАШЕ\nВРЕМЯ…', '#ffffff'],
+  ['deadline', '📅', item('deadline', 17, 256, 195, 8), 'ДЕДЛАЙН\nВЧЕРА', '#ff5f6d'],
+  ['noodles', '🍜', item('noodles', 17, 256, 195), 'ЛАПША\nЛЕЧИТ', '#7dffb0'],
+  ['no-signal', '📶', item('nosignal', 17, 256, 195), 'НЕТ СЕТИ.\nПАНИКА', '#8ec5ff'],
+  ['bubble', '🧋', item('bubble', 17, 256, 195, -6), 'ЭТО БАЗА', '#ffe600'],
+];
+
+// белая обводка стикера: силуэт расширяем размытием и порогом, кладём под картинку
+async function withBorder(svg) {
+  const img = await sharp(Buffer.from(svg)).png().toBuffer();
+  // sharp применяет операции в своём порядке, поэтому размытие и порог — отдельными шагами
+  const blurred = await sharp(img).extractChannel('alpha').blur(6).png().toBuffer();
+  const alpha = await sharp(blurred).threshold(10).extractChannel(0).png().toBuffer();
+  const white = await sharp({ create: { width: 512, height: 512, channels: 3, background: '#ffffff' } }).joinChannel(alpha).png().toBuffer();
+  const shadowA = await sharp(await sharp(alpha).blur(4).png().toBuffer()).linear(0.35, 0).extractChannel(0).png().toBuffer();
+  const shadow = await sharp({ create: { width: 512, height: 512, channels: 3, background: '#000000' } }).joinChannel(shadowA).png().toBuffer();
+  return sharp({ create: { width: 512, height: 512, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: shadow, top: 4, left: 3 }, { input: white }, { input: img }])
+    .png()
+    .toBuffer();
+}
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+const meta = [];
+for (const [i, [id, emoji, art, text, color]] of S.entries()) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">${art}<g shape-rendering="geometricPrecision">${caption(text, color)}</g></svg>`;
+  const file = `${String(i + 1).padStart(2, '0')}-${id}.png`;
+  fs.writeFileSync(OUT + file, await withBorder(svg));
+  meta.push({ file, emoji });
+}
+fs.writeFileSync(OUT + 'stickers.json', JSON.stringify(meta, null, 1));
+console.log(`ok: ${meta.length} стикеров → docs/telegram/stickers/`);
