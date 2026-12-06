@@ -1,0 +1,6 @@
+# Обработчик формы обращений: https://mail.kuka-soft.com (Cloudflare Worker)
+name = "kuka-mail"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "mail.kuka-soft.com", custom_domain = true }]

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zoomerki — Contact us</title>
+  <link rel="icon" href="img/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="lang.js"></script>
+  <script src="music.js" defer></script>
+</head>
+<body>
+  <i hidden data-title-en="Zoomerki — Contact us" data-title-ru="Зуммерки — написать нам" data-title-ko="Zoomerki — 문의하기"></i>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/icon-192.png" alt="" /><span data-l="en">Zoomerki: Just Chillin'</span><span data-l="ru">Зуммерки: На чилле</span><span data-l="ko">Zoomerki: 칠링 중</span></a>
+      <nav>
+        <a href="vibepedia.html"><span data-l="en">Vibepedia</span><span data-l="ru">Вайбпедия</span><span data-l="ko">바이브 도감</span></a>
+        <a class="hide-sm" href="support.html"><span data-l="en">Support</span><span data-l="ru">Поддержка</span><span data-l="ko">고객 지원</span></a>
+        <div class="langs" role="group" aria-label="Language"><button data-set="en">EN</button><button data-set="ru">RU</button><button data-set="ko">KO</button></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1><span data-l="en">Contact us</span><span data-l="ru">Написать нам</span><span data-l="ko">문의하기</span></h1>
+    <div class="muted"><span data-l="en">Bug, idea, question — we read everything. No e-mail needed.</span><span data-l="ru">Баг, идея, вопрос — читаем всё. Почта не нужна.</span><span data-l="ko">버그, 아이디어, 질문 — 모두 읽습니다. 이메일은 필요 없어요.</span></div>
+    <form class="card contact" id="contact" novalidate>
+      <label><span data-l="en">Game</span><span data-l="ru">Игра</span><span data-l="ko">게임</span>
+        <select name="game">
+          <option value="chill" data-en="Zoomerki: Just Chillin'" data-ru="Зуммерки: На чилле" data-ko="Zoomerki: 칠링 중">Zoomerki: Just Chillin'</option>
+          <option value="bed" data-en="Zoomerki: Stay in Bed" data-ru="Зуммерки: Не вставая с кровати" data-ko="Zoomerki: 침대에서 안 일어나">Zoomerki: Stay in Bed</option>
+          <option value="other" data-en="Something else" data-ru="Другое" data-ko="기타">Something else</option>
+        </select>
+      </label>
+      <label><span data-l="en">Topic</span><span data-l="ru">Тема</span><span data-l="ko">주제</span>
+        <select name="topic">
+          <option value="bug" data-en="Bug" data-ru="Баг" data-ko="버그">Bug</option>
+          <option value="idea" data-en="Idea" data-ru="Идея" data-ko="아이디어">Idea</option>
+          <option value="question" data-en="Question" data-ru="Вопрос" data-ko="질문">Question</option>
+          <option value="other" data-en="Other" data-ru="Другое" data-ko="기타">Other</option>
+        </select>
+      </label>
+      <label><span data-l="en">Message</span><span data-l="ru">Сообщение</span><span data-l="ko">메시지</span>
+        <textarea name="message" rows="7" maxlength="3000" required></textarea>
+      </label>
+      <label><span data-l="en">How to reply to you (optional)</span><span data-l="ru">Как вам ответить (необязательно)</span><span data-l="ko">답장 받을 연락처 (선택)</span>
+        <input name="reply" maxlength="200" autocomplete="off" />
+        <small class="muted"><span data-l="en">Telegram, e-mail or leave empty — then we just read it.</span><span data-l="ru">Telegram, почта или пусто — тогда просто прочитаем.</span><span data-l="ko">텔레그램, 이메일 또는 비워 두세요 — 그럼 읽기만 할게요.</span></small>
+      </label>
+      <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+      <button class="btn play" type="submit"><span data-l="en">Send</span><span data-l="ru">Отправить</span><span data-l="ko">보내기</span></button>
+      <p class="status" aria-live="polite"></p>
+    </form>
+    <p class="muted"><span data-l="en">For bug reports, please mention your device and system version. We only use your message to answer it — see the <a href="privacy.html">Privacy Policy</a>.</span><span data-l="ru">Для бага укажите, пожалуйста, устройство и версию системы. Сообщение используем только чтобы ответить — см. <a href="privacy.html">политику конфиденциальности</a>.</span><span data-l="ko">버그 제보 시 기기와 시스템 버전을 알려 주세요. 메시지는 답변에만 사용합니다 — <a href="privacy.html">개인정보 처리방침</a> 참고.</span></p>
+  </main>
+
+  <style>
+    .contact { display: grid; gap: 14px; padding: 20px 24px; }
+    .contact label { display: grid; gap: 6px; font-weight: 700; }
+    .contact select, .contact textarea, .contact input { font: inherit; font-weight: 400; color: inherit; background: rgba(0,0,0,.25); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .contact textarea { resize: vertical; }
+    .contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+    .contact button { justify-self: start; border: 0; cursor: pointer; }
+    .contact .status { margin: 0; font-weight: 700; }
+  </style>
+  <script>
+  (function () {
+    var MSG = {
+      sending: { en: 'Sending…', ru: 'Отправляем…', ko: '보내는 중…' },
+      ok: { en: 'Sent! Thank you 💚', ru: 'Отправлено! Спасибо 💚', ko: '보냈어요! 고마워요 💚' },
+      empty: { en: 'Write a few words first.', ru: 'Напишите хотя бы пару слов.', ko: '몇 마디라도 적어 주세요.' },
+      fail: { en: 'Could not send. Please try again later.', ru: 'Не получилось отправить. Попробуйте позже.', ko: '보내지 못했어요. 나중에 다시 시도해 주세요.' }
+    };
+    var lang = function () { return document.documentElement.dataset.lang || 'en'; };
+    var form = document.getElementById('contact');
+    var status = form.querySelector('.status');
+    var q = new URLSearchParams(location.search);
+    if (q.get('game')) form.game.value = q.get('game');
+    // подписи вариантов в выпадающих списках — на языке страницы
+    function relabel() { form.querySelectorAll('option').forEach(function (o) { o.textContent = o.dataset[lang()] || o.dataset.en; }); }
+    relabel();
+    new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = form.message.value.trim();
+      if (text.length < 3) { status.textContent = MSG.empty[lang()]; return; }
+      status.textContent = MSG.sending[lang()];
+      form.querySelector('button').disabled = true;
+      fetch('https://mail.kuka-soft.com/send', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ game: form.game.value, topic: form.topic.value, message: text, reply: form.reply.value.trim(), website: form.website.value, lang: lang() })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.ok) throw new Error();
+        status.textContent = MSG.ok[lang()];
+        form.message.value = ''; form.reply.value = '';
+      }).catch(function () { status.textContent = MSG.fail[lang()]; })
+        .finally(function () { form.querySelector('button').disabled = false; });
+    });
+  })();
+  </script>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Kuka Soft</span>
+      <a href="contact.html"><span data-l="en">Contact us</span><span data-l="ru">Написать нам</span><span data-l="ko">문의하기</span></a>
+      <a href="./"><span data-l="en">Home</span><span data-l="ru">Главная</span><span data-l="ko">홈</span></a>
+      <a href="privacy.html"><span data-l="en">Privacy Policy</span><span data-l="ru">Конфиденциальность</span><span data-l="ko">개인정보 처리방침</span></a>
+      <a href="bed/"><span data-l="en">Stay in Bed</span><span data-l="ru">Не вставая с кровати</span><span data-l="ko">침대에서 안 일어나</span></a>
+    </div>
+  </footer>
+</body>
+</html>
