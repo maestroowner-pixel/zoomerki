@@ -109,7 +109,7 @@ Claude публикует **только после согласия польз�
 
 ## 6. Стикеры
 
-Три набора по 23 стикера (герои трёх частей, предметы, «LOVE» с Пинки и Минти):
+Наборы: русский и английский — по 36 стикеров (23 базовых + 13 титулов: Лорд одеяла, Слёзы-сопли, Сигма-зуммер…), без слов — 23:
 - **«Zoomerki»** (русские подписи): https://t.me/addstickers/zoomerki_by_Zoomerki_Bot
 - **«Zoomerki (English)»**: https://t.me/addstickers/zoomerki_en_by_Zoomerki_Bot
 - **«Zoomerki — без слов / no words»**: https://t.me/addstickers/zoomerki_clean_by_Zoomerki_Bot

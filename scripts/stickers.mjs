@@ -83,6 +83,12 @@ function skater(id, pose, px, cx, cy, rot = 0, boardRot = 0) {
 // пиксельное сердечко
 const HEART = ['.rr...rr.', 'rRRr.rRRr', 'rRRRrRRRr', 'rRRRRRRRr', '.rRRRRRr.', '..rRRRr..', '...rRr...', '....r....'];
 const heart = (px, cx, cy, rot = 0) => place(HEART, { r: 0xc81e4a, R: 0xff3b6b }, px, cx, cy, rot);
+// корона и медаль для стикеров-титулов, слёзы ручьём
+const CROWN = ['y..y..y', 'yy.yy.yy', 'yyyyyyyy', 'yryybyyr', 'yyyyyyyy'].map((r) => r.padEnd(8, '.'));
+const crown = (px, cx, cy, rot = 0) => place(CROWN, { y: 0xffe600, r: 0xff3b6b, b: 0x2de2ff }, px, cx, cy, rot);
+const MEDAL = ['bb...bb', '.bb.bb.', '..bbb..', '.yyyyy.', 'yyywyyy', 'yywwwyy', 'yyywyyy', '.yyyyy.'];
+const medal = (px, cx, cy, rot = 0) => place(MEDAL, { b: 0x3a6fd8, y: 0xffc23b, w: 0xffffff }, px, cx, cy, rot);
+const tears = (x1, x2, y, len) => [x1, x2].map((x) => `<rect x="${x}" y="${y}" width="12" height="${len}" rx="6" fill="#6fd3ff" stroke="#14101f" stroke-width="4"/><circle cx="${x + 6}" cy="${y + len + 8}" r="11" fill="#6fd3ff" stroke="#14101f" stroke-width="4"/>`).join('');
 const sparkle = (x, y, s, c) => `<g fill="${c}"><rect x="${x - s / 2}" y="${y - s * 2}" width="${s}" height="${s * 4}"/><rect x="${x - s * 2}" y="${y - s / 2}" width="${s * 4}" height="${s}"/></g>`;
 
 // подпись: белые буквы с толстой тёмной обводкой; длинные — в две строки и мельче
@@ -122,6 +128,28 @@ const S = [
   ['love', '❤️', place(standing('pinky', 'cheer'), hp('pinky'), 9, 150, 215, -6) + place(standing('mint', 'cheer'), hp('mint'), 9, 362, 215, 6) + heart(11, 256, 95) + heart(5, 120, 70, -15) + heart(5, 395, 60, 15), 'LOVE', '#ff5fb8'],
   ['bubble', '🧋', item('bubble', 17, 256, 195, -6), 'ЭТО БАЗА', '#ffe600'],
 ];
+
+// стикеры-титулы: только в наборах с подписями (ru, en)
+const TITLES = [
+  ['t-blanket-lord', '👑', bed('pinky', 'happy', 8, 256, 215, -10) + crown(11, 256, 62, -8), 'ЛОРД\nОДЕЯЛА', 'BLANKET\nLORD', '#ffe600'],
+  ['t-grannies', '👵', item('grandma', 16, 256, 185) + `<g shape-rendering="geometricPrecision"><path d="M330 60 h130 a18 18 0 0 1 18 18 v44 a18 18 0 0 1 -18 18 h-80 l-26 22 l4 -22 h-28 a18 18 0 0 1 -18 -18 v-44 a18 18 0 0 1 18 -18z" fill="#fff" stroke="#14101f" stroke-width="5"/><text x="395" y="112" text-anchor="middle" font-family="Arial Black, Arial" font-size="38" fill="#14101f">?!</text></g>`, 'НАВЕРНОЕ,\nНАРКОМАН!', 'KIDS THESE\nDAYS…', '#ff8fd0'],
+  ['t-tears', '😭', place(standing('pinky', 'hurt'), hp('pinky'), 11, 256, 195) + tears(214, 280, 122, 70), 'СЛЁЗЫ-\nСОПЛИ', 'CRYING\nRN', '#6fd3ff'],
+  ['t-lying-legend', '🛌', bed('mint', 'blink', 8, 256, 200, 12) + sparkle(110, 90, 12, '#ffe600') + sparkle(410, 300, 12, '#ffe600') + medal(9, 400, 95, 10), 'ЛЕГЕНДА\nЛЕЖАНИЯ', 'LEGEND OF\nLYING DOWN', '#ffc23b'],
+  ['t-boomer-intern', '📞', item('boomer', 15, 220, 190) + item('call', 11, 380, 150, 14), 'БУМЕР-\nСТАЖЁР', 'BOOMER\nINTERN', '#ffffff'],
+  ['t-sigma', '🗿', place(standing('mint'), hp('mint'), 11, 256, 195) + `<rect x="200" y="98" width="112" height="22" fill="#14101f"/><rect x="206" y="102" width="40" height="14" fill="#2a2a3a"/><rect x="266" y="102" width="40" height="14" fill="#2a2a3a"/>` + medal(8, 400, 110, 8), 'СИГМА-\nЗУММЕР', 'SIGMA\nZOOMER', '#c8c0e8'],
+  ['t-astronaut', '🚀', place(standing('pinky', 'cheer'), hp('pinky'), 10, 250, 200) + item('meteor', 9, 410, 90, 20) + item('spacefood', 9, 100, 120, -15), 'ЗУММЕР-\nКОСМОНАВТ', 'ZOOMER\nASTRONAUT', '#2de2ff'],
+  ['t-vibe-master', '🎧', place(standing('pinky', 'cheer'), hp('pinky'), 11, 256, 195) + crown(8, 256, 40) + sparkle(110, 120, 12, '#7dffb0') + sparkle(405, 140, 12, '#ff5fb8'), 'ВАЙБ-\nМАСТЕР', 'VIBE\nMASTER', '#7dffb0'],
+  ['t-millennial', '🥑', place(standing('mint', 'blink'), hp('mint'), 11, 230, 195) + item('coffee', 10, 395, 230, 10), 'МИЛЛЕНИАЛ НА\nМИНИМАЛКАХ', 'BUDGET\nMILLENNIAL', '#c8955a'],
+  ['t-skate-god', '🛹', skater('mint', 'air', 9, 256, 205, 8, 10) + crown(9, 262, 52, 8) + sparkle(100, 110, 12, '#ffe600') + sparkle(415, 120, 12, '#ffe600'), 'СКЕЙТ-\nБОГ', 'SKATE\nGOD', '#ffe600'],
+  ['t-bed-drifter', '🏎', bed('pinky', 'happy', 7, 280, 200, -32) + `<g opacity=".7"><rect x="40" y="250" width="110" height="9" rx="4" fill="#fff"/><rect x="70" y="285" width="90" height="9" rx="4" fill="#fff"/><rect x="30" y="320" width="120" height="9" rx="4" fill="#fff"/></g>`, 'КРОВАТЬ-\nДРИФТЕР', 'BED\nDRIFTER', '#ff9a1f'],
+  ['t-pedestrian', '🚶', place(standing('pinky', 'blink'), hp('pinky'), 11, 220, 195) + place(BOARD, BOARD_PAL(HEROES.pinky.deck), 7, 390, 330, 180), 'ПЕШЕХОД', 'PEDESTRIAN', '#c8c0e8'],
+  ['t-fyp-legend', '📈', item('ringlight', 13, 256, 190) + crown(9, 256, 52) + sparkle(110, 110, 12, '#ffe600') + sparkle(405, 110, 12, '#ffe600'), 'ЛЕГЕНДА\nРЕКОВ', 'FYP\nLEGEND', '#ffe600'],
+];
+if (MODE !== 'clean') for (const [id, emoji, art, ru, en, color] of TITLES) {
+  // у титулов подпись в две строки — картинку чуть уменьшаем и поднимаем, чтобы буквы её не закрывали
+  S.push([id, emoji, `<g transform="translate(256 172) scale(0.82) translate(-256 -205)">${art}</g>`, ru, color]);
+  EN[id] = en;
+}
 
 // белая обводка стикера: силуэт расширяем размытием и порогом, кладём под картинку
 async function withBorder(svg) {
