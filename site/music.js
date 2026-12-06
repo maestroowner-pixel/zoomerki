@@ -3,8 +3,9 @@
 // Кнопка в углу выключает и включает; выбор запоминается.
 (function () {
   const KEY = 'zoomerki-site-music';
-  // mp3 лежит рядом со скриптом — так работает и из подразделов (bed/, block/)
-  const SRC = new URL('music.mp3', document.currentScript.src).href;
+  // своя мелодия раздела — data-src у тега скрипта (путь от страницы), иначе тема серии рядом со скриптом
+  const me = document.currentScript;
+  const SRC = me.dataset.src ? new URL(me.dataset.src, location.href).href : new URL('music.mp3', me.src).href;
   let want = true;
   try { want = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* приватный режим */ }
 
