@@ -3,6 +3,8 @@
 // Кнопка в углу выключает и включает; выбор запоминается.
 (function () {
   const KEY = 'zoomerki-site-music';
+  // mp3 лежит рядом со скриптом — так работает и из подразделов (bed/, block/)
+  const SRC = new URL('music.mp3', document.currentScript.src).href;
   let want = true;
   try { want = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* приватный режим */ }
 
@@ -29,7 +31,7 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       ctx = new AC();
-      loading = fetch('music.mp3')
+      loading = fetch(SRC)
         .then((r) => r.arrayBuffer())
         .then((b) => ctx.decodeAudioData(b))
         .then((buf) => {
