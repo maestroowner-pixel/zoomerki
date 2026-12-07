@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { sound } from './audio.js';
+import { watchFocus } from './focus.js';
 import { isNative } from './native.js';
 import Boot from './scenes/Boot.js';
 import Menu from './scenes/Menu.js';
@@ -35,6 +36,8 @@ const game = new Phaser.Game({
 ['pointerdown', 'keydown', 'touchstart'].forEach((ev) =>
   window.addEventListener(ev, () => sound.unlock(), { passive: true }),
 );
+// Свернули, звонок, шторка — тишина и пауза забега (src/focus.js).
+watchFocus(game);
 // В приложении (iOS / Android) WebView разрешает звук без касания — музыка меню играет сразу,
 // а не после первого тапа. Вернулись в приложение — снова включаем: iOS мог приостановить звук.
 if (isNative) {

@@ -44,6 +44,7 @@ class Sound {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       const ctx = (this.ctx = new AC());
+      ctx.onstatechange = () => ctx.state === 'interrupted' && this.onInterrupt?.();
       this.master = ctx.createGain();
       this.master.gain.value = this.muted ? 0 : 0.8;
       this.master.connect(ctx.destination);
@@ -65,6 +66,15 @@ class Sound {
     if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
     // музыку просили включить ещё до первого касания — включаем сейчас
     if (this.wantTrack && !this.musicOn) this.startMusic(this.wantTrack);
+  }
+
+  // фокус ушёл (свернули, звонок, шторка, другая вкладка) — глушим весь звук; вернулся — включаем обратно
+  sleep() {
+    if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {});
+  }
+
+  wake() {
+    this.unlock();
   }
 
   toggleMute() {

@@ -146,9 +146,10 @@ export default class Game extends Phaser.Scene {
     });
     this.input.keyboard.on('keydown-ESC', () => this.pauseGame());
     this.input.keyboard.on('keydown-P', () => this.pauseGame());
-    const onHide = () => document.hidden && this.pauseGame();
-    document.addEventListener('visibilitychange', onHide);
-    this.events.once('shutdown', () => document.removeEventListener('visibilitychange', onHide));
+    // свернули, звонок, шторка, переключатель приложений — пауза (src/focus.js)
+    const onHide = () => this.pauseGame();
+    this.game.events.on('focuslost', onHide);
+    this.events.once('shutdown', () => this.game.events.off('focuslost', onHide));
     this.events.on('resume', () => this.onResume());
     if (import.meta.env.VITE_AUTOPAUSE) this.time.delayedCall(2500, () => this.pauseGame()); // только для скриншотов
 
